@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Stronger, high-contrast Tag colors to override Ant Design's pale presets */
+.ant-tag {
+  border: none !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  padding: 0 10px !important;
+  border-radius: 14px !important;
+  font-weight: 600 !important;
+}
+
+.ant-tag-red,
+.ant-tag-red-inverse {
+  background-color: #f5222d !important;
+  color: #ffffff !important;
+}
+.ant-tag-orange,
+.ant-tag-orange-inverse {
+  background-color: #faad14 !important;
+  color: #000000 !important;
+}
+.ant-tag-blue,
+.ant-tag-blue-inverse {
+  background-color: #40a9ff !important;
+  color: #ffffff !important;
+}
+.ant-tag-green,
+.ant-tag-green-inverse {
+  background-color: #52c41a !important;
+  color: #ffffff !important;
+}
+.ant-tag-gold {
+  background-color: #faad14 !important;
+  color: #000000 !important;
+}
+.ant-tag-magenta {
+  background-color: #eb2f96 !important;
+  color: #ffffff !important;
+}
+
+/* Ensure tags inside tables keep full opacity */
+.ant-table .ant-tag {
+  opacity: 1 !important;
+}

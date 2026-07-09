@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+pymongo
+motor
+python-dotenv
+twilio
+pandas
+numpy
+scikit-learn
+joblib
+lightgbm
+catboost
+httpx
+python-dotenv

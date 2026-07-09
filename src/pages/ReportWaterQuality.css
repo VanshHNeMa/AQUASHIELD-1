@@ -1,0 +1,202 @@
+/* ---------------------------------------------------
+   PAGE WRAPPER
+--------------------------------------------------- */
+.water-quality-wrapper {
+  padding: 22px;
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------------------------------------------------
+   STAT CARDS
+--------------------------------------------------- */
+.stat-card {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e6e6e6;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: 0.25s;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* ---------------------------------------------------
+   FORM CARD
+--------------------------------------------------- */
+.ant-card {
+  border-radius: 14px !important;
+}
+
+.ant-form-item-label label {
+  font-weight: 500;
+  color: #333 !important;
+}
+
+.ant-input,
+.ant-select-selector {
+  border-radius: 8px !important;
+  height: 40px !important;
+}
+
+.ant-select-selection-item {
+  padding-top: 4px;
+}
+
+/* ---------------------------------------------------
+   REPORT ENTRY (TIMELINE)
+--------------------------------------------------- */
+.report-entry {
+  padding: 10px 14px;
+  background: #fafafa;
+  border: 1px solid #e7e7e7;
+  border-radius: 10px;
+  transition: 0.2s;
+  margin-bottom: 6px;
+}
+
+.report-entry:hover {
+  background: #fff;
+  border-color: #d4d4d4;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.report-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.report-header strong {
+  color: #222;
+  font-size: 15px;
+}
+
+/* ---------------------------------------------------
+   RISK TAG PILL BADGES
+--------------------------------------------------- */
+.ant-tag {
+  border-radius: 12px !important;
+  padding: 2px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+/* COLORS FOR TAGS */
+.ant-tag-critical {
+  background: #ff4d4f !important;
+}
+
+.ant-tag-high {
+  background: #ff7a45 !important;
+}
+
+.ant-tag-medium {
+  background: #faad14 !important;
+}
+
+.ant-tag-low {
+  background: #52c41a !important;
+}
+
+/* ---------------------------------------------------
+   REPORT META
+--------------------------------------------------- */
+.report-info {
+  font-size: 13px;
+  margin-top: 4px;
+  color: #444;
+}
+
+.report-time {
+  font-size: 12px;
+  color: #777;
+  margin-top: 4px;
+}
+
+.report-id {
+  margin-top: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  color: #1677ff;
+}
+
+.report-id:hover {
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------
+   TIMELINE
+--------------------------------------------------- */
+.ant-timeline-item-content {
+  margin-left: 20px !important;
+}
+
+.ant-timeline .ant-timeline-item-tail {
+  border-left-color: #dedede !important;
+}
+
+/* Scrollbar enhancements */
+div::-webkit-scrollbar {
+  width: 7px;
+}
+
+div::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+div::-webkit-scrollbar-thumb {
+  background: #c7c7c7;
+  border-radius: 4px;
+}
+
+div::-webkit-scrollbar-thumb:hover {
+  background: #a7a7a7;
+}
+
+/* ---------------------------------------------------
+   BUTTONS
+--------------------------------------------------- */
+.ant-btn-primary {
+  height: 46px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.ant-btn-primary:hover {
+  opacity: 0.92;
+}
+
+/* ---------------------------------------------------
+   MOBILE RESPONSIVENESS
+--------------------------------------------------- */
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 22px;
+  }
+
+  .report-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .stat-card {
+    margin-bottom: 10px;
+  }
+}
