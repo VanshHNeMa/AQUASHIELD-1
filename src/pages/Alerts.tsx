@@ -51,6 +51,8 @@ const FILTERS = [
   "resolved",
 ] as const;
 
+const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:8000";
+
 // ----------------------------
 // Component
 // ----------------------------
@@ -67,7 +69,7 @@ const Alerts: React.FC = () => {
       setLoading(true);
       try {
         const res = await fetch(
-          "http://localhost:8000/api/hotspots?threshold=5"
+          `${API_BASE}/api/hotspots?threshold=5`
         );
         const data = await res.json();
         setHotspots(data.hotspots || []);

@@ -106,8 +106,10 @@ function shortReportId(id?: string) {
 // ---------------------------------------------------
 // API CALL
 // ---------------------------------------------------
+const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:8000";
+
 async function postReport(payload: any) {
-  const res = await fetch("http://localhost:8000/report", {
+  const res = await fetch(`${API_BASE}/report`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -134,7 +136,7 @@ const ReportWaterQuality: React.FC = () => {
   useEffect(() => {
     async function load() {
       try {
-        const res = await fetch("http://localhost:8000/water_reports?limit=200");
+        const res = await fetch(`${API_BASE}/water_reports?limit=200`);
         const docs = await res.json();
 
         const mapped: WaterQualityData[] = docs.map((d: any) => ({

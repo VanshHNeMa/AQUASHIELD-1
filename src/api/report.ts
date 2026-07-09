@@ -1,7 +1,9 @@
 // src/api/report.ts
 
+const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:8000";
+
 export async function postReport(payload: any) {
-  const res = await fetch("http://localhost:8000/report", {
+  const res = await fetch(`${API_BASE}/report`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
