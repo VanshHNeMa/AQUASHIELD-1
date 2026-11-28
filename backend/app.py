@@ -1,5 +1,5 @@
 # =============================================================
-# Nirogya Backend + Twilio WhatsApp Bot (FULL STABLE VERSION)
+# AquaShield Backend + Twilio WhatsApp Bot (FULL STABLE VERSION)
 # =============================================================
 
 import os
@@ -66,7 +66,7 @@ from backend.routes.district_stats import router as district_router
 # ------------------------------------------------------
 # FastAPI Init
 # ------------------------------------------------------
-app = FastAPI(title="Nirogya Backend + WhatsApp Bot")
+app = FastAPI(title="AquaShield Backend + WhatsApp Bot")
 
 app.add_middleware(
     CORSMiddleware,
@@ -114,7 +114,7 @@ async def twilio_whatsapp_webhook(
     if incoming in ["hi", "hello", "hey", "menu"]:
         user_states[from_number] = "menu"
         msg.body(
-            "👋 *Welcome to Nirogya WhatsApp Assistant!*\n\n"
+            "👋 *Welcome to AquaShield WhatsApp Assistant!*\n\n"
             "Choose an option:\n"
             "1️⃣ Report Symptoms\n"
             "2️⃣ Lodge Complaint\n"

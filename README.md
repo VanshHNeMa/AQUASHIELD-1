@@ -1,6 +1,6 @@
-# Nirogya — AI-Based Disease Prediction & Early Warning System
+# AquaShield — AI-Based Disease Prediction & Early Warning System
 
-Nirogya is a smart, real-time health surveillance and early warning platform designed to monitor and predict water-borne disease outbreaks in vulnerable communities, with special focus on the Northeastern Region (NER) of India. 
+AquaShield is a smart, real-time health surveillance and early warning platform designed to monitor and predict water-borne disease outbreaks in vulnerable communities, with special focus on the Northeastern Region (NER) of India. 
 
 The system integrates localized health symptom reporting with environmental water-quality metrics to run AI-powered predictive models, alerting public health officials and community workers before an outbreak escalates.
 
@@ -51,7 +51,7 @@ The system integrates localized health symptom reporting with environmental wate
 ## 🏗 Directory Structure
 
 ```text
-Nirogya/
+AquaShield/
 ├── backend/                  # FastAPI Backend Server
 │   ├── auth/                 # Authentication dependencies & routes
 │   ├── models/               # Joblib models used by predictor
@@ -166,4 +166,4 @@ To retrain the CatBoost classifier model:
 ## 🤝 Contact & Support
 For any queries, feature requests, or deployment support, please open an issue in the project repository or reach out to the project developers.
 
-**Nirogya** — *Safeguarding community health through predictive technology.*
+**AquaShield** — *Safeguarding community health through predictive technology.*

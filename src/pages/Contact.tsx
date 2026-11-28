@@ -53,8 +53,8 @@ const Contact: React.FC = () => {
       icon: <MailOutlined />,
       title: "Email",
       description: "Get in touch with us",
-      value: "contact@nirogya.org",
-      link: "mailto:contact@nirogya.org",
+      value: "contact@aquashield.org",
+      link: "mailto:contact@aquashield.org",
     },
     {
       icon: <PhoneOutlined />,
@@ -87,28 +87,28 @@ const Contact: React.FC = () => {
       address:
         "St. Francis Institute of Technology, Borivali (West), Maharashtra- 400103",
       phone: "+91 8329789841",
-      email: "mumbai@nirogya.org",
+      email: "mumbai@aquashield.org",
     },
     {
       city: "Delhi",
       type: "Regional Office",
       address: "Sector 18, Connaught Place, New Delhi 110001",
       phone: "+91 98765 43211",
-      email: "delhi@nirogya.org",
+      email: "delhi@aquashield.org",
     },
     {
       city: "Mumbai",
       type: "Field Office",
       address: "Andheri East, Mumbai, Maharashtra 400069",
       phone: "+91 98765 43212",
-      email: "mumbai@nirogya.org",
+      email: "mumbai@aquashield.org",
     },
     {
       city: "Chennai",
       type: "Support Center",
       address: "Anna Nagar, Chennai, Tamil Nadu 600040",
       phone: "+91 98765 43213",
-      email: "chennai@nirogya.org",
+      email: "chennai@aquashield.org",
     },
   ];
 
@@ -116,25 +116,25 @@ const Contact: React.FC = () => {
     {
       icon: <LinkedinOutlined />,
       name: "LinkedIn",
-      url: "https://linkedin.com/company/nirogya",
+      url: "https://linkedin.com/company/aquashield",
       color: "#0077b5",
     },
     {
       icon: <TwitterOutlined />,
       name: "Twitter",
-      url: "https://twitter.com/nirogya",
+      url: "https://twitter.com/aquashield",
       color: "#1da1f2",
     },
     {
       icon: <FacebookOutlined />,
       name: "Facebook",
-      url: "https://facebook.com/nirogya",
+      url: "https://facebook.com/aquashield",
       color: "#4267B2",
     },
     {
       icon: <GlobalOutlined />,
       name: "Website",
-      url: "https://nirogya.org",
+      url: "https://aquashield.org",
       color: "#3b82f6",
     },
   ];
@@ -210,7 +210,7 @@ const Contact: React.FC = () => {
                   Send us a Message
                 </Title>
                 <Paragraph className="form-description">
-                  Have a question or want to discuss how Nirogya can help your
+                  Have a question or want to discuss how AquaShield can help your
                   organization? Fill out the form below and we'll get back to
                   you within 24 hours.
                 </Paragraph>

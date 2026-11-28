@@ -105,7 +105,7 @@ const Register: React.FC = () => {
             </div>
 
             <Title level={2} className="register-title">
-              Join Paani Care
+              Join AquaShield
             </Title>
             <Text className="register-subtitle">
               Create your account to start protecting communities

@@ -60,7 +60,7 @@ interface Video {
 /* Translations (double-quoted strings to avoid parser errors) */
 const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
   english: {
-    brand: "Nirogya",
+    brand: "AquaShield",
     heroTitle: "Learn About Water-Borne Diseases",
     heroSubtitle:
       "Access clear, local-language educational resources to protect your community from cholera and other water-borne illnesses.",
@@ -88,7 +88,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
       "{topic} videos in {lang} are coming soon. Try English or another language to view content.",
   },
   hindi: {
-    brand: "निरोग्य",
+    brand: "AquaShield",
     heroTitle: "जल-जनित रोगों के बारे में जानें",
     heroSubtitle:
       "अपने समुदाय को हैजा और अन्य जल-जनित बीमारियों से बचाने के लिए सरल, स्थानीय भाषा में शैक्षिक सामग्री प्राप्त करें।",
@@ -113,7 +113,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
       "{topic} के लिए {lang} में वीडियो जल्द ही उपलब्ध होंगे। सामग्री देखने के लिए English चुनें।",
   },
   manipuri: {
-    brand: "Nirogya",
+    brand: "AquaShield",
     heroTitle: "জলজনিত ৰোগ সমূহ সন্দর্ভে জানক",
     heroSubtitle:
       "আপোনাৰ সমাজৰ লোকক হাজা আৰু আন জলজনিত ৰোগৰ পৰা ৰক্ষা কৰিবলৈ স্থানীয় ভাষাত সৰল শিক্ষামূলক সামগ্রী।",
@@ -140,7 +140,7 @@ const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
       "{topic}ৰ বাবে {lang}ত ভিডিঅ' শীঘ্ৰে উপলব্ধ হ'ব। উপলব্ধ সামগ্ৰী চাবলৈ English বা অন্য ভাষা বাচক।",
   },
   khasi: {
-    brand: "Nirogya",
+    brand: "AquaShield",
     heroTitle: "Learn About Water-Borne Diseases",
     heroSubtitle:
       "Local-language resources to protect your community. (Please verify Khasi text with a native reviewer.)",

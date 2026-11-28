@@ -15,6 +15,23 @@
   background: #001529;
 }
 
+.map-container.map-dark .leaflet-container {
+  background: #0f172a;
+}
+
+.map-container.map-dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+.map-container.map-dark .leaflet-control-attribution {
+  background: rgba(0, 21, 41, 0.8);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.map-container.map-dark .leaflet-control-attribution a {
+  color: #69c0ff;
+}
+
 /* Map Header Styles */
 .map-header {
   position: absolute;

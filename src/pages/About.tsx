@@ -68,7 +68,7 @@ const About: React.FC = () => {
       year: "2023",
       title: "Project Inception",
       description:
-        "Nirogya was conceptualized to address water-borne disease surveillance gaps in rural India",
+        "AquaShield was conceptualized to address water-borne disease surveillance gaps in rural India",
     },
     {
       year: "2024",
@@ -103,7 +103,7 @@ const About: React.FC = () => {
       <section className="about-hero">
         <div className="hero-content">
           <Title level={1} className="hero-title">
-            About Nirogya
+            About AquaShield
           </Title>
           <Paragraph className="hero-subtitle">
             Empowering communities through intelligent health surveillance and
@@ -133,7 +133,7 @@ const About: React.FC = () => {
             <Col xs={24} lg={12}>
               <Title level={2}>Our Mission</Title>
               <Paragraph className="mission-text">
-                Nirogya is dedicated to revolutionizing public health
+                AquaShield is dedicated to revolutionizing public health
                 surveillance in rural and underserved communities. We combine
                 cutting-edge technology with grassroots healthcare to create an
                 early warning system for water-borne diseases.
@@ -221,7 +221,7 @@ const About: React.FC = () => {
           </Title>
           <Paragraph className="team-intro">
             Our diverse team of healthcare professionals, technologists, and
-            community advocates work together to make Nirogya a reality.
+            community advocates work together to make AquaShield a reality.
           </Paragraph>
 
           <Row gutter={[24, 24]}>
@@ -265,7 +265,7 @@ const About: React.FC = () => {
             <Col xs={24} lg={12}>
               <Title level={2}>Our Impact</Title>
               <Paragraph>
-                Since our launch, Nirogya has made significant strides in
+                Since our launch, AquaShield has made significant strides in
                 improving public health outcomes across rural India. Our
                 platform has successfully:
               </Paragraph>
@@ -328,7 +328,7 @@ const About: React.FC = () => {
             <Paragraph>
               Help us build a healthier future for communities across India.
               Whether you're a healthcare worker, technologist, or community
-              advocate, there's a place for you in the Nirogya family.
+              advocate, there's a place for you in the AquaShield family.
             </Paragraph>
             <Space size="large">
               <Button type="primary" size="large" href="/contact">

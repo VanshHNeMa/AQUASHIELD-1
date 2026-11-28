@@ -248,11 +248,11 @@ const baseMenuItems = [
           <div className="logo" style={{ width: '100%', justifyContent: collapsed ? 'center' : 'flex-start', display: 'flex', alignItems: 'center', minHeight: 48 }}>
             {!collapsed ? (
               <div className="logo-text" style={{ display: 'flex', alignItems: 'center', gap: '10px', letterSpacing: '0.1em', fontWeight: 700, fontSize: 22 }}>
-                <img src="/images/nirogya_logo.png" alt="Nirogya Logo" style={{ height: '40px', width: 'auto', objectFit: 'contain' }} />
-                <span style={{ paddingLeft: 0.1, paddingRight: 0.1, letterSpacing: '0.01em', fontFamily: 'inherit', fontWeight: 700 }}>Nirogya</span>
+                <img src="/images/aquashield_logo.svg" alt="AquaShield Logo" style={{ height: '40px', width: 'auto', objectFit: 'contain' }} />
+                <span style={{ paddingLeft: 0.1, paddingRight: 0.1, letterSpacing: '0.01em', fontFamily: 'inherit', fontWeight: 700 }}>AquaShield</span>
               </div>
             ) : (
-              <img src="/images/nirogya_logo.png" alt="Nirogya Logo" style={{ height: '40px', width: 'auto', objectFit: 'contain' }} />
+              <img src="/images/aquashield_logo.svg" alt="AquaShield Logo" style={{ height: '40px', width: 'auto', objectFit: 'contain' }} />
             )}
           </div>
           {!collapsed && (

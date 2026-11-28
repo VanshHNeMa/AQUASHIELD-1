@@ -57,7 +57,7 @@ const Footer: React.FC = () => {
             <div className="footer-section">
               <div className="footer-logo">
                 <div className="logo-icon">💧</div>
-                <h3>Nirogya</h3>
+                <h3>AquaShield</h3>
               </div>
               <Text className="footer-description">
                 Empowering communities with advanced water quality monitoring and disease prevention through AI-powered healthcare surveillance.
@@ -74,11 +74,11 @@ const Footer: React.FC = () => {
                   </div>
                   <div className="contact-item">
                     <MailOutlined />
-                    <Text>contact@paanicare.org</Text>
+                    <Text>contact@aquashield.org</Text>
                   </div>
                   <div className="contact-item">
                     <GlobalOutlined />
-                    <Text>www.paanicare.org</Text>
+                    <Text>www.aquashield.org</Text>
                   </div>
                 </Space>
               </div>
@@ -147,35 +147,35 @@ const Footer: React.FC = () => {
                   type="text" 
                   icon={<TwitterOutlined />} 
                   className="social-button"
-                  href="https://twitter.com/paanicare"
+                  href="https://twitter.com/aquashield"
                   target="_blank"
                 />
                 <Button 
                   type="text" 
                   icon={<FacebookOutlined />} 
                   className="social-button"
-                  href="https://facebook.com/paanicare"
+                  href="https://facebook.com/aquashield"
                   target="_blank"
                 />
                 <Button 
                   type="text" 
                   icon={<LinkedinOutlined />} 
                   className="social-button"
-                  href="https://linkedin.com/company/paanicare"
+                  href="https://linkedin.com/company/aquashield"
                   target="_blank"
                 />
                 <Button 
                   type="text" 
                   icon={<InstagramOutlined />} 
                   className="social-button"
-                  href="https://instagram.com/paanicare"
+                  href="https://instagram.com/aquashield"
                   target="_blank"
                 />
                 <Button 
                   type="text" 
                   icon={<GithubOutlined />} 
                   className="social-button"
-                  href="https://github.com/paanicare"
+                  href="https://github.com/aquashield"
                   target="_blank"
                 />
               </Space>
@@ -207,7 +207,7 @@ const Footer: React.FC = () => {
         <Row justify="space-between" align="middle" className="footer-bottom">
           <Col xs={24} md={12}>
             <Text className="copyright">
-              © {currentYear} Nirogya. All rights reserved. Made with <HeartOutlined style={{ color: '#ff4757' }} /> for community health.
+              © {currentYear} AquaShield. All rights reserved. Made with <HeartOutlined style={{ color: '#ff4757' }} /> for community health.
             </Text>
           </Col>
           <Col xs={24} md={12} className="footer-bottom-right">

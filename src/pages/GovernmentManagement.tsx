@@ -280,7 +280,7 @@ const GovernmentManagement: React.FC = () => {
               </Button>
 
               <div className="hint-text">
-                Auto Email Format: <code>ashaworker@nirogya.gov.in</code>
+                Auto Email Format: <code>ashaworker@aquashield.gov.in</code>
               </div>
             </Form>
           </Card>

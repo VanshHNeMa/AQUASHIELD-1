@@ -225,7 +225,7 @@ const ForgotPassword: React.FC = () => {
           <div className="forgot-footer">
             <Text className="help-text">
               Still having trouble? 
-              <a href="mailto:support@paanicare.com" className="support-link">
+              <a href="mailto:support@aquashield.org" className="support-link">
                 Contact Support
               </a>
             </Text>

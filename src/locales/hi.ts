@@ -9,7 +9,7 @@ export const hi = {
     reports: 'रिपोर्ट'
   },
   dashboard: {
-    title: 'पानी केयर - स्वास्थ्य निगरानी डैशबोर्ड',
+    title: 'AquaShield - स्वास्थ्य निगरानी डैशबोर्ड',
     totalCases: 'कुल मामले',
     activeCases: 'सक्रिय मामले',
     resolvedCases: 'हल किए गए मामले',

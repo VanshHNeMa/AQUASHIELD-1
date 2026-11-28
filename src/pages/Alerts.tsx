@@ -150,7 +150,7 @@ const Alerts: React.FC = () => {
     <div className="alerts-page">
       <header className="alerts-hero">
         <div className="container hero-inner">
-          <div className="brand">Nirogya</div>
+          <div className="brand">AquaShield</div>
           <div className="hero-title-block">
             <h1 className="hero-title">Real-Time Outbreak Alerts</h1>
             <p className="hero-subtitle">

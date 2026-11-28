@@ -9,7 +9,7 @@ export const en = {
     reports: 'Reports'
   },
   dashboard: {
-    title: 'Nirogya - Health Surveillance Dashboard',
+    title: 'AquaShield - Health Surveillance Dashboard',
     totalCases: 'Total Cases',
     activeCases: 'Active Cases',
     resolvedCases: 'Resolved Cases',

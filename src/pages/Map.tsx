@@ -407,7 +407,7 @@ const Map: React.FC = () => {
   }, []);
 
   return (
-    <div className="map-container" style={{ 
+    <div className={`map-container ${isDark ? 'map-dark' : ''}`} style={{ 
       height: '100vh', 
       background: isDark ? '#001529' : '#f0f2f5' 
     }}>
@@ -608,16 +608,10 @@ const Map: React.FC = () => {
         >
           <MapController center={[25.5788, 91.8933]} zoom={zoomLevel} />
           
-          {/* Tile Layer - Using OpenStreetMap with different styles based on theme */}
+          {/* Tile Layer - OpenStreetMap (dark mode styled via CSS on .leaflet-tile-pane) */}
           <TileLayer
-            url={isDark 
-              ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-              : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            }
-            attribution={isDark 
-              ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-              : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            }
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           />
 
           {/* Markers for all filtered locations */}

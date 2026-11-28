@@ -47,10 +47,10 @@ def slug_from_name(name: str) -> str:
     return base or "asha"
 
 
-async def generate_unique_email(local_part: str, domain: str = "nirogya.gov.in") -> str:
+async def generate_unique_email(local_part: str, domain: str = "aquashield.gov.in") -> str:
     """
     Make sure we don't clash if same ASHA name used twice.
-    Returns something like: maxasha@nirogya.gov.in, maxasha2@..., etc.
+    Returns something like: maxasha@aquashield.gov.in, maxasha2@..., etc.
     """
     candidate = f"{local_part}@{domain}"
     n = 2
@@ -201,7 +201,7 @@ async def admin_create_asha_worker(
     """
     Government / Admin creates an ASHA worker.
 
-    - Auto-generates email as: ashaname@nirogya.gov.in
+    - Auto-generates email as: ashaname@aquashield.gov.in
       (or ashaname2@... if taken)
     - Auto-generates strong temp password
     - Creates user in users collection with role=asha_worker
@@ -228,7 +228,7 @@ async def admin_create_asha_worker(
         "email": email,
         "role": "asha_worker",
         "password": hashed,
-        "organization": "Nirogya Field ASHA",
+        "organization": "AquaShield Field ASHA",
         "location": f"{payload.location}, {payload.district}",
         "phone": payload.phone,
         "created_at": datetime.utcnow(),
