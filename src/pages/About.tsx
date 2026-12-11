@@ -14,7 +14,6 @@ import {
   HeartOutlined,
   SafetyOutlined,
   GlobalOutlined,
-  LinkedinOutlined,
 } from "@ant-design/icons";
 import { useTheme } from "../components/ThemeProvider";
 import "./About.css";
@@ -26,40 +25,28 @@ const About: React.FC = () => {
 
   const teamMembers = [
     {
-      name: "Maxwell Mathew",
-      role: "Team Member",  
-      avatar: "MM",
+      name: "Vansh Kochar",
+      role: "Team Member",
+      avatar: "VK",
       description: "",
-      linkedin: "https://www.linkedin.com/in/maxwell-mathew-97961b2b7/",
     },
     {
-      name: "Ashwin Koonissery",
+      name: "Vansh Nema",
       role: "Team Member",
-      avatar: "AK",
+      avatar: "VN",
       description: "",
-      linkedin:
-        "https://www.linkedin.com/in/ashwin-vincent-koonissery-a2662a2b7/",
     },
     {
-      name: "Shinie Dabre",
+      name: "Tanshiq Malviya",
       role: "Team Member",
-      avatar: "SD",
+      avatar: "TM",
       description: "",
-      linkedin: "https://www.linkedin.com/in/shinie-dabre-b919a9279/",
     },
     {
-      name: "Siona Dalmet",
+      name: "Vaishvik Bharde",
       role: "Team Member",
-      avatar: "SD",
+      avatar: "VB",
       description: "",
-      linkedin: "https://www.linkedin.com/in/siona-dalmet/",
-    },
-    {
-      name: "Aaditya Parab",
-      role: "Team Member",
-      avatar: "AP",
-      description: "",
-      linkedin: "https://www.linkedin.com/in/aaditya-parab-5486212b7/",
     },
   ];
 
@@ -240,17 +227,6 @@ const About: React.FC = () => {
                   <Paragraph className="member-description">
                     {member.description}
                   </Paragraph>
-                  <div className="member-social">
-                    {member.linkedin ? (
-                      <Button
-                        type="text"
-                        icon={<LinkedinOutlined />}
-                        href={member.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      />
-                    ) : null}
-                  </div>
                 </Card>
               </Col>
             ))}
