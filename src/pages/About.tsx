@@ -52,28 +52,28 @@ const About: React.FC = () => {
 
   const milestones = [
     {
-      year: "2023",
-      title: "Project Inception",
+      phase: "Phase 1",
+      title: "Ideation & Research",
       description:
-        "AquaShield was conceptualized to address water-borne disease surveillance gaps in rural India",
+        "Identified gaps in early detection of water-borne diseases in rural communities and conceptualized AquaShield as our minor project to support proactive public health monitoring.",
     },
     {
-      year: "2024",
-      title: "Pilot Program Launch",
+      phase: "Phase 2",
+      title: "Architecture & UI Design",
       description:
-        "Successfully deployed pilot program in 5 districts across Assam, reaching 50,000+ people",
+        "Designed the full-stack platform using React, TypeScript, FastAPI, and MongoDB with dedicated workflows for community members, ASHA workers, and health officials.",
     },
     {
-      year: "2024",
-      title: "AI Integration",
+      phase: "Phase 3",
+      title: "AI & Core Feature Integration",
       description:
-        "Integrated machine learning models for predictive disease outbreak analysis",
+        "Built and integrated a CatBoost disease prediction pipeline alongside interactive hotspot mapping, symptom reporting, water-quality tracking, and multilingual support.",
     },
     {
-      year: "2025",
-      title: "National Expansion",
+      phase: "Phase 4",
+      title: "Testing & Refinement",
       description:
-        "Expanding to 15 states with government partnership and WHO recognition",
+        "Validated end-to-end APIs, prediction accuracy, and responsive user flows to deliver a cohesive, accessible early-warning prototype.",
     },
   ];
 
@@ -188,7 +188,7 @@ const About: React.FC = () => {
                 {milestones.map((milestone, index) => (
                   <Timeline.Item key={index} className="timeline-item">
                     <Card>
-                      <Title level={4}>{milestone.year}</Title>
+                      <Title level={4}>{milestone.phase}</Title>
                       <Title level={5}>{milestone.title}</Title>
                       <Paragraph>{milestone.description}</Paragraph>
                     </Card>
