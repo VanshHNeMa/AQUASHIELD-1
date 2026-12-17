@@ -187,18 +187,18 @@
 }
 
 .content-wrapper::-webkit-scrollbar-track {
-  background: rgba(232, 237, 228, 0.6);
+  background: rgba(229, 235, 240, 0.7);
   border-radius: 4px;
 }
 
 .content-wrapper::-webkit-scrollbar-thumb {
-  background: rgba(120, 148, 119, 0.5);
+  background: rgba(102, 132, 154, 0.55);
   border-radius: 4px;
   transition: background 0.3s ease;
 }
 
 .content-wrapper::-webkit-scrollbar-thumb:hover {
-  background: rgba(54, 92, 75, 0.7);
+  background: rgba(49, 86, 111, 0.75);
 }
 
 .dark .content-wrapper::-webkit-scrollbar-track {

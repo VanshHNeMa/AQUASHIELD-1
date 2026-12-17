@@ -304,7 +304,7 @@ const Gallery: React.FC = () => {
       case 'water_quality': return 'blue';
       case 'health_facility': return 'green';
       case 'community': return 'orange';
-      case 'awareness': return 'cyan';
+      case 'awareness': return 'geekblue';
       case 'infrastructure': return 'red';
       default: return 'default';
     }

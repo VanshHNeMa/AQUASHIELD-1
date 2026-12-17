@@ -424,11 +424,11 @@ const WaterQuality: React.FC = () => {
               title="Safe Sources"
               value={safeCount}
               prefix={<CheckCircleOutlined />}
-              valueStyle={{ color: isDark ? '#52c41a' : '#365C4B' }}
+              valueStyle={{ color: isDark ? '#52c41a' : '#31566F' }}
             />
             <Progress
               percent={sources.length ? Math.round((safeCount / sources.length) * 100) : 0}
-              strokeColor={isDark ? '#52c41a' : '#365C4B'}
+              strokeColor={isDark ? '#52c41a' : '#31566F'}
               showInfo={false}
             />
           </Card>
@@ -439,11 +439,11 @@ const WaterQuality: React.FC = () => {
               title="Warning Sources"
               value={warningCount}
               prefix={<ExclamationCircleOutlined />}
-              valueStyle={{ color: isDark ? '#faad14' : '#789477' }}
+              valueStyle={{ color: isDark ? '#faad14' : '#66849A' }}
             />
             <Progress
               percent={sources.length ? Math.round((warningCount / sources.length) * 100) : 0}
-              strokeColor={isDark ? '#faad14' : '#789477'}
+              strokeColor={isDark ? '#faad14' : '#66849A'}
               showInfo={false}
             />
           </Card>
@@ -480,29 +480,29 @@ const WaterQuality: React.FC = () => {
               ]}>
                 <CartesianGrid
                   strokeDasharray="3 3"
-                  stroke={isDark ? '#434343' : '#E5E9E1'}
+                  stroke={isDark ? '#434343' : '#DCE4EA'}
                 />
                 <XAxis
                   dataKey="time"
-                  tick={{ fill: isDark ? '#f0f0f0' : '#68756D' }}
-                  axisLine={{ stroke: isDark ? '#434343' : '#E5E9E1' }}
+                  tick={{ fill: isDark ? '#f0f0f0' : '#667784' }}
+                  axisLine={{ stroke: isDark ? '#434343' : '#DCE4EA' }}
                 />
                 <YAxis
-                  tick={{ fill: isDark ? '#f0f0f0' : '#68756D' }}
-                  axisLine={{ stroke: isDark ? '#434343' : '#E5E9E1' }}
+                  tick={{ fill: isDark ? '#f0f0f0' : '#667784' }}
+                  axisLine={{ stroke: isDark ? '#434343' : '#DCE4EA' }}
                 />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: isDark ? '#1f1f1f' : '#FFFFFF',
-                    border: `1px solid ${isDark ? '#434343' : '#E5E9E1'}`,
+                    border: `1px solid ${isDark ? '#434343' : '#DCE4EA'}`,
                     borderRadius: '6px',
-                    color: isDark ? '#f0f0f0' : '#263D35'
+                    color: isDark ? '#f0f0f0' : '#263746'
                   }}
                 />
                 <Legend />
-                <Line type="monotone" dataKey="pH" stroke={isDark ? '#8884d8' : '#365C4B'} strokeWidth={2} />
-                <Line type="monotone" dataKey="turbidity" stroke={isDark ? '#82ca9d' : '#789477'} strokeWidth={2} />
-                <Line type="monotone" dataKey="bacterial" stroke={isDark ? '#ffc658' : '#68756D'} strokeWidth={2} />
+                <Line type="monotone" dataKey="pH" stroke={isDark ? '#8884d8' : '#31566F'} strokeWidth={2} />
+                <Line type="monotone" dataKey="turbidity" stroke={isDark ? '#82ca9d' : '#66849A'} strokeWidth={2} />
+                <Line type="monotone" dataKey="bacterial" stroke={isDark ? '#ffc658' : '#667784'} strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
           </Card>

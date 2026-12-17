@@ -300,22 +300,22 @@
 
 .lightbox-nav:focus { outline: none; box-shadow: 0 0 0 2px rgba(255,255,255,0.2); }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .gallery-page {
-  background: #F7F8F3;
+  background: #F5F7F9;
 }
 
 [data-theme="light"] .gallery-card,
 [data-theme="light"] .filters-card,
 [data-theme="light"] .preview-details {
   background: #FFFFFF;
-  border: 1px solid #E5E9E1;
+  border: 1px solid #DCE4EA;
 }
 
 [data-theme="light"] .no-results {
-  color: #68756D;
+  color: #667784;
 }
 
 [data-theme="light"] .preview-actions {
-  border-top-color: #E5E9E1;
+  border-top-color: #DCE4EA;
 }

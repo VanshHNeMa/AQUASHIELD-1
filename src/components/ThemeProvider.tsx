@@ -65,11 +65,11 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
         root.style.setProperty('--text-color', '#F5F5F7');
         root.style.setProperty('--text-secondary', '#A1A1AA');
       } else {
-        root.style.setProperty('--primary-color', '#365C4B');
-        root.style.setProperty('--border-color', '#E5E9E1');
+        root.style.setProperty('--primary-color', '#31566F');
+        root.style.setProperty('--border-color', '#DCE4EA');
         root.style.setProperty('--card-bg', '#FFFFFF');
-        root.style.setProperty('--text-color', '#263D35');
-        root.style.setProperty('--text-secondary', '#68756D');
+        root.style.setProperty('--text-color', '#263746');
+        root.style.setProperty('--text-secondary', '#667784');
       }
     };
 
@@ -79,31 +79,31 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const themeConfig = {
     algorithm: isDark ? theme.darkAlgorithm : theme.defaultAlgorithm,
     token: {
-      colorPrimary: isDark ? '#60A5FA' : '#365C4B',
-      colorInfo: isDark ? '#60A5FA' : '#789477',
-      colorSuccess: isDark ? '#4ADE80' : '#365C4B',
+      colorPrimary: isDark ? '#60A5FA' : '#31566F',
+      colorInfo: isDark ? '#60A5FA' : '#66849A',
+      colorSuccess: isDark ? '#4ADE80' : '#31566F',
       colorWarning: isDark ? '#FACC15' : '#F4C66A',
       colorError: isDark ? '#FB7185' : '#F17C85',
       borderRadius: 8,
       fontSize: 14,
       fontFamily: "'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
-      colorBgLayout: isDark ? '#121212' : '#F7F8F3',
+      colorBgLayout: isDark ? '#121212' : '#F5F7F9',
       colorBgContainer: isDark ? '#252529' : '#FFFFFF',
       colorBgElevated: isDark ? '#2C2C30' : '#FFFFFF',
-      colorBorder: isDark ? '#38383F' : '#E5E9E1',
-      colorBorderSecondary: isDark ? '#38383F' : '#E5E9E1',
-      colorText: isDark ? '#F5F5F7' : '#263D35',
-      colorTextHeading: isDark ? '#F5F5F7' : '#263D35',
-      colorTextSecondary: isDark ? '#A1A1AA' : '#68756D',
+      colorBorder: isDark ? '#38383F' : '#DCE4EA',
+      colorBorderSecondary: isDark ? '#38383F' : '#DCE4EA',
+      colorText: isDark ? '#F5F5F7' : '#263746',
+      colorTextHeading: isDark ? '#F5F5F7' : '#263746',
+      colorTextSecondary: isDark ? '#A1A1AA' : '#667784',
       ...(isDark
         ? {}
         : {
-            colorPrimaryHover: '#789477',
-            colorLink: '#365C4B',
-            colorLinkHover: '#789477',
-            colorBgTextHover: '#E8EDE4',
-            controlItemBgActive: '#E8EDE4',
-            controlItemBgHover: '#F7F8F3',
+            colorPrimaryHover: '#66849A',
+            colorLink: '#31566F',
+            colorLinkHover: '#66849A',
+            colorBgTextHover: '#E5EBF0',
+            controlItemBgActive: '#E5EBF0',
+            controlItemBgHover: '#F5F7F9',
           }),
     },
   };

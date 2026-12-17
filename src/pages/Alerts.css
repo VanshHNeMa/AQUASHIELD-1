@@ -1,13 +1,13 @@
 :root {
-  --bg: #F7F8F3;
+  --bg: #F5F7F9;
   --panel: #FFFFFF;
-  --muted: #68756D;
-  --text: #263D35;
-  --accent: #365C4B;            /* sage primary */
+  --muted: #667784;
+  --text: #263746;
+  --accent: #31566F;            /* clinical blue primary */
   --danger: #b91c1c;
   --warning: #b45309;
-  --info: #789477;
-  --success: #365C4B;
+  --info: #66849A;
+  --success: #31566F;
 }
 
 [data-theme="dark"] {
@@ -161,33 +161,33 @@
   .priority-chip { padding:5px 8px; font-size:0.75rem; }
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .alerts-hero {
-  background: linear-gradient(90deg, #365C4B, #789477);
+  background: #31566F;
 }
 
 [data-theme="light"] .alert-stat-card,
 [data-theme="light"] .filter-card,
 [data-theme="light"] .alert-card {
-  border: 1px solid #E5E9E1;
+  border: 1px solid #DCE4EA;
 }
 
 [data-theme="light"] .filter-button {
-  border-color: #E5E9E1;
-  color: #263D35;
+  border-color: #DCE4EA;
+  color: #263746;
 }
 
 [data-theme="light"] .filter-button.active {
-  background: #E8EDE4;
-  border-color: #789477;
-  color: #365C4B;
+  background: #E5EBF0;
+  border-color: #66849A;
+  color: #31566F;
 }
 
 [data-theme="light"] .alert-footer {
-  border-top-color: #E5E9E1;
+  border-top-color: #DCE4EA;
 }
 
 [data-theme="light"] .btn-outline {
-  border-color: #E5E9E1;
-  color: #263D35;
+  border-color: #DCE4EA;
+  color: #263746;
 }

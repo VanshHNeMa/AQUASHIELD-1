@@ -479,55 +479,55 @@
   background: var(--primary-color);
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .asha-communication .workers-card,
 [data-theme="light"] .asha-communication .communications-card,
 [data-theme="light"] .asha-communication .alerts-card {
   background: #FFFFFF;
-  border-color: #E5E9E1;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .asha-communication .worker-item,
 [data-theme="light"] .asha-communication .alert-item {
-  background: #F7F8F3;
-  border-color: #E5E9E1;
+  background: #F5F7F9;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .asha-communication .worker-item:hover {
-  border-color: #365C4B;
-  box-shadow: 0 2px 8px rgba(54, 92, 75, 0.12);
+  border-color: #31566F;
+  box-shadow: 0 2px 8px rgba(49, 86, 111, 0.12);
 }
 
 [data-theme="light"] .asha-communication .worker-item.selected {
-  border-color: #365C4B;
-  background: #E8EDE4;
-  box-shadow: 0 2px 8px rgba(54, 92, 75, 0.2);
+  border-color: #31566F;
+  background: #E5EBF0;
+  box-shadow: 0 2px 8px rgba(49, 86, 111, 0.2);
 }
 
 [data-theme="light"] .asha-communication .alert-item.low {
-  border-left-color: #365C4B;
-  background: #E8EDE4;
+  border-left-color: #31566F;
+  background: #E5EBF0;
 }
 
 [data-theme="light"] .asha-communication .ant-btn-primary {
-  background: #365C4B;
-  border-color: #365C4B;
+  background: #31566F;
+  border-color: #31566F;
   color: #FFFFFF;
 }
 
 [data-theme="light"] .asha-communication .ant-btn-primary:hover {
-  background: #789477;
-  border-color: #789477;
+  background: #66849A;
+  border-color: #66849A;
 }
 
 [data-theme="light"] .asha-communication .workers-list::-webkit-scrollbar-track,
 [data-theme="light"] .asha-communication .communications-card .ant-card-body::-webkit-scrollbar-track,
 [data-theme="light"] .asha-communication .alerts-list::-webkit-scrollbar-track {
-  background: #F7F8F3;
+  background: #F5F7F9;
 }
 
 [data-theme="light"] .asha-communication .workers-list::-webkit-scrollbar-thumb,
 [data-theme="light"] .asha-communication .communications-card .ant-card-body::-webkit-scrollbar-thumb,
 [data-theme="light"] .asha-communication .alerts-list::-webkit-scrollbar-thumb {
-  background: #789477;
+  background: #66849A;
 }

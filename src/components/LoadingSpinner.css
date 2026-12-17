@@ -15,7 +15,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(247, 248, 243, 0.85);
+  background: rgba(245, 247, 249, 0.85);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;

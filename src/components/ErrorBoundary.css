@@ -211,25 +211,25 @@
   }
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .error-boundary {
-  background: #F7F8F3;
+  background: #F5F7F9;
 }
 
 [data-theme="light"] .error-technical {
-  background: #E8EDE4;
+  background: #E5EBF0;
 }
 
 [data-theme="light"] .error-technical summary:hover,
 [data-theme="light"] .error-stack {
-  background: #F7F8F3;
+  background: #F5F7F9;
 }
 
 [data-theme="light"] .error-boundary .ant-btn-primary {
-  background: #365C4B;
+  background: #31566F;
   color: #FFFFFF;
 }
 
 [data-theme="light"] .error-boundary .ant-btn-primary:hover {
-  background: #789477;
+  background: #66849A;
 }

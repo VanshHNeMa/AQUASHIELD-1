@@ -141,7 +141,7 @@ const FallbackMap: React.FC = () => {
   return (
     <div style={{
       padding: '20px',
-      background: isDark ? '#001529' : '#F7F8F3',
+      background: isDark ? '#001529' : '#F5F7F9',
       minHeight: '100vh'
     }}>
       <div style={{
@@ -152,7 +152,7 @@ const FallbackMap: React.FC = () => {
         backdropFilter: 'blur(10px)'
       }}>
         <Title level={2} style={{ 
-          color: isDark ? '#fff' : '#263D35',
+          color: isDark ? '#fff' : '#263746',
           textAlign: 'center',
           marginBottom: '20px'
         }}>
@@ -222,9 +222,9 @@ const FallbackMap: React.FC = () => {
                   </div>
                 }
               >
-                <div style={{ color: isDark ? '#fff' : '#263D35' }}>
+                <div style={{ color: isDark ? '#fff' : '#263746' }}>
                   <Title level={5} style={{ 
-                    color: isDark ? '#fff' : '#263D35',
+                    color: isDark ? '#fff' : '#263746',
                     marginBottom: '8px'
                   }}>
                     {location.name}
@@ -238,7 +238,7 @@ const FallbackMap: React.FC = () => {
                     <Tag>{getTypeLabel(location.type)}</Tag>
                     
                     <Text style={{ 
-                      color: isDark ? '#ccc' : '#68756D',
+                      color: isDark ? '#ccc' : '#667784',
                       fontSize: '12px'
                     }}>
                       {location.details.description.substring(0, 80)}...
@@ -251,13 +251,13 @@ const FallbackMap: React.FC = () => {
                     )}
                     
                     {location.details.waterQuality && (
-                      <Text style={{ color: isDark ? '#1890ff' : '#365C4B' }}>
+                      <Text style={{ color: isDark ? '#1890ff' : '#31566F' }}>
                         Quality: {location.details.waterQuality}
                       </Text>
                     )}
                     
                     <Text style={{ 
-                      color: isDark ? '#666' : '#68756D',
+                      color: isDark ? '#666' : '#667784',
                       fontSize: '10px'
                     }}>
                       Updated: {new Date(location.details.lastUpdated).toLocaleDateString()}

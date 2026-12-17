@@ -1446,14 +1446,14 @@
   }
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .education-page {
-  background: #F7F8F3;
-  color: #263D35;
+  background: #F5F7F9;
+  color: #263746;
 }
 
 [data-theme="light"] .education-hero {
-  background: linear-gradient(135deg, #365C4B 0%, #789477 100%);
+  background: #31566F;
   color: #FFFFFF;
 }
 
@@ -1465,7 +1465,7 @@
 }
 
 [data-theme="light"] .education-hero .stat-number {
-  color: #E8EDE4;
+  color: #E5EBF0;
 }
 
 [data-theme="light"] .language-section,
@@ -1477,7 +1477,7 @@
 [data-theme="light"] .categories-section,
 [data-theme="light"] .quick-guide-section,
 [data-theme="light"] .resources-section {
-  background: #F7F8F3;
+  background: #F5F7F9;
 }
 
 [data-theme="light"] .section-title,
@@ -1491,7 +1491,7 @@
 [data-theme="light"] .disease-modal-title,
 [data-theme="light"] .disease-section-title,
 [data-theme="light"] .disease-video-title {
-  color: #263D35 !important;
+  color: #263746 !important;
 }
 
 [data-theme="light"] .section-subtitle,
@@ -1504,7 +1504,7 @@
 [data-theme="light"] .prevention-card p,
 [data-theme="light"] .language-card .language-native,
 [data-theme="light"] .disease-video-meta {
-  color: #68756D !important;
+  color: #667784 !important;
 }
 
 [data-theme="light"] .language-card,
@@ -1515,20 +1515,20 @@
 [data-theme="light"] .resource-card,
 [data-theme="light"] .disease-video-card {
   background: #FFFFFF;
-  border-color: #E5E9E1;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .language-card:hover,
 [data-theme="light"] .category-card:hover,
 [data-theme="light"] .quick-card:hover,
 [data-theme="light"] .resource-card:hover {
-  background: #E8EDE4;
-  border-color: #365C4B;
+  background: #E5EBF0;
+  border-color: #31566F;
 }
 
 [data-theme="light"] .language-card.active {
-  background: #365C4B;
-  border-color: #365C4B;
+  background: #31566F;
+  border-color: #31566F;
   color: #FFFFFF;
 }
 
@@ -1538,13 +1538,13 @@
 }
 
 [data-theme="light"] .category-card.active {
-  background: #E8EDE4;
-  border-color: #365C4B;
+  background: #E5EBF0;
+  border-color: #31566F;
 }
 
 [data-theme="light"] .category-icon {
-  background: #E8EDE4;
-  color: #365C4B;
+  background: #E5EBF0;
+  color: #31566F;
 }
 
 [data-theme="light"] .quick-icon,
@@ -1554,23 +1554,23 @@
 [data-theme="light"] .video-coming-soon .anticon,
 [data-theme="light"] .disease-section-title svg,
 [data-theme="light"] .disease-icon-small {
-  color: #365C4B;
+  color: #31566F;
 }
 
 [data-theme="light"] .no-videos,
 [data-theme="light"] .video-coming-soon,
 [data-theme="light"] .video-thumbnail {
-  background: #E8EDE4;
-  color: #68756D;
+  background: #E5EBF0;
+  color: #667784;
 }
 
 [data-theme="light"] .emergency-section {
-  background: linear-gradient(135deg, #365C4B 0%, #263D35 100%);
+  background: #31566F;
 }
 
 [data-theme="light"] .emergency-box {
   background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(232, 237, 228, 0.35);
+  border-color: rgba(229, 235, 240, 0.35);
   color: #FFFFFF;
 }
 
@@ -1579,7 +1579,7 @@
 }
 
 [data-theme="light"] .emergency-section p {
-  color: rgba(247, 248, 243, 0.92) !important;
+  color: rgba(245, 247, 249, 0.92) !important;
 }
 
 [data-theme="light"] .disease-info-modal .ant-modal-content,
@@ -1588,22 +1588,22 @@
 }
 
 [data-theme="light"] .disease-info-modal .ant-modal-header {
-  background: #F7F8F3;
-  border-bottom-color: #E5E9E1;
+  background: #F5F7F9;
+  border-bottom-color: #DCE4EA;
 }
 
 [data-theme="light"] .disease-info-modal .ant-modal-footer,
 [data-theme="light"] .disease-modal-content .ant-list-item,
 [data-theme="light"] .disease-info-modal .ant-divider {
-  border-color: #E5E9E1;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .disease-info-modal .ant-btn-primary {
-  background: #365C4B;
+  background: #31566F;
   color: #FFFFFF;
 }
 
 [data-theme="light"] .disease-info-modal .ant-btn-primary:hover {
-  background: #789477;
+  background: #66849A;
 }
 

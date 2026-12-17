@@ -86,33 +86,33 @@
   color: #666;
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .gov-header-pill {
-  background: #E8EDE4;
-  color: #365C4B;
-  border-color: #E5E9E1;
+  background: #E5EBF0;
+  color: #31566F;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .gov-subtitle,
 [data-theme="light"] .hint-text,
 [data-theme="light"] .credentials-hint {
-  color: #68756D;
+  color: #667784;
 }
 
 [data-theme="light"] .asha-card {
-  border-top-color: #365C4B;
+  border-top-color: #31566F;
 }
 
 [data-theme="light"] .gov-user-card {
-  border-top-color: #789477;
+  border-top-color: #66849A;
 }
 
 [data-theme="light"] .credentials-box {
-  background: #F7F8F3;
-  border-color: #E5E9E1;
+  background: #F5F7F9;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .credentials-row code {
-  background: #E8EDE4;
-  color: #263D35;
+  background: #E5EBF0;
+  color: #263746;
 }

@@ -209,13 +209,13 @@
   }
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .dashboard-header h1 {
-  color: #263D35;
+  color: #263746;
 }
 
 [data-theme="light"] .stats-row .ant-card {
-  border-color: #E5E9E1;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .stats-row .ant-col:nth-child(4n + 1) .ant-card,
@@ -225,23 +225,23 @@
 
 [data-theme="light"] .stats-row .ant-col:nth-child(4n + 2) .ant-card,
 [data-theme="light"] .stats-row .ant-col:nth-child(4n + 4) .ant-card {
-  background: #E8EDE4;
+  background: #E5EBF0;
 }
 
 [data-theme="light"] .hotspot-name {
-  color: #263D35;
+  color: #263746;
 }
 
 [data-theme="light"] .hotspot-details,
 [data-theme="light"] .water-source-item p {
-  color: #68756D;
+  color: #667784;
 }
 
 [data-theme="light"] .water-source-item,
 [data-theme="light"] .resource-item {
-  border-bottom-color: #E5E9E1;
+  border-bottom-color: #DCE4EA;
 }
 
 [data-theme="light"] .resource-count {
-  color: #365C4B;
+  color: #31566F;
 }

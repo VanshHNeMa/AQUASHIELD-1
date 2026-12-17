@@ -707,71 +707,73 @@
   background: linear-gradient(135deg, #5b21b6, #7c3aed);
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .community {
-  background: #F7F8F3;
+  background: #F5F7F9;
 }
 
 [data-theme="light"] .community::before {
   background:
-    radial-gradient(circle at 20% 50%, rgba(54, 92, 75, 0.06) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(120, 148, 119, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 40% 80%, rgba(232, 237, 228, 0.35) 0%, transparent 50%);
+    radial-gradient(circle at 20% 50%, rgba(49, 86, 111, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(102, 132, 154, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(229, 235, 240, 0.35) 0%, transparent 50%);
 }
 
 [data-theme="light"] .community .page-header {
   background: #FFFFFF;
-  border-color: #E5E9E1;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .community .page-header h1 {
-  background: linear-gradient(135deg, #365C4B 0%, #789477 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: #263746;
+  background-clip: unset;
+  color: #263746;
 }
 
 [data-theme="light"] .community .page-header p {
-  color: #68756D;
+  color: #667784;
 }
 
 [data-theme="light"] .community .main-form-card,
 [data-theme="light"] .community .step-card,
 [data-theme="light"] .community .info-card {
   background: #FFFFFF;
-  border-color: #E5E9E1;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .community .step-card .ant-card-head,
 [data-theme="light"] .community .info-card .ant-card-head {
-  background: #E8EDE4;
-  border-bottom-color: #E5E9E1;
+  background: #E5EBF0;
+  border-bottom-color: #DCE4EA;
 }
 
 [data-theme="light"] .community .step-card .ant-card-head-title,
 [data-theme="light"] .community .info-card .ant-card-head-title {
-  background: linear-gradient(135deg, #365C4B 0%, #789477 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: #31566F;
+  background-clip: unset;
+  color: #31566F;
 }
 
 [data-theme="light"] .community .ant-form-item-label > label,
 [data-theme="light"] .community .ant-steps-item-title,
 [data-theme="light"] .community .ant-result-title {
-  color: #263D35 !important;
+  color: #263746 !important;
 }
 
 [data-theme="light"] .community .ant-steps-item-description,
 [data-theme="light"] .community .ant-result-subtitle {
-  color: #68756D !important;
+  color: #667784 !important;
 }
 
 [data-theme="light"] .community .ant-input,
 [data-theme="light"] .community .ant-select-selector,
 [data-theme="light"] .community .ant-input-number {
   background: #FFFFFF;
-  border-color: #E5E9E1;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .community .ant-input:focus,
@@ -780,45 +782,45 @@
 [data-theme="light"] .community .ant-input:hover,
 [data-theme="light"] .community .ant-select-selector:hover,
 [data-theme="light"] .community .ant-input-number:hover {
-  border-color: #365C4B;
-  box-shadow: 0 0 0 3px rgba(54, 92, 75, 0.12);
+  border-color: #31566F;
+  box-shadow: 0 0 0 3px rgba(49, 86, 111, 0.12);
 }
 
 [data-theme="light"] .community .ant-btn-primary {
-  background: #365C4B;
+  background: #31566F;
   color: #FFFFFF;
 }
 
 [data-theme="light"] .community .ant-btn-primary:hover {
-  background: #789477;
+  background: #66849A;
 }
 
 [data-theme="light"] .community .form-actions {
-  border-top-color: #E5E9E1;
+  border-top-color: #DCE4EA;
 }
 
 [data-theme="light"] .community .symptom-checkbox {
   background: #FFFFFF;
-  border: 1px solid #E5E9E1;
+  border: 1px solid #DCE4EA;
 }
 
 [data-theme="light"] .community .symptom-checkbox:hover {
-  background: #E8EDE4;
+  background: #E5EBF0;
 }
 
 [data-theme="light"] .community .review-section {
-  background: #E8EDE4;
-  border: 1px solid #E5E9E1;
+  background: #E5EBF0;
+  border: 1px solid #DCE4EA;
 }
 
 [data-theme="light"] .community .prevention-list li {
-  color: #365C4B;
+  color: #31566F;
 }
 
 [data-theme="light"] .community::-webkit-scrollbar-thumb {
-  background: #789477;
+  background: #66849A;
 }
 
 [data-theme="light"] .community::-webkit-scrollbar-thumb:hover {
-  background: #365C4B;
+  background: #31566F;
 }

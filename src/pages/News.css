@@ -9,7 +9,7 @@
 }
 
 .news-container.light {
-  background-color: #F7F8F3;
+  background-color: #F5F7F9;
 }
 
 .news-wrapper {
@@ -53,7 +53,7 @@
 }
 
 .header-title.light {
-  color: #263D35;
+  color: #263746;
 }
 
 .header-subtitle {
@@ -65,7 +65,7 @@
 }
 
 .header-subtitle.light {
-  color: #68756D;
+  color: #667784;
 }
 
 /* Controls */
@@ -131,12 +131,12 @@
 
 .theme-toggle.light {
   background-color: #FFFFFF;
-  color: #263D35;
-  border: 1px solid #E5E9E1;
+  color: #263746;
+  border: 1px solid #DCE4EA;
 }
 
 .theme-toggle.light:hover {
-  background-color: #E8EDE4;
+  background-color: #E5EBF0;
 }
 
 /* Category Filter */
@@ -183,13 +183,13 @@
 
 .category-button.inactive.light {
   background-color: #FFFFFF;
-  color: #263D35;
-  border: 1px solid #E5E9E1;
+  color: #263746;
+  border: 1px solid #DCE4EA;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .category-button.inactive.light:hover {
-  background-color: #E8EDE4;
+  background-color: #E5EBF0;
 }
 
 .category-button .emoji {
@@ -287,7 +287,7 @@
 
 .article-card.light {
   background-color: #FFFFFF;
-  border: 1px solid #E5E9E1;
+  border: 1px solid #DCE4EA;
 }
 
 .article-image-wrapper {
@@ -343,7 +343,7 @@
 }
 
 .article-title.light {
-  color: #263D35;
+  color: #263746;
 }
 
 .article-card:hover .article-title {
@@ -364,7 +364,7 @@
 }
 
 .article-description.light {
-  color: #68756D;
+  color: #667784;
 }
 
 /* Article Footer */
@@ -390,7 +390,7 @@
 }
 
 .article-time svg.light {
-  color: #68756D;
+  color: #667784;
 }
 
 .article-time span {
@@ -429,7 +429,7 @@
 }
 
 .article-author-wrapper.light {
-  border-top: 1px solid #E5E9E1;
+  border-top: 1px solid #DCE4EA;
 }
 
 .article-author {
@@ -461,7 +461,7 @@
 }
 
 .skeleton-image.light {
-  background-color: #E8EDE4;
+  background-color: #E5EBF0;
 }
 
 .skeleton-content {
@@ -479,7 +479,7 @@
 }
 
 .skeleton-line.light {
-  background-color: #E8EDE4;
+  background-color: #E5EBF0;
 }
 
 .skeleton-line.short {
@@ -520,7 +520,7 @@
 }
 
 .no-results svg.light {
-  color: #68756D;
+  color: #667784;
 }
 
 .no-results p {
@@ -532,7 +532,7 @@
 }
 
 .no-results p.light {
-  color: #68756D;
+  color: #667784;
 }
 
 /* API Info Footer */
@@ -547,7 +547,7 @@
 }
 
 .api-info.light {
-  background-color: #E8EDE4;
+  background-color: #E5EBF0;
 }
 
 .api-info-content {
@@ -574,7 +574,7 @@
 }
 
 .api-info-title.light {
-  color: #263D35;
+  color: #263746;
 }
 
 .api-info-list {
@@ -592,7 +592,7 @@
 }
 
 .api-info-list.light {
-  color: #68756D;
+  color: #667784;
 }
 
 .api-info-link {
@@ -605,42 +605,42 @@
   text-decoration: underline;
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .header-icon {
-  background: linear-gradient(to right, #365C4B, #789477);
+  background: #31566F;
 }
 
 [data-theme="light"] .refresh-button {
-  background-color: #365C4B;
+  background-color: #31566F;
 }
 
 [data-theme="light"] .refresh-button:hover {
-  background-color: #789477;
+  background-color: #66849A;
 }
 
 [data-theme="light"] .category-button.active {
-  background: linear-gradient(to right, #365C4B, #789477);
+  background: #31566F;
 }
 
 [data-theme="light"] .source-tag {
-  background-color: #365C4B;
+  background-color: #31566F;
 }
 
 [data-theme="light"] .article-card.light:hover .article-title {
-  color: #365C4B;
+  color: #31566F;
 }
 
 [data-theme="light"] .article-time span,
 [data-theme="light"] .article-author {
-  color: #68756D;
+  color: #667784;
 }
 
 [data-theme="light"] .article-link,
 [data-theme="light"] .api-info-icon,
 [data-theme="light"] .api-info-link {
-  color: #365C4B;
+  color: #31566F;
 }
 
 [data-theme="light"] .article-link:hover {
-  color: #789477;
+  color: #66849A;
 }

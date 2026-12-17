@@ -379,46 +379,46 @@
 }
 
 .marker-monitoring_station {
-  background: linear-gradient(135deg, #4A7C6F, #365C4B);
+  background: linear-gradient(135deg, #66849A, #31566F);
 }
 
 .marker-treatment_plant {
   background: linear-gradient(135deg, var(--brand-primary-btn), var(--brand-sky));
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .map-container {
-  background: #F7F8F3;
+  background: #F5F7F9;
 }
 
 [data-theme="light"] .map-header {
   background: rgba(255, 255, 255, 0.95);
-  border-bottom-color: #E5E9E1;
+  border-bottom-color: #DCE4EA;
 }
 
 [data-theme="light"] .map-header h2 {
-  color: #263D35;
-  background: linear-gradient(135deg, #365C4B, #789477);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #263746;
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  -webkit-text-fill-color: #263746;
 }
 
 [data-theme="light"] .weather-widget,
 [data-theme="light"] .stats-panel,
 [data-theme="light"] .map-loading {
   background: rgba(255, 255, 255, 0.95);
-  border-color: #E5E9E1;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .weather-widget .ant-card-head-title {
-  color: #365C4B;
+  color: #31566F;
 }
 
 [data-theme="light"] .stats-panel .ant-statistic-title {
-  color: #68756D;
+  color: #667784;
 }
 
 [data-theme="light"] .directions-modal .ant-modal-header {
-  background: linear-gradient(135deg, #365C4B, #789477);
+  background: #31566F;
 }

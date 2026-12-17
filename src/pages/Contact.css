@@ -523,22 +523,22 @@
   }
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .contact-page {
-  background: #F7F8F3;
+  background: #F5F7F9;
 }
 
 [data-theme="light"] .contact-hero {
-  background: linear-gradient(135deg, #365C4B 0%, #789477 100%);
+  background: #31566F;
   color: #FFFFFF;
 }
 
 [data-theme="light"] .section-title {
-  color: #263D35;
+  color: #263746;
 }
 
 [data-theme="light"] .section-description {
-  color: #68756D;
+  color: #667784;
 }
 
 [data-theme="light"] .contact-info-section {
@@ -547,59 +547,59 @@
 
 [data-theme="light"] .contact-info-card {
   background: #FFFFFF;
-  border: 1px solid #E5E9E1;
+  border: 1px solid #DCE4EA;
 }
 
 [data-theme="light"] .contact-icon {
-  color: #365C4B;
+  color: #31566F;
 }
 
 [data-theme="light"] .contact-title,
 [data-theme="light"] .contact-value {
-  color: #263D35;
+  color: #263746;
 }
 
 [data-theme="light"] .contact-description {
-  color: #68756D;
+  color: #667784;
 }
 
 [data-theme="light"] .contact-link {
-  color: #365C4B;
+  color: #31566F;
 }
 
 [data-theme="light"] .contact-link:hover {
-  color: #789477;
+  color: #66849A;
 }
 
 [data-theme="light"] .contact-form-section {
-  background: #F7F8F3;
+  background: #F5F7F9;
 }
 
 [data-theme="light"] .contact-form-card,
 [data-theme="light"] .map-card {
   background: #FFFFFF;
-  border: 1px solid #E5E9E1;
+  border: 1px solid #DCE4EA;
 }
 
 [data-theme="light"] .form-title,
 [data-theme="light"] .map-title,
 [data-theme="light"] .contact-form .ant-form-item-label > label,
 [data-theme="light"] .map-content h4 {
-  color: #263D35;
+  color: #263746;
 }
 
 [data-theme="light"] .form-description,
 [data-theme="light"] .map-content p {
-  color: #68756D;
+  color: #667784;
 }
 
 [data-theme="light"] .map-placeholder {
-  background: #E8EDE4;
-  border-color: #E5E9E1;
+  background: #E5EBF0;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .map-icon {
-  color: #365C4B;
+  color: #31566F;
 }
 
 [data-theme="light"] .office-locations {
@@ -608,43 +608,43 @@
 
 [data-theme="light"] .office-card {
   background: #FFFFFF;
-  border: 1px solid #E5E9E1;
+  border: 1px solid #DCE4EA;
 }
 
 [data-theme="light"] .office-city {
-  color: #263D35;
+  color: #263746;
 }
 
 [data-theme="light"] .office-type {
-  color: #789477;
+  color: #66849A;
 }
 
 [data-theme="light"] .detail-icon {
-  color: #365C4B;
+  color: #31566F;
 }
 
 [data-theme="light"] .office-detail .ant-typography,
 [data-theme="light"] .office-detail a {
-  color: #68756D;
+  color: #667784;
 }
 
 [data-theme="light"] .office-detail a:hover {
-  color: #365C4B;
+  color: #31566F;
 }
 
 [data-theme="light"] .contact-social {
-  background: #F7F8F3;
+  background: #F5F7F9;
 }
 
 [data-theme="light"] .social-card {
   background: #FFFFFF;
-  border: 1px solid #E5E9E1;
+  border: 1px solid #DCE4EA;
 }
 
 [data-theme="light"] .social-title {
-  color: #263D35;
+  color: #263746;
 }
 
 [data-theme="light"] .social-description {
-  color: #68756D;
+  color: #667784;
 }

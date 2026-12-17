@@ -822,13 +822,13 @@
   }
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .login-page {
-  background: linear-gradient(135deg, #F7F8F3 0%, #E8EDE4 100%);
+  background: #F5F7F9;
 }
 
 [data-theme="light"] .login-background-overlay {
-  background: rgba(54, 92, 75, 0.04);
+  background: rgba(49, 86, 111, 0.03);
 }
 
 [data-theme="light"] .login-card,
@@ -836,101 +836,105 @@
 [data-theme="light"] .register-split-card,
 [data-theme="light"] .auth-right-panel {
   background: #FFFFFF;
-  border-color: #E5E9E1;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .login-card::before {
-  background: linear-gradient(90deg, #365C4B, #789477, #E8EDE4);
+  background: linear-gradient(90deg, #31566F, #66849A, #E5EBF0);
 }
 
 [data-theme="light"] .auth-left-panel {
-  background: linear-gradient(160deg, #365C4B 0%, #789477 100%);
+  background: #31566F;
 }
 
 [data-theme="light"] .social-button-left {
   background: #FFFFFF !important;
-  color: #263D35 !important;
+  color: #263746 !important;
 }
 
 [data-theme="light"] .social-button-left:hover {
-  background: #E8EDE4 !important;
-  color: #365C4B !important;
+  background: #E5EBF0 !important;
+  color: #31566F !important;
 }
 
 [data-theme="light"] .demo-toggle-link {
-  color: #E8EDE4 !important;
+  color: #E5EBF0 !important;
 }
 
 [data-theme="light"] .login-title {
-  color: #263D35 !important;
-  background: linear-gradient(135deg, #365C4B, #789477);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #263746 !important;
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: #263746;
+  background-clip: unset;
 }
 
 [data-theme="light"] .login-subtitle,
 [data-theme="light"] .demo-description,
 [data-theme="light"] .signup-text,
 [data-theme="light"] .footer-link {
-  color: #68756D !important;
+  color: #667784 !important;
 }
 
 [data-theme="light"] .login-form .ant-form-item-label > label,
 [data-theme="light"] .remember-checkbox .ant-checkbox-wrapper {
-  color: #263D35;
+  color: #263746;
 }
 
 [data-theme="light"] .login-input {
-  border-color: #E5E9E1 !important;
+  border-color: #DCE4EA !important;
   background: #FFFFFF !important;
-  color: #263D35 !important;
+  color: #263746 !important;
 }
 
 [data-theme="light"] .login-input:hover,
 [data-theme="light"] .login-input:focus {
-  border-color: #365C4B !important;
-  box-shadow: 0 0 0 3px rgba(54, 92, 75, 0.12) !important;
+  border-color: #31566F !important;
+  box-shadow: 0 0 0 3px rgba(49, 86, 111, 0.12) !important;
 }
 
 [data-theme="light"] .input-icon {
-  color: #68756D;
+  color: #667784;
 }
 
 [data-theme="light"] .forgot-link,
 [data-theme="light"] .signup-link,
 [data-theme="light"] .footer-link:hover {
-  color: #365C4B !important;
+  color: #31566F !important;
 }
 
 [data-theme="light"] .forgot-link:hover,
 [data-theme="light"] .signup-link:hover {
-  color: #789477 !important;
+  color: #66849A !important;
 }
 
 [data-theme="light"] .login-button {
-  background: linear-gradient(135deg, #365C4B 0%, #789477 100%) !important;
+  background: #31566F !important;
   color: #FFFFFF !important;
 }
 
+[data-theme="light"] .login-button:hover {
+  background: #66849A !important;
+}
+
 [data-theme="light"] .demo-toggle {
-  color: #365C4B !important;
-  border-color: #E5E9E1 !important;
+  color: #31566F !important;
+  border-color: #DCE4EA !important;
 }
 
 [data-theme="light"] .demo-toggle:hover {
-  background: #E8EDE4 !important;
-  border-color: #365C4B !important;
+  background: #E5EBF0 !important;
+  border-color: #31566F !important;
 }
 
 [data-theme="light"] .demo-card {
-  border-color: #E5E9E1 !important;
+  border-color: #DCE4EA !important;
 }
 
 [data-theme="light"] .demo-card:hover {
-  border-color: #365C4B !important;
+  border-color: #31566F !important;
 }
 
 [data-theme="light"] .login-footer {
-  border-top-color: #E5E9E1;
+  border-top-color: #DCE4EA;
 }

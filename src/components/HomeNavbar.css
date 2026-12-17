@@ -16,8 +16,8 @@
 }
 
 .home-navbar.light-theme {
-  background: rgba(247, 248, 243, 0.96) !important;
-  border-bottom: 1px solid #E5E9E1 !important;
+  background: rgba(245, 247, 249, 0.96) !important;
+  border-bottom: 1px solid #DCE4EA !important;
 }
 
 /* Dark Theme */
@@ -647,93 +647,97 @@
   line-height: 1.2;
 }
 
-/* Sage & Ivory Light Mode Overrides for HomeNavbar */
+/* Clinical Blue & Warm Grey Light Mode Overrides for HomeNavbar */
 .light-theme .brand-icon {
-  background: linear-gradient(135deg, #365C4B, #789477);
+  background: #31566F;
 }
 
 .light-theme .water-drop::before {
-  background: #365C4B;
+  background: #31566F;
 }
 
 .light-theme .brand-name {
-  color: #365C4B;
+  color: #31566F;
 }
 
 .light-theme .brand-tagline {
-  color: #68756D;
+  color: #667784;
 }
 
 .light-theme .nav-link {
-  color: #263D35 !important;
+  color: #263746 !important;
 }
 
 .light-theme .nav-link::before {
-  background: linear-gradient(90deg, transparent, rgba(54, 92, 75, 0.1), transparent);
+  background: linear-gradient(90deg, transparent, rgba(49, 86, 111, 0.08), transparent);
 }
 
 .light-theme .nav-link:hover {
-  color: #365C4B !important;
-  background: #E8EDE4 !important;
+  color: #31566F !important;
+  background: #E5EBF0 !important;
 }
 
 .light-theme .nav-link-active {
-  color: #365C4B !important;
-  background: #E8EDE4 !important;
+  color: #31566F !important;
+  background: #E5EBF0 !important;
 }
 
 .light-theme .theme-toggle {
-  color: #68756D !important;
+  color: #667784 !important;
 }
 
 .light-theme .theme-toggle:hover {
-  color: #365C4B !important;
-  background: #E8EDE4 !important;
+  color: #31566F !important;
+  background: #E5EBF0 !important;
 }
 
 .light-theme .dashboard-btn {
-  color: #365C4B !important;
-  border-color: #365C4B !important;
+  color: #31566F !important;
+  border-color: #31566F !important;
 }
 
 .light-theme .dashboard-btn:hover {
-  background: #365C4B !important;
+  background: #31566F !important;
   color: #FFFFFF !important;
 }
 
 .light-theme .login-btn {
-  color: #263D35 !important;
+  color: #263746 !important;
 }
 
 .light-theme .login-btn:hover {
-  color: #365C4B !important;
-  background: #E8EDE4 !important;
+  color: #31566F !important;
+  background: #E5EBF0 !important;
 }
 
 .light-theme .register-btn {
-  background: linear-gradient(135deg, #365C4B, #789477) !important;
+  background: #31566F !important;
   color: #FFFFFF !important;
 }
 
+.light-theme .register-btn:hover {
+  background: #66849A !important;
+}
+
 .light-theme .user-menu-trigger:hover {
-  background: #E8EDE4 !important;
+  background: #E5EBF0 !important;
 }
 
 .light-theme .username {
-  color: #263D35;
+  color: #263746;
 }
 
 .light-theme .mobile-menu-toggle {
-  color: #263D35 !important;
+  color: #263746 !important;
 }
 
 .light-theme .mobile-menu {
-  background: rgba(247, 248, 243, 0.98);
-  border-bottom: 1px solid #E5E9E1;
+  background: rgba(245, 247, 249, 0.98);
+  border-bottom: 1px solid #DCE4EA;
 }
 
 .light-theme .mobile-nav {
-  border-bottom: 1px solid #E5E9E1;
+  border-bottom: 1px solid #DCE4EA;
 }
 
 .light-theme .mobile-nav-link,
@@ -741,7 +745,7 @@
 .light-theme .mobile-dashboard-btn,
 .light-theme .mobile-login-btn,
 .light-theme .mobile-logout-btn {
-  color: #263D35 !important;
+  color: #263746 !important;
 }
 
 .light-theme .mobile-nav-link:hover,
@@ -749,68 +753,68 @@
 .light-theme .mobile-dashboard-btn:hover,
 .light-theme .mobile-login-btn:hover,
 .light-theme .mobile-logout-btn:hover {
-  color: #365C4B !important;
-  background: #E8EDE4 !important;
+  color: #31566F !important;
+  background: #E5EBF0 !important;
 }
 
 .light-theme .mobile-nav-link-active {
-  color: #365C4B !important;
-  background: #E8EDE4 !important;
+  color: #31566F !important;
+  background: #E5EBF0 !important;
 }
 
 .light-theme .mobile-register-btn {
-  background: linear-gradient(135deg, #365C4B, #789477) !important;
+  background: #31566F !important;
   color: #FFFFFF !important;
 }
 
 .light-theme .language-selector {
-  border-color: #E5E9E1 !important;
+  border-color: #DCE4EA !important;
   background: #FFFFFF !important;
-  color: #263D35 !important;
+  color: #263746 !important;
 }
 
 .light-theme .language-selector:hover {
   background: #FFFFFF !important;
-  border-color: #365C4B !important;
+  border-color: #31566F !important;
 }
 
 [data-theme="light"] .language-option:hover {
-  background: #E8EDE4;
+  background: #E5EBF0;
 }
 
 [data-theme="light"] .language-name {
-  color: #263D35;
+  color: #263746;
 }
 
 [data-theme="light"] .language-native {
-  color: #68756D;
+  color: #667784;
 }
 
 [data-theme="light"] .language-region {
-  color: #68756D;
-  background: #E8EDE4;
+  color: #667784;
+  background: #E5EBF0;
 }
 
 .light-theme .mobile-language-selector {
-  border-bottom-color: #E5E9E1;
+  border-bottom-color: #DCE4EA;
 }
 
 .light-theme .mobile-language-toggle {
-  background: #E8EDE4 !important;
-  border-color: #E5E9E1 !important;
-  color: #263D35 !important;
+  background: #E5EBF0 !important;
+  border-color: #DCE4EA !important;
+  color: #263746 !important;
 }
 
 .light-theme .mobile-lang-option {
-  border-color: #E5E9E1 !important;
+  border-color: #DCE4EA !important;
   background: #FFFFFF !important;
-  color: #263D35 !important;
+  color: #263746 !important;
 }
 
 .light-theme .mobile-lang-option:hover,
 .light-theme .mobile-lang-option.active {
-  background: #E8EDE4 !important;
-  border-color: #365C4B !important;
+  background: #E5EBF0 !important;
+  border-color: #31566F !important;
 }
 /* Responsive Language Selector */
 @media (max-width: 768px) {

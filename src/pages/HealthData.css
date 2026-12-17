@@ -168,7 +168,7 @@
   }
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .health-data .ant-table-tbody > tr:hover > td {
-  background: #E8EDE4;
+  background: #E5EBF0;
 }

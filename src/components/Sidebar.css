@@ -75,7 +75,7 @@
 .app-sidebar.purple::before {
   background: 
     radial-gradient(circle at 20% 30%, rgba(94, 234, 212, 0.2) 0%, transparent 40%),
-    radial-gradient(circle at 80% 70%, rgba(120, 148, 119, 0.15) 0%, transparent 40%);
+    radial-gradient(circle at 80% 70%, rgba(102, 132, 154, 0.15) 0%, transparent 40%);
 }
 
 .app-sidebar.green {
@@ -891,90 +891,90 @@
   color: #121212 !important;
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .app-sidebar {
-  background: #365C4B !important;
-  border-right: 1px solid #E5E9E1 !important;
+  background: #31566F !important;
+  border-right: 1px solid #DCE4EA !important;
 }
 
 [data-theme="light"] .app-sidebar::before {
   background:
-    radial-gradient(circle at 25% 20%, rgba(120, 148, 119, 0.25), transparent 55%),
-    radial-gradient(circle at 85% 75%, rgba(232, 237, 228, 0.12), transparent 55%),
+    radial-gradient(circle at 25% 20%, rgba(102, 132, 154, 0.25), transparent 55%),
+    radial-gradient(circle at 85% 75%, rgba(229, 235, 240, 0.12), transparent 55%),
     linear-gradient(45deg, rgba(255, 255, 255, 0.04), transparent 70%);
 }
 
 [data-theme="light"] .logo-text {
-  background: linear-gradient(135deg, #FFFFFF, #E8EDE4);
+  background: linear-gradient(135deg, #FFFFFF, #E5EBF0);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 [data-theme="light"] .logo-text::after {
-  background: linear-gradient(90deg, #E8EDE4, transparent);
+  background: linear-gradient(90deg, #E5EBF0, transparent);
 }
 
 [data-theme="light"] .user-name {
-  background: linear-gradient(135deg, #FFFFFF, #E8EDE4);
+  background: linear-gradient(135deg, #FFFFFF, #E5EBF0);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 [data-theme="light"] .user-role {
-  background: linear-gradient(135deg, rgba(232, 237, 228, 0.9), rgba(247, 248, 243, 0.78));
+  background: linear-gradient(135deg, rgba(229, 235, 240, 0.92), rgba(245, 247, 249, 0.8));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 [data-theme="light"] .sidebar-scrollable-content::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #789477, #365C4B) !important;
+  background: linear-gradient(180deg, #66849A, #31566F) !important;
 }
 
 [data-theme="light"] .sidebar-scrollable-content::before {
-  background: linear-gradient(180deg, rgba(54, 92, 75, 0.85), transparent);
+  background: linear-gradient(180deg, rgba(49, 86, 111, 0.85), transparent);
 }
 
 [data-theme="light"] .sidebar-scrollable-content::after {
-  background: linear-gradient(0deg, rgba(54, 92, 75, 0.85), transparent);
+  background: linear-gradient(0deg, rgba(49, 86, 111, 0.85), transparent);
 }
 
 [data-theme="light"] .sidebar-menu .ant-menu-item::before {
-  background: linear-gradient(180deg, #E8EDE4, #789477);
+  background: linear-gradient(180deg, #E5EBF0, #66849A);
 }
 
 [data-theme="light"] .sidebar-menu .ant-menu-item-selected {
-  background: #789477 !important;
-  border-color: rgba(232, 237, 228, 0.45) !important;
+  background: #66849A !important;
+  border-color: rgba(229, 235, 240, 0.45) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 14px rgba(38, 61, 53, 0.25);
+  box-shadow: 0 4px 14px rgba(38, 55, 70, 0.25);
 }
 
 [data-theme="light"] .action-btn.active {
-  color: #E8EDE4 !important;
-  background: rgba(232, 237, 228, 0.22) !important;
+  color: #E5EBF0 !important;
+  background: rgba(229, 235, 240, 0.22) !important;
 }
 
 [data-theme="light"] .ant-badge-count {
-  background: #365C4B;
+  background: #31566F;
 }
 
 [data-theme="light"] .app-sidebar.light {
   background: #FFFFFF !important;
-  border-right: 1px solid #E5E9E1 !important;
+  border-right: 1px solid #DCE4EA !important;
 }
 
 [data-theme="light"] .app-sidebar.light .sidebar-header {
-  background: #F7F8F3 !important;
-  border-bottom: 1px solid #E5E9E1 !important;
+  background: #F5F7F9 !important;
+  border-bottom: 1px solid #DCE4EA !important;
 }
 
 [data-theme="light"] .app-sidebar.light .logo-text,
 [data-theme="light"] .app-sidebar.light .logo-icon,
 [data-theme="light"] .app-sidebar.light .logo-icon-collapsed {
-  background: linear-gradient(135deg, #365C4B, #789477);
+  background: linear-gradient(135deg, #31566F, #66849A);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -982,64 +982,64 @@
 
 [data-theme="light"] .app-sidebar.light .customize-btn,
 [data-theme="light"] .app-sidebar.light .collapse-btn {
-  color: #365C4B !important;
-  background: #E8EDE4;
-  border: 1px solid #E5E9E1;
+  color: #31566F !important;
+  background: #E5EBF0;
+  border: 1px solid #DCE4EA;
 }
 
 [data-theme="light"] .app-sidebar.light .customize-btn:hover,
 [data-theme="light"] .app-sidebar.light .collapse-btn:hover {
-  background: #789477 !important;
+  background: #66849A !important;
   color: #FFFFFF !important;
 }
 
 [data-theme="light"] .app-sidebar.light .user-profile {
-  background: #F7F8F3 !important;
-  border: 1px solid #E5E9E1 !important;
+  background: #F5F7F9 !important;
+  border: 1px solid #DCE4EA !important;
 }
 
 [data-theme="light"] .app-sidebar.light .user-name {
   background: none;
-  -webkit-text-fill-color: #263D35;
-  color: #263D35 !important;
+  -webkit-text-fill-color: #263746;
+  color: #263746 !important;
 }
 
 [data-theme="light"] .app-sidebar.light .user-role {
   background: none;
-  -webkit-text-fill-color: #68756D;
-  color: #68756D !important;
+  -webkit-text-fill-color: #667784;
+  color: #667784 !important;
 }
 
 [data-theme="light"] .app-sidebar.light .sidebar-menu .ant-menu-item {
-  color: #263D35 !important;
-  background: #F7F8F3 !important;
-  border-color: #E5E9E1 !important;
+  color: #263746 !important;
+  background: #F5F7F9 !important;
+  border-color: #DCE4EA !important;
 }
 
 [data-theme="light"] .app-sidebar.light .sidebar-menu .ant-menu-item:hover {
-  background: #E8EDE4 !important;
-  color: #365C4B !important;
-  border-color: #789477 !important;
+  background: #E5EBF0 !important;
+  color: #31566F !important;
+  border-color: #66849A !important;
 }
 
 [data-theme="light"] .app-sidebar.light .sidebar-menu .ant-menu-item-selected {
-  background: #365C4B !important;
+  background: #31566F !important;
   color: #FFFFFF !important;
-  border-color: #365C4B !important;
+  border-color: #31566F !important;
 }
 
 [data-theme="light"] .app-sidebar.light .sidebar-menu .ant-menu-item-selected::before {
-  background: #789477;
+  background: #66849A;
 }
 
 [data-theme="light"] .customization-drawer .ant-drawer-content {
-  background: #F7F8F3;
+  background: #F5F7F9;
 }
 
 [data-theme="light"] .theme-btn.active {
-  background: #365C4B;
+  background: #31566F;
   color: #FFFFFF;
-  border-color: #365C4B;
+  border-color: #31566F;
 }
 
 /* Custom Scrollbar */

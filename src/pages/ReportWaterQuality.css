@@ -201,51 +201,51 @@ div::-webkit-scrollbar-thumb:hover {
   }
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .water-quality-wrapper .stat-card {
   background: #FFFFFF;
-  border-color: #E5E9E1;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .water-quality-wrapper .ant-form-item-label label {
-  color: #263D35 !important;
+  color: #263746 !important;
 }
 
 [data-theme="light"] .water-quality-wrapper .report-entry {
-  background: #F7F8F3;
-  border-color: #E5E9E1;
+  background: #F5F7F9;
+  border-color: #DCE4EA;
 }
 
 [data-theme="light"] .water-quality-wrapper .report-entry:hover {
   background: #FFFFFF;
-  border-color: #789477;
+  border-color: #66849A;
 }
 
 [data-theme="light"] .water-quality-wrapper .report-header strong,
 [data-theme="light"] .water-quality-wrapper .report-info {
-  color: #263D35;
+  color: #263746;
 }
 
 [data-theme="light"] .water-quality-wrapper .report-time {
-  color: #68756D;
+  color: #667784;
 }
 
 [data-theme="light"] .water-quality-wrapper .report-id {
-  color: #365C4B;
+  color: #31566F;
 }
 
 [data-theme="light"] .water-quality-wrapper .ant-timeline .ant-timeline-item-tail {
-  border-left-color: #E5E9E1 !important;
+  border-left-color: #DCE4EA !important;
 }
 
 [data-theme="light"] div::-webkit-scrollbar-track {
-  background: #F7F8F3;
+  background: #F5F7F9;
 }
 
 [data-theme="light"] div::-webkit-scrollbar-thumb {
-  background: #789477;
+  background: #66849A;
 }
 
 [data-theme="light"] div::-webkit-scrollbar-thumb:hover {
-  background: #365C4B;
+  background: #31566F;
 }

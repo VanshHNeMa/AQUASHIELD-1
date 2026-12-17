@@ -231,10 +231,10 @@ const CommunityChat: React.FC = () => {
   const getCategoryColor = (category: CommunityGroup['category']) => {
     if (!isDark) {
       switch (category) {
-        case 'health': return '#365C4B';
-        case 'water': return '#789477';
+        case 'health': return '#31566F';
+        case 'water': return '#66849A';
         case 'emergency': return '#ff7a45';
-        default: return '#365C4B';
+        default: return '#31566F';
       }
     }
     switch (category) {
@@ -349,7 +349,7 @@ const CommunityChat: React.FC = () => {
                     {getCategoryIcon(selectedGroupData.category)}
                   </Avatar>
                   <div className="chat-details">
-                    <Title level={5} style={{ margin: 0, color: isDark ? 'rgba(255, 255, 255, 0.95)' : '#263D35' }}>
+                    <Title level={5} style={{ margin: 0, color: isDark ? 'rgba(255, 255, 255, 0.95)' : '#263746' }}>
                       {selectedGroupData.name}
                       {selectedGroupData.isActive && (
                         <Tag 
@@ -358,9 +358,9 @@ const CommunityChat: React.FC = () => {
                             marginLeft: 8, 
                             fontSize: '10px', 
                             padding: '0 6px',
-                            background: isDark ? 'rgba(82, 196, 26, 0.2)' : '#E8EDE4',
-                            border: isDark ? '1px solid rgba(82, 196, 26, 0.4)' : '1px solid #E5E9E1',
-                            color: isDark ? undefined : '#365C4B',
+                            background: isDark ? 'rgba(82, 196, 26, 0.2)' : '#E5EBF0',
+                            border: isDark ? '1px solid rgba(82, 196, 26, 0.4)' : '1px solid #DCE4EA',
+                            color: isDark ? undefined : '#31566F',
                             backdropFilter: 'blur(10px)'
                           }}
                         >
@@ -369,7 +369,7 @@ const CommunityChat: React.FC = () => {
                         </Tag>
                       )}
                     </Title>
-                    <Text type="secondary" style={{ color: isDark ? 'rgba(255, 255, 255, 0.7)' : '#68756D' }}>
+                    <Text type="secondary" style={{ color: isDark ? 'rgba(255, 255, 255, 0.7)' : '#667784' }}>
                       <TeamOutlined style={{ marginRight: 4 }} />
                       {selectedGroupData.members} members
                       {selectedGroupData.category === 'emergency' && (
@@ -424,7 +424,7 @@ const CommunityChat: React.FC = () => {
                                 boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)'
                               }}
                             />
-                            <Text strong style={{ color: isDark ? 'rgba(255, 255, 255, 0.9)' : '#263D35' }}>
+                            <Text strong style={{ color: isDark ? 'rgba(255, 255, 255, 0.9)' : '#263746' }}>
                               {msg.senderName}
                             </Text>
                             {msg.senderId.includes('dept') && (
@@ -432,9 +432,9 @@ const CommunityChat: React.FC = () => {
                                 color="blue"
                                 style={{
                                   fontSize: '10px',
-                                  background: isDark ? 'rgba(24, 144, 255, 0.2)' : '#E8EDE4',
-                                  border: isDark ? '1px solid rgba(24, 144, 255, 0.4)' : '1px solid #E5E9E1',
-                                  color: isDark ? undefined : '#365C4B',
+                                  background: isDark ? 'rgba(24, 144, 255, 0.2)' : '#E5EBF0',
+                                  border: isDark ? '1px solid rgba(24, 144, 255, 0.4)' : '1px solid #DCE4EA',
+                                  color: isDark ? undefined : '#31566F',
                                   backdropFilter: 'blur(10px)'
                                 }}
                               >
@@ -489,7 +489,7 @@ const CommunityChat: React.FC = () => {
           ) : (
             <div className="no-chat-selected">
               <div className="empty-state">
-                <TeamOutlined style={{ fontSize: 64, color: isDark ? '#d9d9d9' : '#68756D' }} />
+                <TeamOutlined style={{ fontSize: 64, color: isDark ? '#d9d9d9' : '#667784' }} />
                 <Title level={3} type="secondary">Select a group to start chatting</Title>
                 <Text type="secondary">
                   Choose from the community groups on the left to join the conversation

@@ -202,7 +202,7 @@
             
             <Row gutter={[32, 32]} className="stats-grid">
               {stats.map((stat, index) => {
-                const statColor = isDark ? stat.color : (index % 2 === 0 ? '#365C4B' : '#789477');
+                const statColor = isDark ? stat.color : (index % 2 === 0 ? '#31566F' : '#66849A');
                 return (
                 <Col xs={12} sm={6} key={index}>
                   <Card className="stat-card modern-card" hoverable>
@@ -251,7 +251,7 @@
 
             <Row gutter={[32, 32]} className="features-grid">
               {features.map((feature, index) => {
-                const featureColor = isDark ? feature.color : (index % 2 === 0 ? '#365C4B' : '#789477');
+                const featureColor = isDark ? feature.color : (index % 2 === 0 ? '#31566F' : '#66849A');
                 return (
                 <Col xs={24} sm={12} lg={6} key={index}>
                   <Card 
@@ -262,7 +262,7 @@
                     <div className="feature-header">
                       <div 
                         className="feature-icon"
-                        style={{ backgroundColor: isDark ? `${featureColor}15` : '#E8EDE4', color: featureColor }}
+                        style={{ backgroundColor: isDark ? `${featureColor}15` : '#E5EBF0', color: featureColor }}
                       >
                         {React.cloneElement(feature.icon, { 
                           style: { fontSize: '2.5rem', color: featureColor } 

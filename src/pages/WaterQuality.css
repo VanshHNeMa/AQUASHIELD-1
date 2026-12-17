@@ -270,12 +270,12 @@
   }
 }
 
-/* Sage & Ivory Light Mode Overrides */
+/* Clinical Blue & Warm Grey Light Mode Overrides */
 [data-theme="light"] .water-quality .ant-table-tbody > tr:hover > td {
-  background: #E8EDE4;
+  background: #E5EBF0;
 }
 
 [data-theme="light"] .source-id,
 [data-theme="light"] .test-time {
-  color: #68756D;
+  color: #667784;
 }

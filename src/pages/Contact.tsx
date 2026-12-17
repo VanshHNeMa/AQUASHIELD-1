@@ -8,7 +8,6 @@ import {
   Input,
   Button,
   Space,
-  Divider,
   notification,
 } from "antd";
 import {
@@ -73,38 +72,6 @@ const Contact: React.FC = () => {
       description: "When we are available",
       value: "Mon-Fri: 9AM-6PM\nSat: 9AM-2PM",
       link: null,
-    },
-  ];
-
-  const offices = [
-    {
-      city: "Mumbai",
-      type: "Head Office",
-      address:
-        "St. Francis Institute of Technology, Borivali (West), Maharashtra- 400103",
-      phone: "+91 8329789841",
-      email: "mumbai@aquashield.org",
-    },
-    {
-      city: "Delhi",
-      type: "Regional Office",
-      address: "Sector 18, Connaught Place, New Delhi 110001",
-      phone: "+91 98765 43211",
-      email: "delhi@aquashield.org",
-    },
-    {
-      city: "Mumbai",
-      type: "Field Office",
-      address: "Andheri East, Mumbai, Maharashtra 400069",
-      phone: "+91 98765 43212",
-      email: "mumbai@aquashield.org",
-    },
-    {
-      city: "Chennai",
-      type: "Support Center",
-      address: "Anna Nagar, Chennai, Tamil Nadu 600040",
-      phone: "+91 98765 43213",
-      email: "chennai@aquashield.org",
     },
   ];
 
@@ -300,55 +267,6 @@ const Contact: React.FC = () => {
                 </div>
               </Card>
             </Col>
-          </Row>
-        </div>
-      </section>
-
-      {/* Office Locations */}
-      <section className="office-locations">
-        <div className="container">
-          <Title level={2} className="section-title">
-            Our Offices
-          </Title>
-          <Paragraph className="section-description">
-            We have offices across India to better serve our clients and
-            communities.
-          </Paragraph>
-
-          <Row gutter={[24, 24]}>
-            {offices.map((office, index) => (
-              <Col xs={24} sm={12} lg={6} key={index}>
-                <Card className="office-card" hoverable>
-                  <div className="office-header">
-                    <Title level={4} className="office-city">
-                      {office.city}
-                    </Title>
-                    <Text className="office-type">{office.type}</Text>
-                  </div>
-
-                  <Divider />
-
-                  <div className="office-details">
-                    <div className="office-detail">
-                      <EnvironmentOutlined className="detail-icon" />
-                      <Text>{office.address}</Text>
-                    </div>
-
-                    <div className="office-detail">
-                      <PhoneOutlined className="detail-icon" />
-                      <a href={`tel:${office.phone.replace(/\s/g, "")}`}>
-                        {office.phone}
-                      </a>
-                    </div>
-
-                    <div className="office-detail">
-                      <MailOutlined className="detail-icon" />
-                      <a href={`mailto:${office.email}`}>{office.email}</a>
-                    </div>
-                  </div>
-                </Card>
-              </Col>
-            ))}
           </Row>
         </div>
       </section>

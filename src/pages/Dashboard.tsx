@@ -280,7 +280,7 @@ const FullDashboard: React.FC = () => {
               title={t('dashboard.totalCases')}
               value={1128}
               prefix={<AlertOutlined />}
-              valueStyle={{ color: isDark ? '#1890ff' : '#365C4B' }}
+              valueStyle={{ color: isDark ? '#1890ff' : '#31566F' }}
             />
           </Card>
         </Col>
@@ -301,8 +301,8 @@ const FullDashboard: React.FC = () => {
               title={t('dashboard.resolvedCases')}
               value={1102}
               prefix={<CheckCircleOutlined />}
-              valueStyle={{ color: isDark ? '#52c41a' : '#365C4B' }}
-              suffix={<ArrowUpOutlined style={{ color: isDark ? '#52c41a' : '#365C4B' }} />}
+              valueStyle={{ color: isDark ? '#52c41a' : '#31566F' }}
+              suffix={<ArrowUpOutlined style={{ color: isDark ? '#52c41a' : '#31566F' }} />}
             />
           </Card>
         </Col>
@@ -312,8 +312,8 @@ const FullDashboard: React.FC = () => {
               title={t('dashboard.casesThisWeek')}
               value={119}
               prefix={<ClockCircleOutlined />}
-              valueStyle={{ color: isDark ? '#722ed1' : '#789477' }}
-              suffix={<ArrowDownOutlined style={{ color: isDark ? '#52c41a' : '#789477' }} />}
+              valueStyle={{ color: isDark ? '#722ed1' : '#66849A' }}
+              suffix={<ArrowDownOutlined style={{ color: isDark ? '#52c41a' : '#66849A' }} />}
             />
           </Card>
         </Col>
@@ -327,29 +327,29 @@ const FullDashboard: React.FC = () => {
               <LineChart data={weeklyData}>
                 <CartesianGrid 
                   strokeDasharray="3 3" 
-                  stroke={isDark ? '#434343' : '#E5E9E1'} 
+                  stroke={isDark ? '#434343' : '#DCE4EA'} 
                 />
                 <XAxis 
                   dataKey="day" 
-                  tick={{ fill: isDark ? '#f0f0f0' : '#68756D' }}
-                  axisLine={{ stroke: isDark ? '#434343' : '#E5E9E1' }}
+                  tick={{ fill: isDark ? '#f0f0f0' : '#667784' }}
+                  axisLine={{ stroke: isDark ? '#434343' : '#DCE4EA' }}
                 />
                 <YAxis 
-                  tick={{ fill: isDark ? '#f0f0f0' : '#68756D' }}
-                  axisLine={{ stroke: isDark ? '#434343' : '#E5E9E1' }}
+                  tick={{ fill: isDark ? '#f0f0f0' : '#667784' }}
+                  axisLine={{ stroke: isDark ? '#434343' : '#DCE4EA' }}
                 />
                 <Tooltip 
                   contentStyle={{
                     backgroundColor: isDark ? '#1f1f1f' : '#FFFFFF',
-                    border: `1px solid ${isDark ? '#434343' : '#E5E9E1'}`,
+                    border: `1px solid ${isDark ? '#434343' : '#DCE4EA'}`,
                     borderRadius: '6px',
-                    color: isDark ? '#f0f0f0' : '#263D35'
+                    color: isDark ? '#f0f0f0' : '#263746'
                   }}
                 />
                 <Legend />
-                <Line type="monotone" dataKey="cases" stroke={isDark ? '#8884d8' : '#365C4B'} strokeWidth={2} />
-                <Line type="monotone" dataKey="recovered" stroke={isDark ? '#82ca9d' : '#789477'} strokeWidth={2} />
-                <Line type="monotone" dataKey="active" stroke={isDark ? '#ffc658' : '#68756D'} strokeWidth={2} />
+                <Line type="monotone" dataKey="cases" stroke={isDark ? '#8884d8' : '#31566F'} strokeWidth={2} />
+                <Line type="monotone" dataKey="recovered" stroke={isDark ? '#82ca9d' : '#66849A'} strokeWidth={2} />
+                <Line type="monotone" dataKey="active" stroke={isDark ? '#ffc658' : '#667784'} strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
           </Card>
@@ -368,7 +368,7 @@ const FullDashboard: React.FC = () => {
                   dataKey="value"
                 >
                   {diseaseDistribution.map((entry, index) => {
-                    const lightPiePalette = ['#365C4B', '#789477', '#68756D', '#263D35'];
+                    const lightPiePalette = ['#31566F', '#66849A', '#667784', '#263746'];
                     return (
                       <Cell
                         key={`cell-${index}`}
@@ -380,9 +380,9 @@ const FullDashboard: React.FC = () => {
                 <Tooltip 
                   contentStyle={{
                     backgroundColor: isDark ? '#1f1f1f' : '#FFFFFF',
-                    border: `1px solid ${isDark ? '#434343' : '#E5E9E1'}`,
+                    border: `1px solid ${isDark ? '#434343' : '#DCE4EA'}`,
                     borderRadius: '6px',
-                    color: isDark ? '#f0f0f0' : '#263D35'
+                    color: isDark ? '#f0f0f0' : '#263746'
                   }}
                 />
                 <Legend />
@@ -398,28 +398,28 @@ const FullDashboard: React.FC = () => {
           <Card title="Water Quality Overview" className="chart-card">
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={waterQualityData}>
-                <CartesianGrid strokeDasharray="3 3" stroke={isDark ? undefined : '#E5E9E1'} />
+                <CartesianGrid strokeDasharray="3 3" stroke={isDark ? undefined : '#DCE4EA'} />
                 <XAxis
                   dataKey="location"
-                  tick={isDark ? undefined : { fill: '#68756D' }}
-                  axisLine={isDark ? undefined : { stroke: '#E5E9E1' }}
+                  tick={isDark ? undefined : { fill: '#667784' }}
+                  axisLine={isDark ? undefined : { stroke: '#DCE4EA' }}
                 />
                 <YAxis
-                  tick={isDark ? undefined : { fill: '#68756D' }}
-                  axisLine={isDark ? undefined : { stroke: '#E5E9E1' }}
+                  tick={isDark ? undefined : { fill: '#667784' }}
+                  axisLine={isDark ? undefined : { stroke: '#DCE4EA' }}
                 />
                 <Tooltip
                   contentStyle={isDark ? undefined : {
                     backgroundColor: '#FFFFFF',
-                    border: '1px solid #E5E9E1',
+                    border: '1px solid #DCE4EA',
                     borderRadius: '6px',
-                    color: '#263D35'
+                    color: '#263746'
                   }}
                 />
                 <Legend />
-                <Bar dataKey="safe" stackId="a" fill={isDark ? '#52c41a' : '#365C4B'} />
-                <Bar dataKey="warning" stackId="a" fill={isDark ? '#faad14' : '#789477'} />
-                <Bar dataKey="contaminated" stackId="a" fill={isDark ? '#f5222d' : '#263D35'} />
+                <Bar dataKey="safe" stackId="a" fill={isDark ? '#52c41a' : '#31566F'} />
+                <Bar dataKey="warning" stackId="a" fill={isDark ? '#faad14' : '#66849A'} />
+                <Bar dataKey="contaminated" stackId="a" fill={isDark ? '#f5222d' : '#263746'} />
               </BarChart>
             </ResponsiveContainer>
           </Card>
