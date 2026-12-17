@@ -115,6 +115,73 @@ async def register(payload: RegisterRequest):
     return user_helper(created)
 
 
+DEMO_USERS = {
+    "admin@paanicare.com": {
+        "id": "demo-admin-001",
+        "password": "admin123",
+        "full_name": "System Administrator",
+        "role": "admin",
+        "organization": "AquaShield HQ",
+        "location": "New Delhi",
+        "phone": "+91-9000000001",
+    },
+    "asha@paanicare.com": {
+        "id": "demo-asha-001",
+        "password": "asha123",
+        "full_name": "Priya Sharma (ASHA)",
+        "role": "asha_worker",
+        "organization": "Primary Health Centre",
+        "location": "Guwahati, Assam",
+        "phone": "+91-9000000002",
+    },
+    "volunteer@paanicare.com": {
+        "id": "demo-volunteer-001",
+        "password": "volunteer123",
+        "full_name": "Rahul Verma",
+        "role": "volunteer",
+        "organization": "AquaShield Volunteers",
+        "location": "Patna, Bihar",
+        "phone": "+91-9000000003",
+    },
+    "healthcare@paanicare.com": {
+        "id": "demo-healthcare-001",
+        "password": "healthcare123",
+        "full_name": "Dr. Ananya Roy",
+        "role": "healthcare_worker",
+        "organization": "District Hospital",
+        "location": "Kolkata, West Bengal",
+        "phone": "+91-9000000004",
+    },
+    "district@paanicare.com": {
+        "id": "demo-district-001",
+        "password": "district123",
+        "full_name": "Dr. Vikram Singh",
+        "role": "district_health_official",
+        "organization": "District Health Office",
+        "location": "Lucknow, UP",
+        "phone": "+91-9000000005",
+    },
+    "government@paanicare.com": {
+        "id": "demo-gov-001",
+        "password": "government123",
+        "full_name": "Ministry of Jal Shakti",
+        "role": "government_body",
+        "organization": "Government of India",
+        "location": "New Delhi",
+        "phone": "+91-9000000006",
+    },
+    "user@paanicare.com": {
+        "id": "demo-user-001",
+        "password": "user123",
+        "full_name": "Aarav Patel",
+        "role": "community_user",
+        "organization": "Community Member",
+        "location": "Ahmedabad, Gujarat",
+        "phone": "+91-9000000007",
+    },
+}
+
+
 # ---------------------------
 # LOGIN
 # ---------------------------
@@ -122,6 +189,29 @@ async def register(payload: RegisterRequest):
 async def login(payload: UserLogin):
 
     email = payload.email.lower().strip()
+
+    # Support built-in demo accounts
+    if email in DEMO_USERS and payload.password == DEMO_USERS[email]["password"]:
+        demo = DEMO_USERS[email]
+        token, exp = create_access_token(
+            demo["id"], extra={"email": email, "role": demo["role"]}
+        )
+        expires_in = int((exp - datetime.utcnow()).total_seconds())
+        return {
+            "access_token": token,
+            "expires_in": expires_in,
+            "token_type": "bearer",
+            "user": {
+                "id": demo["id"],
+                "email": email,
+                "role": demo["role"],
+                "full_name": demo["full_name"],
+                "organization": demo["organization"],
+                "location": demo["location"],
+                "phone": demo["phone"],
+            },
+        }
+
     user = await users_col.find_one({"email": email})
 
     if not user:

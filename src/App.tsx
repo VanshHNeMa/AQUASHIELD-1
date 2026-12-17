@@ -108,7 +108,7 @@ function App() {
 
               {/* HEALTH DATA */}
               <Route path="/health" element={
-                <ProtectedRoute requiredRole="health_worker">
+                <ProtectedRoute requiredRole={["healthcare_worker", "admin"]}>
                   <Layout type="dashboard"><HealthData /></Layout>
                 </ProtectedRoute>
               } />

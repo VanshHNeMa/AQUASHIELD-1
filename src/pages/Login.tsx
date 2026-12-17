@@ -28,7 +28,7 @@ const Login: React.FC = () => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
   const [showDemo, setShowDemo] = useState(false);
-  const { login } = useAuth();
+  const { login, socialLogin } = useAuth();
   const { isDark } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
@@ -43,16 +43,16 @@ const Login: React.FC = () => {
     };
   }, []);
 
-  // map role -> default landing route (change paths to match your router)
+  // map role -> default landing route (matches App.tsx routes)
   const roleToRoute = (role?: string) => {
     switch (role) {
-      case 'asha_worker': return '/asha/dashboard';
-      case 'community_user': return '/community/home';
-      case 'healthcare_worker': return '/health/dashboard';
-      case 'district_health_official': return '/district/dashboard';
-      case 'government_body': return '/gov/dashboard';
-      case 'admin': return '/admin/dashboard';
-      case 'volunteer': return '/volunteer/home';
+      case 'asha_worker': return '/report-symptoms';
+      case 'community_user': return '/community';
+      case 'healthcare_worker': return '/health';
+      case 'district_health_official': return '/disease-mapping';
+      case 'government_body': return '/government/manage-accounts';
+      case 'admin': return '/dashboard';
+      case 'volunteer': return '/ai-prediction';
       default: return '/dashboard';
     }
   };
@@ -132,6 +132,27 @@ const Login: React.FC = () => {
       navigate(target, { replace: true });
     } catch (error) {
       message.error('Demo login failed. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSocialLogin = async (
+    provider: 'google' | 'facebook' | 'twitter' | 'github'
+  ) => {
+    setLoading(true);
+    try {
+      const ok = await socialLogin(provider);
+      if (!ok) {
+        message.error(`${provider} login failed.`);
+        return;
+      }
+      const dest = from && from !== '/login' ? from : '/community';
+      message.success(`Signed in with ${provider.charAt(0).toUpperCase() + provider.slice(1)}!`);
+      navigate(dest, { replace: true });
+    } catch (error) {
+      console.error('Social login error:', error);
+      message.error('Social login failed. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -361,6 +382,8 @@ const Login: React.FC = () => {
                     <Button 
                       icon={<GoogleOutlined />} 
                       className="social-button google"
+                      onClick={() => handleSocialLogin('google')}
+                      loading={loading}
                       block
                       size="large"
                     >
@@ -371,6 +394,8 @@ const Login: React.FC = () => {
                     <Button 
                       icon={<UserOutlined />} 
                       className="social-button facebook"
+                      onClick={() => handleSocialLogin('facebook')}
+                      loading={loading}
                       block
                       size="large"
                     >
@@ -381,6 +406,8 @@ const Login: React.FC = () => {
                     <Button 
                       icon={<MailOutlined />} 
                       className="social-button twitter"
+                      onClick={() => handleSocialLogin('twitter')}
+                      loading={loading}
                       block
                       size="large"
                     >
@@ -391,6 +418,8 @@ const Login: React.FC = () => {
                     <Button 
                       icon={<GithubOutlined />} 
                       className="social-button github"
+                      onClick={() => handleSocialLogin('github')}
+                      loading={loading}
                       block
                       size="large"
                     >

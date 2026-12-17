@@ -117,7 +117,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
   // Base menu items (modify labels or badges as needed)
   // ---------------------------
 const baseMenuItems = [
-  { key: '/', icon: <DashboardOutlined />, label: t('nav.dashboard'), badge: 0 },
+  { key: '/dashboard', icon: <DashboardOutlined />, label: t('nav.dashboard'), badge: 0 },
   { key: '/health', icon: <HeartOutlined />, label: t('nav.healthData'), badge: 0 },
   { key: '/water-quality', icon: <ExperimentOutlined />, label: t('nav.waterQuality'), badge: 0 },
   { key: '/disease-mapping', icon: <EnvironmentOutlined />, label: 'Disease Mapping', badge: 0 },
@@ -129,9 +129,7 @@ const baseMenuItems = [
   { key: '/education', icon: <BookOutlined />, label: t('nav.education'), badge: 0 },
   { key: '/self-report', icon: <MedicineBoxOutlined />, label: 'Self Report Symptoms', badge: 0 },
   { key: '/reports', icon: <FileTextOutlined />, label: t('nav.reports'), badge: 0 },
-  { key: '/government/manage-users', icon: <TeamOutlined />, label: 'Manage Users', badge: 0 },
   { key: '/government/manage-accounts', icon: <SettingOutlined />, label: 'Account Control', badge: 0 },
-
 ];
 
 
@@ -140,30 +138,26 @@ const baseMenuItems = [
   // ---------------------------
   const allowedKeysForRole = (role?: string): string[] => {
     const all = baseMenuItems.map(i => i.key);
-    if (!role) return ['/','/community'];
+    if (!role) return ['/dashboard', '/community'];
 
     switch (role) {
       case 'admin':
         return all;
       case 'asha_worker':
         // ASHA: dashboard, asha communication, report water, report symptoms, alerts, education, community
-        return ['/', '/asha-communication', '/ai-prediction', '/report-symptoms', '/alerts', '/education', '/community'];
+        return ['/dashboard', '/asha-communication', '/ai-prediction', '/report-symptoms', '/alerts', '/education', '/community'];
       case 'community_user':
   return ['/community', '/alerts', '/education', '/self-report'];
       case 'healthcare_worker':
-        return ['/', '/health', '/disease-mapping', '/alerts'];
+        return ['/dashboard', '/health', '/disease-mapping', '/alerts'];
       case 'district_health_official':
-        return ['/', '/disease-mapping', '/health', '/alerts', '/reports'];
+        return ['/dashboard', '/disease-mapping', '/health', '/alerts', '/reports'];
       case 'government_body':
-      return [
-          ...all.filter(k => !['/asha-communication', '/ai-prediction', '/report-symptoms'].includes(k)),
-          '/government/manage-users'
-      ];
         return all.filter(k => !['/asha-communication', '/ai-prediction', '/report-symptoms'].includes(k));
       case 'volunteer':
-        return ['/', '/community', '/report-symptoms', '/alerts', '/education'];
+        return ['/dashboard', '/community', '/report-symptoms', '/alerts', '/education'];
       default:
-        return ['/'];
+        return ['/dashboard'];
     }
   };
 

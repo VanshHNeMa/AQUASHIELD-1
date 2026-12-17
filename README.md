@@ -150,14 +150,17 @@ POLL_INTERVAL_SECONDS=5
 
 ## 📈 ML Pipeline Workflow
 To retrain the CatBoost classifier model:
-1. Navigate to `nirogya-ml` directory.
-2. Run preprocessing:
+1. Install the ML dependencies:
+   ```bash
+   python -m pip install -r nirogya-ml/requirements.txt
+   ```
+2. From the repository root, run preprocessing:
    ```bash
    python preprocess.py
    ```
 3. Run model training:
    ```bash
-   python train_model.py
+   python nirogya-ml/train_model.py
    ```
    The newly trained model file (`disease_prediction_model.joblib`) and labels (`label_encoder.joblib`) will be saved into the `nirogya-ml/models` directory, which can then be copied to `backend/models` for active serving.
 
