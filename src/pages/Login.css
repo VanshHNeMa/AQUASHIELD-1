@@ -821,3 +821,116 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Sage & Ivory Light Mode Overrides */
+[data-theme="light"] .login-page {
+  background: linear-gradient(135deg, #F7F8F3 0%, #E8EDE4 100%);
+}
+
+[data-theme="light"] .login-background-overlay {
+  background: rgba(54, 92, 75, 0.04);
+}
+
+[data-theme="light"] .login-card,
+[data-theme="light"] .login-split-card,
+[data-theme="light"] .register-split-card,
+[data-theme="light"] .auth-right-panel {
+  background: #FFFFFF;
+  border-color: #E5E9E1;
+}
+
+[data-theme="light"] .login-card::before {
+  background: linear-gradient(90deg, #365C4B, #789477, #E8EDE4);
+}
+
+[data-theme="light"] .auth-left-panel {
+  background: linear-gradient(160deg, #365C4B 0%, #789477 100%);
+}
+
+[data-theme="light"] .social-button-left {
+  background: #FFFFFF !important;
+  color: #263D35 !important;
+}
+
+[data-theme="light"] .social-button-left:hover {
+  background: #E8EDE4 !important;
+  color: #365C4B !important;
+}
+
+[data-theme="light"] .demo-toggle-link {
+  color: #E8EDE4 !important;
+}
+
+[data-theme="light"] .login-title {
+  color: #263D35 !important;
+  background: linear-gradient(135deg, #365C4B, #789477);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="light"] .login-subtitle,
+[data-theme="light"] .demo-description,
+[data-theme="light"] .signup-text,
+[data-theme="light"] .footer-link {
+  color: #68756D !important;
+}
+
+[data-theme="light"] .login-form .ant-form-item-label > label,
+[data-theme="light"] .remember-checkbox .ant-checkbox-wrapper {
+  color: #263D35;
+}
+
+[data-theme="light"] .login-input {
+  border-color: #E5E9E1 !important;
+  background: #FFFFFF !important;
+  color: #263D35 !important;
+}
+
+[data-theme="light"] .login-input:hover,
+[data-theme="light"] .login-input:focus {
+  border-color: #365C4B !important;
+  box-shadow: 0 0 0 3px rgba(54, 92, 75, 0.12) !important;
+}
+
+[data-theme="light"] .input-icon {
+  color: #68756D;
+}
+
+[data-theme="light"] .forgot-link,
+[data-theme="light"] .signup-link,
+[data-theme="light"] .footer-link:hover {
+  color: #365C4B !important;
+}
+
+[data-theme="light"] .forgot-link:hover,
+[data-theme="light"] .signup-link:hover {
+  color: #789477 !important;
+}
+
+[data-theme="light"] .login-button {
+  background: linear-gradient(135deg, #365C4B 0%, #789477 100%) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="light"] .demo-toggle {
+  color: #365C4B !important;
+  border-color: #E5E9E1 !important;
+}
+
+[data-theme="light"] .demo-toggle:hover {
+  background: #E8EDE4 !important;
+  border-color: #365C4B !important;
+}
+
+[data-theme="light"] .demo-card {
+  border-color: #E5E9E1 !important;
+}
+
+[data-theme="light"] .demo-card:hover {
+  border-color: #365C4B !important;
+}
+
+[data-theme="light"] .login-footer {
+  border-top-color: #E5E9E1;
+}

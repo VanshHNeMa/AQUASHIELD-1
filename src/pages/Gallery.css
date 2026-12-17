@@ -299,3 +299,23 @@
 .lightbox-nav.right { right: 8px; }
 
 .lightbox-nav:focus { outline: none; box-shadow: 0 0 0 2px rgba(255,255,255,0.2); }
+
+/* Sage & Ivory Light Mode Overrides */
+[data-theme="light"] .gallery-page {
+  background: #F7F8F3;
+}
+
+[data-theme="light"] .gallery-card,
+[data-theme="light"] .filters-card,
+[data-theme="light"] .preview-details {
+  background: #FFFFFF;
+  border: 1px solid #E5E9E1;
+}
+
+[data-theme="light"] .no-results {
+  color: #68756D;
+}
+
+[data-theme="light"] .preview-actions {
+  border-top-color: #E5E9E1;
+}

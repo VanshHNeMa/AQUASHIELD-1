@@ -167,3 +167,8 @@
     font-size: 24px;
   }
 }
+
+/* Sage & Ivory Light Mode Overrides */
+[data-theme="light"] .health-data .ant-table-tbody > tr:hover > td {
+  background: #E8EDE4;
+}

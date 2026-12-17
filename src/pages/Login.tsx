@@ -184,7 +184,7 @@ const Login: React.FC = () => {
       title: 'Healthcare Professional',
       description: 'Medical staff access and tools',
       icon: <UserOutlined />,
-      color: '#722ed1'
+      color: '#13c2c2'
     },
     {
       role: 'district_health_official',

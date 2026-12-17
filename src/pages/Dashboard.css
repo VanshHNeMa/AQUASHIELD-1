@@ -208,3 +208,40 @@
     gap: 4px;
   }
 }
+
+/* Sage & Ivory Light Mode Overrides */
+[data-theme="light"] .dashboard-header h1 {
+  color: #263D35;
+}
+
+[data-theme="light"] .stats-row .ant-card {
+  border-color: #E5E9E1;
+}
+
+[data-theme="light"] .stats-row .ant-col:nth-child(4n + 1) .ant-card,
+[data-theme="light"] .stats-row .ant-col:nth-child(4n + 3) .ant-card {
+  background: #FFFFFF;
+}
+
+[data-theme="light"] .stats-row .ant-col:nth-child(4n + 2) .ant-card,
+[data-theme="light"] .stats-row .ant-col:nth-child(4n + 4) .ant-card {
+  background: #E8EDE4;
+}
+
+[data-theme="light"] .hotspot-name {
+  color: #263D35;
+}
+
+[data-theme="light"] .hotspot-details,
+[data-theme="light"] .water-source-item p {
+  color: #68756D;
+}
+
+[data-theme="light"] .water-source-item,
+[data-theme="light"] .resource-item {
+  border-bottom-color: #E5E9E1;
+}
+
+[data-theme="light"] .resource-count {
+  color: #365C4B;
+}

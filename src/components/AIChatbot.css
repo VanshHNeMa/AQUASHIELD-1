@@ -397,3 +397,98 @@
 .chatbot-window * {
   transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
+
+/* Sage & Ivory Light Mode Overrides */
+[data-theme="light"] .chatbot-fab {
+  background: linear-gradient(135deg, #365C4B, #789477);
+  box-shadow: 0 8px 25px rgba(54, 92, 75, 0.3);
+}
+
+[data-theme="light"] .chatbot-fab:hover {
+  box-shadow: 0 12px 35px rgba(54, 92, 75, 0.4);
+}
+
+[data-theme="light"] .chatbot-window {
+  background: #FFFFFF;
+  border-color: #E5E9E1;
+}
+
+[data-theme="light"] .chatbot-header {
+  background: linear-gradient(135deg, #365C4B, #789477);
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .user-avatar {
+  background: #789477;
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .messages-container {
+  background: #F7F8F3;
+}
+
+[data-theme="light"] .messages-container::-webkit-scrollbar-track {
+  background: #E8EDE4;
+}
+
+[data-theme="light"] .messages-container::-webkit-scrollbar-thumb {
+  background: #789477;
+}
+
+[data-theme="light"] .message-bubble {
+  background: #FFFFFF;
+  border-color: #E5E9E1;
+  color: #263D35;
+}
+
+[data-theme="light"] .message.bot .message-bubble {
+  background: #FFFFFF;
+  color: #263D35;
+}
+
+[data-theme="light"] .message.user .message-bubble {
+  background: linear-gradient(135deg, #365C4B, #789477);
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .message-bubble.typing {
+  background: #E8EDE4;
+  color: #68756D;
+}
+
+[data-theme="light"] .typing-text {
+  color: #68756D;
+}
+
+[data-theme="light"] .message-time {
+  color: #68756D;
+}
+
+[data-theme="light"] .chatbot-input {
+  background: #FFFFFF;
+  border-top-color: #E5E9E1;
+}
+
+[data-theme="light"] .message-input {
+  border-color: #E5E9E1;
+}
+
+[data-theme="light"] .message-input:focus,
+[data-theme="light"] .message-input:focus-within {
+  border-color: #365C4B;
+  box-shadow: 0 0 0 2px rgba(54, 92, 75, 0.12);
+}
+
+[data-theme="light"] .send-button {
+  background: #365C4B;
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .send-button:hover {
+  background: #789477;
+}
+
+[data-theme="light"] .send-button:disabled {
+  background: #E8EDE4;
+  color: #68756D;
+}

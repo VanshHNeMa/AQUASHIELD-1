@@ -200,3 +200,52 @@ div::-webkit-scrollbar-thumb:hover {
     margin-bottom: 10px;
   }
 }
+
+/* Sage & Ivory Light Mode Overrides */
+[data-theme="light"] .water-quality-wrapper .stat-card {
+  background: #FFFFFF;
+  border-color: #E5E9E1;
+}
+
+[data-theme="light"] .water-quality-wrapper .ant-form-item-label label {
+  color: #263D35 !important;
+}
+
+[data-theme="light"] .water-quality-wrapper .report-entry {
+  background: #F7F8F3;
+  border-color: #E5E9E1;
+}
+
+[data-theme="light"] .water-quality-wrapper .report-entry:hover {
+  background: #FFFFFF;
+  border-color: #789477;
+}
+
+[data-theme="light"] .water-quality-wrapper .report-header strong,
+[data-theme="light"] .water-quality-wrapper .report-info {
+  color: #263D35;
+}
+
+[data-theme="light"] .water-quality-wrapper .report-time {
+  color: #68756D;
+}
+
+[data-theme="light"] .water-quality-wrapper .report-id {
+  color: #365C4B;
+}
+
+[data-theme="light"] .water-quality-wrapper .ant-timeline .ant-timeline-item-tail {
+  border-left-color: #E5E9E1 !important;
+}
+
+[data-theme="light"] div::-webkit-scrollbar-track {
+  background: #F7F8F3;
+}
+
+[data-theme="light"] div::-webkit-scrollbar-thumb {
+  background: #789477;
+}
+
+[data-theme="light"] div::-webkit-scrollbar-thumb:hover {
+  background: #365C4B;
+}

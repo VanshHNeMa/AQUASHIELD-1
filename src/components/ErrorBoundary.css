@@ -210,3 +210,26 @@
     padding: 0 8px;
   }
 }
+
+/* Sage & Ivory Light Mode Overrides */
+[data-theme="light"] .error-boundary {
+  background: #F7F8F3;
+}
+
+[data-theme="light"] .error-technical {
+  background: #E8EDE4;
+}
+
+[data-theme="light"] .error-technical summary:hover,
+[data-theme="light"] .error-stack {
+  background: #F7F8F3;
+}
+
+[data-theme="light"] .error-boundary .ant-btn-primary {
+  background: #365C4B;
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .error-boundary .ant-btn-primary:hover {
+  background: #789477;
+}

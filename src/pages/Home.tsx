@@ -201,11 +201,13 @@
             </div>
             
             <Row gutter={[32, 32]} className="stats-grid">
-              {stats.map((stat, index) => (
+              {stats.map((stat, index) => {
+                const statColor = isDark ? stat.color : (index % 2 === 0 ? '#365C4B' : '#789477');
+                return (
                 <Col xs={12} sm={6} key={index}>
                   <Card className="stat-card modern-card" hoverable>
                     <div className="stat-content">
-                      <div className="stat-icon" style={{ color: stat.color }}>
+                      <div className="stat-icon" style={{ color: statColor }}>
                         {stat.icon}
                       </div>
                       <Statistic
@@ -213,18 +215,19 @@
                         value={stat.value}
                         suffix={stat.suffix}
                         valueStyle={{ 
-                          color: stat.color,
+                          color: statColor,
                           fontSize: '2.5rem',
                           fontWeight: 'bold',
                           lineHeight: 1
                         }}
                         className="enhanced-statistic"
                       />
-                      <div className="stat-indicator" style={{ backgroundColor: stat.color }}></div>
+                      <div className="stat-indicator" style={{ backgroundColor: statColor }}></div>
                     </div>
                   </Card>
                 </Col>
-              ))}
+                );
+              })}
             </Row>
           </div>
         </section>
@@ -247,7 +250,9 @@
             </div>
 
             <Row gutter={[32, 32]} className="features-grid">
-              {features.map((feature, index) => (
+              {features.map((feature, index) => {
+                const featureColor = isDark ? feature.color : (index % 2 === 0 ? '#365C4B' : '#789477');
+                return (
                 <Col xs={24} sm={12} lg={6} key={index}>
                   <Card 
                     className="feature-card glass-card" 
@@ -257,13 +262,13 @@
                     <div className="feature-header">
                       <div 
                         className="feature-icon"
-                        style={{ backgroundColor: `${feature.color}15`, color: feature.color }}
+                        style={{ backgroundColor: isDark ? `${featureColor}15` : '#E8EDE4', color: featureColor }}
                       >
                         {React.cloneElement(feature.icon, { 
-                          style: { fontSize: '2.5rem', color: feature.color } 
+                          style: { fontSize: '2.5rem', color: featureColor } 
                         })}
                       </div>
-                      <div className="feature-badge" style={{ backgroundColor: feature.color }}>
+                      <div className="feature-badge" style={{ backgroundColor: featureColor }}>
                         New
                       </div>
                     </div>
@@ -277,15 +282,15 @@
                       <div className="feature-progress">
                         <div className="progress-header">
                           <span className="progress-label">Implementation</span>
-                          <span className="progress-value" style={{ color: feature.color }}>
+                          <span className="progress-value" style={{ color: featureColor }}>
                             {feature.progress}%
                           </span>
                         </div>
                         <Progress 
                           percent={feature.progress} 
                           strokeColor={{
-                            '0%': feature.color,
-                            '100%': feature.color + '80'
+                            '0%': featureColor,
+                            '100%': featureColor + '80'
                           }}
                           size="small"
                           showInfo={false}
@@ -298,14 +303,15 @@
                       <Button 
                         type="text" 
                         className="learn-more-btn"
-                        style={{ color: feature.color }}
+                        style={{ color: featureColor }}
                       >
                         Learn More →
                       </Button>
                     </div>
                   </Card>
                 </Col>
-              ))}
+                );
+              })}
             </Row>
           </div>
         </section>

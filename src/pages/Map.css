@@ -379,9 +379,46 @@
 }
 
 .marker-monitoring_station {
-  background: linear-gradient(135deg, var(--brand-lavender), #9254de);
+  background: linear-gradient(135deg, #4A7C6F, #365C4B);
 }
 
 .marker-treatment_plant {
   background: linear-gradient(135deg, var(--brand-primary-btn), var(--brand-sky));
+}
+
+/* Sage & Ivory Light Mode Overrides */
+[data-theme="light"] .map-container {
+  background: #F7F8F3;
+}
+
+[data-theme="light"] .map-header {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom-color: #E5E9E1;
+}
+
+[data-theme="light"] .map-header h2 {
+  color: #263D35;
+  background: linear-gradient(135deg, #365C4B, #789477);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .weather-widget,
+[data-theme="light"] .stats-panel,
+[data-theme="light"] .map-loading {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #E5E9E1;
+}
+
+[data-theme="light"] .weather-widget .ant-card-head-title {
+  color: #365C4B;
+}
+
+[data-theme="light"] .stats-panel .ant-statistic-title {
+  color: #68756D;
+}
+
+[data-theme="light"] .directions-modal .ant-modal-header {
+  background: linear-gradient(135deg, #365C4B, #789477);
 }

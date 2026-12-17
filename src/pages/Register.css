@@ -564,3 +564,80 @@
 
 /* Import shared split-panel layout rules */
 @import './Login.css';
+
+/* Sage & Ivory Light Mode Overrides */
+[data-theme="light"] .register-page {
+  background: linear-gradient(135deg, #F7F8F3 0%, #E8EDE4 100%);
+}
+
+[data-theme="light"] .register-background-overlay {
+  background: rgba(54, 92, 75, 0.04);
+}
+
+[data-theme="light"] .register-card {
+  background: #FFFFFF;
+  border-color: #E5E9E1;
+}
+
+[data-theme="light"] .register-card::before {
+  background: linear-gradient(90deg, #365C4B, #789477, #E8EDE4);
+}
+
+[data-theme="light"] .register-card .ant-input,
+[data-theme="light"] .register-card .ant-input-affix-wrapper,
+[data-theme="light"] .register-card .ant-input-affix-wrapper input,
+[data-theme="light"] .register-card .ant-input-password input {
+  background: #FFFFFF !important;
+  color: #263D35 !important;
+  -webkit-text-fill-color: #263D35 !important;
+  caret-color: #365C4B !important;
+  border-color: #E5E9E1 !important;
+}
+
+[data-theme="light"] .register-title {
+  background: linear-gradient(135deg, #365C4B, #789477);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="light"] .register-subtitle,
+[data-theme="light"] .social-text,
+[data-theme="light"] .login-text {
+  color: #68756D !important;
+}
+
+[data-theme="light"] .register-form .ant-form-item-label > label {
+  color: #263D35;
+}
+
+[data-theme="light"] .register-input,
+[data-theme="light"] .register-select {
+  border-color: #E5E9E1 !important;
+  background: #FFFFFF !important;
+}
+
+[data-theme="light"] .register-input:hover,
+[data-theme="light"] .register-input:focus,
+[data-theme="light"] .register-select:hover,
+[data-theme="light"] .register-select:focus {
+  border-color: #365C4B !important;
+  box-shadow: 0 0 0 3px rgba(54, 92, 75, 0.12) !important;
+}
+
+[data-theme="light"] .register-button {
+  background: linear-gradient(135deg, #365C4B 0%, #789477 100%) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="light"] .register-footer {
+  border-top-color: #E5E9E1;
+}
+
+[data-theme="light"] .login-link {
+  color: #365C4B !important;
+}
+
+[data-theme="light"] .login-link:hover {
+  color: #789477 !important;
+}

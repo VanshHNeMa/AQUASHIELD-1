@@ -478,10 +478,10 @@ const NewsSection: React.FC = () => {
               <h2 style={{ marginBottom: 8 }}>{selectedArticle.title}</h2>
               <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 12 }}>
                 <Clock className="w-4 h-4" />
-                <span style={{ fontSize: 13, color: isDark ? '#9ca3af' : '#6b7280' }}>{formatTimeAgo(selectedArticle.publishedAt)}</span>
-                <span style={{ marginLeft: 12, fontSize: 13, color: isDark ? '#9ca3af' : '#6b7280' }}>{selectedArticle.source.name}</span>
+                <span style={{ fontSize: 13, color: isDark ? '#9ca3af' : '#68756D' }}>{formatTimeAgo(selectedArticle.publishedAt)}</span>
+                <span style={{ marginLeft: 12, fontSize: 13, color: isDark ? '#9ca3af' : '#68756D' }}>{selectedArticle.source.name}</span>
                 {selectedArticle.author && (
-                  <span style={{ marginLeft: 'auto', fontSize: 13, color: isDark ? '#9ca3af' : '#6b7280' }}>
+                  <span style={{ marginLeft: 'auto', fontSize: 13, color: isDark ? '#9ca3af' : '#68756D' }}>
                     By {selectedArticle.author}
                   </span>
                 )}
@@ -489,11 +489,11 @@ const NewsSection: React.FC = () => {
 
               {/* Show the full content when available, otherwise fallback to description */}
               {selectedArticle.content ? (
-                <div style={{ marginBottom: 16, color: isDark ? '#d1d5db' : '#374151', whiteSpace: 'pre-wrap' }}>
+                <div style={{ marginBottom: 16, color: isDark ? '#d1d5db' : '#263D35', whiteSpace: 'pre-wrap' }}>
                   {selectedArticle.content}
                 </div>
               ) : (
-                <p style={{ marginBottom: 16, color: isDark ? '#d1d5db' : '#374151' }}>{selectedArticle.description || 'No description available'}</p>
+                <p style={{ marginBottom: 16, color: isDark ? '#d1d5db' : '#263D35' }}>{selectedArticle.description || 'No description available'}</p>
               )}
 
               <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>

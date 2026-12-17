@@ -104,7 +104,7 @@ const About: React.FC = () => {
                     title={stat.title}
                     value={stat.value}
                     suffix={stat.suffix}
-                    valueStyle={{ color: "#1890ff", fontWeight: "bold" }}
+                    valueStyle={{ color: isDark ? "#1890ff" : "#FFFFFF", fontWeight: "bold" }}
                   />
                 </Col>
               ))}

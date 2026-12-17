@@ -819,3 +819,162 @@
   font-weight: 500 !important;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
 }
+
+/* Sage & Ivory Light Mode Overrides */
+[data-theme="light"] .community-chat {
+  background: #F7F8F3;
+}
+
+[data-theme="light"] .community-chat::before {
+  background: none;
+}
+
+[data-theme="light"] .groups-sidebar {
+  background: #FFFFFF;
+  border-right: 1px solid #E5E9E1;
+}
+
+[data-theme="light"] .community-chat .sidebar-header {
+  background: #365C4B;
+  border-bottom: 1px solid #E5E9E1;
+}
+
+[data-theme="light"] .search-bar {
+  background: #F7F8F3;
+  border-bottom: 1px solid #E5E9E1;
+}
+
+[data-theme="light"] .search-bar .ant-input,
+[data-theme="light"] .search-bar .ant-input-affix-wrapper {
+  background: #FFFFFF !important;
+  border-color: #E5E9E1 !important;
+  color: #263D35 !important;
+  text-shadow: none;
+}
+
+[data-theme="light"] .search-bar .ant-input::placeholder {
+  color: #68756D !important;
+}
+
+[data-theme="light"] .search-bar .anticon {
+  color: #68756D !important;
+}
+
+[data-theme="light"] .group-item {
+  background: #FFFFFF;
+  border-color: #E5E9E1;
+}
+
+[data-theme="light"] .group-item:hover {
+  background: #F7F8F3;
+  border-color: #789477;
+}
+
+[data-theme="light"] .group-item.active {
+  background: #E8EDE4;
+  border-color: #365C4B;
+}
+
+[data-theme="light"] .group-item.active::before {
+  background: #365C4B;
+}
+
+[data-theme="light"] .group-name {
+  color: #263D35;
+  text-shadow: none;
+}
+
+[data-theme="light"] .group-last-message,
+[data-theme="light"] .group-meta,
+[data-theme="light"] .message-sender,
+[data-theme="light"] .other-message .message-timestamp {
+  color: #68756D;
+}
+
+[data-theme="light"] .chat-area {
+  background: #FFFFFF;
+  border-color: #E5E9E1;
+}
+
+[data-theme="light"] .chat-header {
+  background: #FFFFFF;
+  border-bottom-color: #E5E9E1;
+}
+
+[data-theme="light"] .chat-details .ant-typography {
+  color: #263D35 !important;
+  text-shadow: none;
+}
+
+[data-theme="light"] .chat-details .ant-typography-caption {
+  color: #68756D !important;
+}
+
+[data-theme="light"] .chat-header .ant-btn {
+  color: #263D35 !important;
+  border-color: #E5E9E1 !important;
+  background: #F7F8F3 !important;
+}
+
+[data-theme="light"] .chat-header .ant-btn:hover {
+  color: #365C4B !important;
+  border-color: #365C4B !important;
+  background: #E8EDE4 !important;
+}
+
+[data-theme="light"] .community-chat .messages-container {
+  background: #F7F8F3;
+}
+
+[data-theme="light"] .other-message .message-bubble {
+  background: #FFFFFF;
+  color: #263D35;
+  border-color: #E5E9E1;
+}
+
+[data-theme="light"] .own-message .message-bubble {
+  background: #365C4B;
+  color: #FFFFFF;
+  border-color: #365C4B;
+}
+
+[data-theme="light"] .message-input-container {
+  background: #FFFFFF;
+  border-top-color: #E5E9E1;
+}
+
+[data-theme="light"] .community-chat .message-input {
+  background: #F7F8F3;
+  border-color: #E5E9E1;
+}
+
+[data-theme="light"] .message-textarea {
+  color: #263D35 !important;
+}
+
+[data-theme="light"] .message-textarea::placeholder {
+  color: #68756D !important;
+}
+
+[data-theme="light"] .community-chat .message-input .ant-btn {
+  color: #365C4B;
+}
+
+[data-theme="light"] .community-chat .message-input .ant-btn-primary {
+  background: #365C4B;
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .no-chat-selected {
+  background: #F7F8F3;
+}
+
+[data-theme="light"] .empty-state .anticon,
+[data-theme="light"] .empty-state .ant-typography-caption {
+  color: #68756D !important;
+}
+
+[data-theme="light"] .empty-state .ant-typography {
+  color: #263D35 !important;
+  text-shadow: none;
+}

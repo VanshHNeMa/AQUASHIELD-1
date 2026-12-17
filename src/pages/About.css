@@ -538,3 +538,191 @@
     padding: 30px 20px;
   }
 }
+
+/* Sage & Ivory Light Mode Overrides */
+[data-theme="light"] .about-page {
+  background: #F7F8F3;
+  color: #263D35;
+}
+
+[data-theme="light"] .about-page .about-hero {
+  background: linear-gradient(135deg, #263D35 0%, #365C4B 52%, #527968 100%);
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .about-page .about-hero .hero-title {
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 12px rgba(20, 36, 30, 0.4);
+}
+
+[data-theme="light"] .about-page .about-hero .hero-subtitle {
+  color: rgba(247, 248, 243, 0.94) !important;
+}
+
+[data-theme="light"] .about-page .hero-stats .ant-statistic {
+  background: transparent !important;
+}
+
+[data-theme="light"] .about-page .hero-stats .ant-statistic-title {
+  color: rgba(232, 237, 228, 0.92) !important;
+}
+
+[data-theme="light"] .about-page .hero-stats .ant-statistic-content,
+[data-theme="light"] .about-page .hero-stats .ant-statistic-content-value,
+[data-theme="light"] .about-page .hero-stats .ant-statistic-content-suffix {
+  color: #FFFFFF !important;
+}
+
+[data-theme="light"] .about-page .section-title,
+[data-theme="light"] .about-page h2,
+[data-theme="light"] .about-page h3,
+[data-theme="light"] .about-page .ant-typography {
+  color: #263D35;
+}
+
+[data-theme="light"] .about-page .about-mission {
+  background: #FFFFFF;
+}
+
+[data-theme="light"] .about-page .mission-text {
+  color: #263D35 !important;
+}
+
+[data-theme="light"] .about-page .values-card {
+  background: linear-gradient(135deg, #E8EDE4 0%, #F7F8F3 100%);
+  border: 1px solid #E5E9E1;
+  border-top: 4px solid #365C4B;
+}
+
+[data-theme="light"] .about-page .value-icon {
+  color: #365C4B;
+}
+
+[data-theme="light"] .about-page .value-item p {
+  color: #68756D;
+}
+
+[data-theme="light"] .about-page .about-journey {
+  background: linear-gradient(180deg, #F7F8F3 0%, #E8EDE4 100%);
+}
+
+[data-theme="light"] .about-page .timeline-item .ant-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E9E1;
+  border-left: 4px solid #365C4B;
+}
+
+[data-theme="light"] .about-page .timeline-item .ant-card h4 {
+  color: #365C4B !important;
+}
+
+[data-theme="light"] .about-page .timeline-item .ant-card h5 {
+  color: #263D35 !important;
+}
+
+[data-theme="light"] .about-page .timeline-item .ant-card p {
+  color: #68756D !important;
+}
+
+[data-theme="light"] .about-page .ant-timeline-item-head {
+  background-color: #FFFFFF;
+  border-color: #365C4B;
+  color: #365C4B;
+}
+
+[data-theme="light"] .about-page .ant-timeline-item-tail {
+  border-inline-start-color: #C7D4C5;
+}
+
+[data-theme="light"] .about-page .about-team {
+  background: #FFFFFF;
+}
+
+[data-theme="light"] .about-page .team-intro {
+  color: #68756D;
+}
+
+[data-theme="light"] .about-page .team-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F8F3 100%);
+  border: 1px solid #E5E9E1;
+  border-top: 3px solid #789477;
+}
+
+[data-theme="light"] .about-page .member-avatar {
+  background: linear-gradient(135deg, #263D35 0%, #365C4B 55%, #789477 100%);
+  border-color: #E8EDE4;
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .about-page .member-name {
+  color: #263D35 !important;
+}
+
+[data-theme="light"] .about-page .member-role {
+  color: #365C4B;
+}
+
+[data-theme="light"] .about-page .member-description {
+  color: #68756D;
+}
+
+[data-theme="light"] .about-page .about-impact {
+  background: linear-gradient(180deg, #E8EDE4 0%, #F7F8F3 100%);
+}
+
+[data-theme="light"] .about-page .impact-list li {
+  color: #263D35;
+}
+
+[data-theme="light"] .about-page .impact-list li::before {
+  color: #365C4B;
+}
+
+[data-theme="light"] .about-page .impact-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E9E1;
+  border-top: 4px solid #789477;
+}
+
+[data-theme="light"] .about-page .recognition-item {
+  border-bottom-color: #E5E9E1;
+}
+
+[data-theme="light"] .about-page .recognition-item p {
+  color: #68756D;
+}
+
+[data-theme="light"] .about-page .about-cta {
+  background: linear-gradient(135deg, #263D35 0%, #365C4B 55%, #527968 100%);
+}
+
+[data-theme="light"] .about-page .cta-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E9E1;
+}
+
+[data-theme="light"] .about-page .cta-card h2 {
+  color: #263D35 !important;
+}
+
+[data-theme="light"] .about-page .cta-card p {
+  color: #68756D !important;
+}
+
+[data-theme="light"] .about-page .cta-card .ant-btn-primary {
+  background: linear-gradient(135deg, #365C4B, #4E7A65) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="light"] .about-page .cta-card .ant-btn-primary:hover {
+  background: linear-gradient(135deg, #263D35, #365C4B) !important;
+}
+
+[data-theme="light"] .about-page .cta-card .ant-btn:not(.ant-btn-primary) {
+  border-color: #365C4B !important;
+  color: #365C4B !important;
+}
+
+[data-theme="light"] .about-page .cta-card .ant-btn:not(.ant-btn-primary):hover {
+  background: #E8EDE4 !important;
+}

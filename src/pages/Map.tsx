@@ -409,7 +409,7 @@ const Map: React.FC = () => {
   return (
     <div className={`map-container ${isDark ? 'map-dark' : ''}`} style={{ 
       height: '100vh', 
-      background: isDark ? '#001529' : '#f0f2f5' 
+      background: isDark ? '#001529' : '#F7F8F3' 
     }}>
       {/* Header Controls */}
       <div className="map-header" style={{
@@ -418,16 +418,16 @@ const Map: React.FC = () => {
         left: 0,
         right: 0,
         zIndex: 1000,
-        background: isDark ? 'rgba(0, 21, 41, 0.9)' : 'rgba(255, 255, 255, 0.9)',
+        background: isDark ? 'rgba(0, 21, 41, 0.9)' : 'rgba(255, 255, 255, 0.95)',
         backdropFilter: 'blur(10px)',
         padding: '15px 20px',
-        borderBottom: `1px solid ${isDark ? '#1f1f1f' : '#e8e8e8'}`
+        borderBottom: `1px solid ${isDark ? '#1f1f1f' : '#E5E9E1'}`
       }}>
         <Row gutter={[16, 16]} align="middle">
           <Col xs={24} sm={6} md={4}>
             <h2 style={{ 
               margin: 0, 
-              color: isDark ? '#fff' : '#001529',
+              color: isDark ? '#fff' : '#263D35',
               fontSize: '18px'
             }}>
               Water Monitoring Map
@@ -524,18 +524,18 @@ const Map: React.FC = () => {
             right: '20px',
             zIndex: 1000,
             width: 250,
-            background: isDark ? 'rgba(0, 21, 41, 0.9)' : 'rgba(255, 255, 255, 0.9)',
+            background: isDark ? 'rgba(0, 21, 41, 0.9)' : 'rgba(255, 255, 255, 0.95)',
             backdropFilter: 'blur(10px)',
-            border: `1px solid ${isDark ? '#1f1f1f' : '#e8e8e8'}`
+            border: `1px solid ${isDark ? '#1f1f1f' : '#E5E9E1'}`
           }}
           title={
             <Space>
-              <CloudOutlined style={{ color: '#1890ff' }} />
+              <CloudOutlined style={{ color: isDark ? '#1890ff' : '#365C4B' }} />
               Weather Conditions
             </Space>
           }
         >
-          <div style={{ color: isDark ? '#fff' : '#000' }}>
+          <div style={{ color: isDark ? '#fff' : '#263D35' }}>
             <p style={{ margin: '5px 0' }}>
               <ThunderboltOutlined /> {weatherData.temperature}°C
             </p>
@@ -561,9 +561,9 @@ const Map: React.FC = () => {
           left: '20px',
           zIndex: 1000,
           width: 300,
-          background: isDark ? 'rgba(0, 21, 41, 0.9)' : 'rgba(255, 255, 255, 0.9)',
+          background: isDark ? 'rgba(0, 21, 41, 0.9)' : 'rgba(255, 255, 255, 0.95)',
           backdropFilter: 'blur(10px)',
-          border: `1px solid ${isDark ? '#1f1f1f' : '#e8e8e8'}`
+          border: `1px solid ${isDark ? '#1f1f1f' : '#E5E9E1'}`
         }}
         title="Monitoring Statistics"
       >
@@ -572,7 +572,7 @@ const Map: React.FC = () => {
             <Statistic
               title="Total Locations"
               value={filteredLocations.length}
-              valueStyle={{ color: '#1890ff', fontSize: '16px' }}
+              valueStyle={{ color: isDark ? '#1890ff' : '#365C4B', fontSize: '16px' }}
             />
           </Col>
           <Col span={12}>
@@ -586,7 +586,7 @@ const Map: React.FC = () => {
             <Statistic
               title="Safe Locations"
               value={filteredLocations.filter(l => l.status === 'safe').length}
-              valueStyle={{ color: '#52c41a', fontSize: '16px' }}
+              valueStyle={{ color: isDark ? '#52c41a' : '#789477', fontSize: '16px' }}
             />
           </Col>
           <Col span={12}>
@@ -626,7 +626,7 @@ const Map: React.FC = () => {
             >
               <Popup>
                 <div style={{ maxWidth: '250px', padding: '10px' }}>
-                  <h3 style={{ margin: '0 0 10px 0', color: '#1890ff' }}>{location.name}</h3>
+                  <h3 style={{ margin: '0 0 10px 0', color: isDark ? '#1890ff' : '#365C4B' }}>{location.name}</h3>
                   <p style={{ margin: '5px 0' }}>
                     <strong>Type:</strong> {location.type.replace('_', ' ').toUpperCase()}
                   </p>
@@ -652,7 +652,7 @@ const Map: React.FC = () => {
                       <strong>pH Level:</strong> {location.details.phLevel}
                     </p>
                   )}
-                  <p style={{ margin: '5px 0', fontSize: '12px', color: '#666' }}>
+                  <p style={{ margin: '5px 0', fontSize: '12px', color: isDark ? '#666' : '#68756D' }}>
                     <strong>Last Updated:</strong> {new Date(location.details.lastUpdated).toLocaleString()}
                   </p>
                 </div>

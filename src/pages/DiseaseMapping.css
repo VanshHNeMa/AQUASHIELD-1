@@ -310,3 +310,44 @@
   background: rgba(255, 77, 79, 0.15);
   color: #ff7875;
 }
+
+/* Sage & Ivory Light Mode Overrides */
+[data-theme="light"] .disease-mapping .summary-card,
+[data-theme="light"] .disease-mapping .controls-card,
+[data-theme="light"] .disease-mapping .map-card,
+[data-theme="light"] .disease-mapping .hotspot-card,
+[data-theme="light"] .disease-mapping .reports-table-card,
+[data-theme="light"] .disease-mapping .live-summary-card {
+  background: #FFFFFF;
+  border-color: #E5E9E1;
+}
+
+[data-theme="light"] .disease-mapping .ant-table {
+  background: #FFFFFF;
+}
+
+[data-theme="light"] .disease-mapping .ant-table-thead > tr > th {
+  background: #E8EDE4;
+  border-bottom-color: #E5E9E1;
+  color: #263D35;
+}
+
+[data-theme="light"] .disease-mapping .ant-table-tbody > tr > td {
+  border-bottom-color: #E5E9E1;
+  color: #263D35;
+}
+
+[data-theme="light"] .disease-mapping .ant-table-tbody > tr:hover > td {
+  background: #F7F8F3;
+}
+
+[data-theme="light"] .disease-mapping .ant-btn-primary {
+  background: #365C4B;
+  border-color: #365C4B;
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .disease-mapping .ant-btn-primary:hover {
+  background: #789477;
+  border-color: #789477;
+}

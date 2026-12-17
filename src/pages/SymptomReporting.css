@@ -228,3 +228,37 @@
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
 }
+
+/* Sage & Ivory Light Mode Overrides */
+[data-theme="light"] .symptom-reporting {
+  background: #F7F8F3;
+}
+
+[data-theme="light"] .symptom-reporting .guideline-section {
+  background: #F7F8F3;
+}
+
+[data-theme="light"] .symptom-reporting .next-steps {
+  background: #E8EDE4;
+  border-color: #E5E9E1;
+}
+
+[data-theme="light"] .symptom-reporting .next-steps li {
+  color: #263D35;
+}
+
+[data-theme="light"] .symptom-reporting .ant-select-multiple .ant-select-selection-item {
+  background: #E8EDE4;
+  border-color: #E5E9E1;
+  color: #263D35;
+}
+
+[data-theme="light"] .ant-btn-primary {
+  background: linear-gradient(135deg, #365C4B, #789477);
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .ant-btn-primary:hover {
+  background: linear-gradient(135deg, #789477, #365C4B);
+  box-shadow: 0 4px 12px rgba(54, 92, 75, 0.3);
+}

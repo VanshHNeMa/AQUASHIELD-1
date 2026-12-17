@@ -75,35 +75,35 @@
 }
 
 /* Statistics cards styling */
-.ant-statistic {
+.water-quality .ant-statistic {
   background: var(--card-bg);
 }
 
-.ant-statistic-title {
+.water-quality .ant-statistic-title {
   color: var(--text-secondary) !important;
 }
 
-.ant-statistic-content {
+.water-quality .ant-statistic-content {
   color: var(--text-color) !important;
 }
 
 /* Table styling */
-.ant-table {
+.water-quality .ant-table {
   background: var(--card-bg);
 }
 
-.ant-table-thead > tr > th {
+.water-quality .ant-table-thead > tr > th {
   background: var(--card-bg);
   border-bottom: 1px solid var(--border-color);
   color: var(--text-color);
 }
 
-.ant-table-tbody > tr > td {
+.water-quality .ant-table-tbody > tr > td {
   border-bottom: 1px solid var(--border-color);
   color: var(--text-color);
 }
 
-.ant-table-tbody > tr:hover > td {
+.water-quality .ant-table-tbody > tr:hover > td {
   background: var(--hover-bg);
 }
 
@@ -174,30 +174,30 @@
   color: #f0f0f0;
 }
 
-[data-theme="dark"] .ant-statistic-title {
+[data-theme="dark"] .water-quality .ant-statistic-title {
   color: #8c8c8c !important;
 }
 
-[data-theme="dark"] .ant-statistic-content {
+[data-theme="dark"] .water-quality .ant-statistic-content {
   color: #f0f0f0 !important;
 }
 
-[data-theme="dark"] .ant-table {
+[data-theme="dark"] .water-quality .ant-table {
   background: #1f1f1f;
 }
 
-[data-theme="dark"] .ant-table-thead > tr > th {
+[data-theme="dark"] .water-quality .ant-table-thead > tr > th {
   background: #1f1f1f;
   border-bottom-color: #303030;
   color: #f0f0f0;
 }
 
-[data-theme="dark"] .ant-table-tbody > tr > td {
+[data-theme="dark"] .water-quality .ant-table-tbody > tr > td {
   border-bottom-color: #303030;
   color: #f0f0f0;
 }
 
-[data-theme="dark"] .ant-table-tbody > tr:hover > td {
+[data-theme="dark"] .water-quality .ant-table-tbody > tr:hover > td {
   background: #262626;
 }
 
@@ -268,4 +268,14 @@
   .chart-card {
     height: 350px;
   }
+}
+
+/* Sage & Ivory Light Mode Overrides */
+[data-theme="light"] .water-quality .ant-table-tbody > tr:hover > td {
+  background: #E8EDE4;
+}
+
+[data-theme="light"] .source-id,
+[data-theme="light"] .test-time {
+  color: #68756D;
 }
