@@ -109,7 +109,7 @@
 }
 
 .ant-tag-low {
-  background: #52c41a !important;
+  background: var(--status-safe) !important;
 }
 
 /* ---------------------------------------------------

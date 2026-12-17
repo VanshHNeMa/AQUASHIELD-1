@@ -1,7 +1,8 @@
 import React from 'react';
 import { Layout, Button, Dropdown, Space, Avatar } from 'antd';
 import { 
-  DashboardOutlined, 
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
   GlobalOutlined,
   UserOutlined,
   SettingOutlined,
@@ -81,9 +82,10 @@ const Header: React.FC<HeaderProps> = ({ collapsed, onToggleCollapse }) => {
       <div className="header-left">
         <Button
           type="text"
-          icon={collapsed ? <DashboardOutlined /> : <DashboardOutlined />}
+          icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
           onClick={onToggleCollapse}
           className="sidebar-trigger"
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         />
         <div className="app-title">
           <span className="app-name">AquaShield</span>

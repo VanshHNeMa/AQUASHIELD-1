@@ -1,57 +1,258 @@
+/* ==========================================================================
+   AquaShield Design System — CSS Variables & Global Styles
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  /* Primary Brand Colours */
+  --brand-navy: #174A78;
+  --brand-sky: #4DA3E8;
+  --brand-primary-btn: #237FC4;
+  --brand-teal: #69CFC8;
+  --brand-lavender: #B9A7F5;
+  --brand-mint: #B7EBCB;
+
+  /* Backgrounds & Surfaces */
+  --bg-surface: #FFFFFF;
+  --bg-page: #F4F8FC;
+  --bg-blue-tint: #E8F2FC;
+  --bg-pastel-mint: #EAF9F0;
+  --bg-pastel-lavender: #F2EEFD;
+  --bg-pastel-pink: #FDECEF;
+  --border-color: #D9E5F0;
+
+  /* Status Colours */
+  --status-safe: #36B77A;
+  --status-warning: #F4C66A;
+  --status-critical: #F17C85;
+  --status-info: #60A5FA;
+
+  /* Typography */
+  --text-heading: #123456;
+  --text-body: #34465A;
+  --text-muted: #718096;
+
+  /* Legacy / Component Aliases */
+  --primary-color: #237FC4;
+  --card-bg: #FFFFFF;
+  --text-color: #34465A;
+  --text-secondary: #718096;
+  --color-bg-container: #F4F8FC;
+  --header-bg: #FFFFFF;
+  --nav-bg: #174A78;
+  --nav-active-bg: #4DA3E8;
+}
+
+[data-theme="dark"] {
+  /* Brand Colours (Dark Mode) */
+  --brand-navy: #1C1C1E;
+  --brand-sky: #38BDF8;
+  --brand-primary-btn: #60A5FA;
+  --brand-teal: #5EEAD4;
+  --brand-lavender: #C4B5FD;
+  --brand-mint: #4ADE80;
+
+  /* Background & Elevation Layers */
+  --bg-page: #121212;
+  --bg-surface: #1C1C1E;
+  --bg-elevated: #252529;
+  --bg-hover: #303036;
+  --bg-modal: #2C2C30;
+  --bg-blue-tint: #252529;
+  --bg-pastel-mint: rgba(74, 222, 128, 0.14);
+  --bg-pastel-lavender: rgba(196, 181, 253, 0.14);
+  --bg-pastel-pink: rgba(251, 113, 133, 0.14);
+  --border-color: #38383F;
+
+  /* Status Colours */
+  --status-safe: #4ADE80;
+  --status-warning: #FACC15;
+  --status-critical: #FB7185;
+  --status-info: #60A5FA;
+
+  /* Typography */
+  --text-heading: #F5F5F7;
+  --text-body: #F5F5F7;
+  --text-muted: #A1A1AA;
+
+  /* Legacy / Component Aliases */
+  --primary-color: #60A5FA;
+  --card-bg: #252529;
+  --text-color: #F5F5F7;
+  --text-secondary: #A1A1AA;
+  --color-bg-container: #121212;
+  --header-bg: #1C1C1E;
+  --nav-bg: #1C1C1E;
+  --nav-active-bg: #60A5FA;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4, h5, h6,
+.ant-typography h1,
+.ant-typography h2,
+.ant-typography h3,
+.ant-typography h4 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  color: var(--text-heading);
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
-/* Stronger, high-contrast Tag colors to override Ant Design's pale presets */
+/* Primary Buttons */
+.ant-btn-primary {
+  background-color: var(--brand-primary-btn);
+  border-color: var(--brand-primary-btn);
+}
+
+[data-theme="dark"] .ant-btn-primary {
+  color: #121212 !important;
+  font-weight: 600;
+}
+
+.ant-btn-primary:hover,
+.ant-btn-primary:focus {
+  background-color: var(--brand-sky) !important;
+  border-color: var(--brand-sky) !important;
+}
+
+/* Cards, Modals & Borders */
+.ant-card {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
+  color: var(--text-body);
+}
+
+[data-theme="dark"] .ant-card:hover {
+  background-color: var(--bg-hover, #303036);
+}
+
+[data-theme="dark"] .ant-modal-content,
+[data-theme="dark"] .ant-modal-header {
+  background-color: var(--bg-modal, #2C2C30) !important;
+  border-color: var(--border-color, #38383F) !important;
+}
+
+/* Global Input, Password & Select Contrast Safeguards */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector,
+.ant-picker {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-body) !important;
+  -webkit-text-fill-color: var(--text-body) !important;
+  caret-color: var(--brand-navy) !important;
+  border-color: var(--border-color) !important;
+}
+
+.ant-input-affix-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 8px 14px !important;
+}
+
+.ant-input-affix-wrapper > input.ant-input,
+.ant-input-password input.ant-input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1.5 !important;
+  height: auto !important;
+  color: var(--text-body) !important;
+  -webkit-text-fill-color: var(--text-body) !important;
+}
+
+.ant-input-prefix {
+  margin-inline-end: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.ant-input::placeholder,
+.ant-input-affix-wrapper input::placeholder {
+  color: var(--text-muted) !important;
+  -webkit-text-fill-color: var(--text-muted) !important;
+  opacity: 0.85 !important;
+}
+
+.ant-input-password-icon,
+.ant-input-prefix,
+.ant-input-suffix {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .ant-input,
+[data-theme="dark"] .ant-input-affix-wrapper,
+[data-theme="dark"] .ant-input-affix-wrapper > input.ant-input,
+[data-theme="dark"] .ant-input-password input.ant-input {
+  caret-color: var(--brand-sky) !important;
+}
+
+/* Status Tags */
 .ant-tag {
   border: none !important;
   opacity: 1 !important;
   box-shadow: none !important;
-  padding: 0 10px !important;
+  padding: 2px 10px !important;
   border-radius: 14px !important;
   font-weight: 600 !important;
 }
 
 .ant-tag-red,
 .ant-tag-red-inverse {
-  background-color: #f5222d !important;
-  color: #ffffff !important;
-}
-.ant-tag-orange,
-.ant-tag-orange-inverse {
-  background-color: #faad14 !important;
-  color: #000000 !important;
-}
-.ant-tag-blue,
-.ant-tag-blue-inverse {
-  background-color: #40a9ff !important;
-  color: #ffffff !important;
-}
-.ant-tag-green,
-.ant-tag-green-inverse {
-  background-color: #52c41a !important;
-  color: #ffffff !important;
-}
-.ant-tag-gold {
-  background-color: #faad14 !important;
-  color: #000000 !important;
-}
-.ant-tag-magenta {
-  background-color: #eb2f96 !important;
+  background-color: var(--status-critical) !important;
   color: #ffffff !important;
 }
 
-/* Ensure tags inside tables keep full opacity */
+.ant-tag-orange,
+.ant-tag-orange-inverse,
+.ant-tag-gold {
+  background-color: var(--status-warning) !important;
+  color: #123456 !important;
+}
+
+.ant-tag-blue,
+.ant-tag-blue-inverse {
+  background-color: var(--status-info) !important;
+  color: #ffffff !important;
+}
+
+.ant-tag-green,
+.ant-tag-green-inverse {
+  background-color: var(--status-safe) !important;
+  color: #ffffff !important;
+}
+
+.ant-tag-magenta {
+  background-color: var(--brand-lavender) !important;
+  color: #123456 !important;
+}
+
 .ant-table .ant-tag {
   opacity: 1 !important;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

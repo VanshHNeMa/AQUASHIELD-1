@@ -8,8 +8,7 @@ import {
   EyeInvisibleOutlined,
   EyeTwoTone,
   SafetyCertificateOutlined,
-  ArrowLeftOutlined,
-  GithubOutlined
+  ArrowLeftOutlined
 } from '@ant-design/icons';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
@@ -225,227 +224,162 @@ const Login: React.FC = () => {
         </div>
       </div>
       
-      {/* Main Content */}
+      {/* Main Content — Single-Screen Split Layout */}
       <div className="login-container">
-        <Row justify="center" align="middle" style={{ minHeight: '100vh', padding: '20px 0' }}>
-          <Col xs={24} sm={22} md={20} lg={18} xl={16} xxl={14}>
-            <Card className="login-card" hoverable>
-              {/* Header */}
-              <div className="login-header">
-                <Button 
-                  type="text" 
-                  icon={<ArrowLeftOutlined />}
-                  onClick={() => navigate('/')}
-                  className="back-button"
-                >
-                  Back to Home
-                </Button>
-                
-                <div className="login-logo">
-                  <div className="logo-container">
-                    <div className="logo-icon">💧</div>
-                    <div className="logo-waves">
-                      <div className="wave wave-1"></div>
-                      <div className="wave wave-2"></div>
-                      <div className="wave wave-3"></div>
-                    </div>
-                  </div>
-                  <Title level={2} className="login-title">
-                    Welcome Back
-                  </Title>
-                  <Text className="login-subtitle">
-                    Sign in to continue protecting communities
-                  </Text>
-                </div>
-              </div>
-
-              {/* Login Form */}
-              <Form
-                form={form}
-                name="login"
-                size="large"
-                onFinish={onFinish}
-                autoComplete="off"
-                layout="vertical"
-                className="login-form"
-                requiredMark={false}
+        <div className="login-split-card">
+          {/* Left Panel: Brand + Other Options (Google + Demo Accounts) */}
+          <aside className="auth-left-panel">
+            <div className="auth-left-top">
+              <Button
+                type="text"
+                icon={<ArrowLeftOutlined />}
+                onClick={() => navigate('/')}
+                className="back-button-left"
               >
-                <Form.Item
-                  label="Email Address"
-                  name="email"
-                  rules={[
-                    { required: true, message: 'Please input your email!' },
-                    { type: 'email', message: 'Please enter a valid email!' }
-                  ]}
-                >
-                  <Input 
-                    prefix={<MailOutlined className="input-icon" />} 
-                    placeholder="Enter your email address"
-                    className="login-input"
-                    autoComplete="email"
-                  />
-                </Form.Item>
+                Back to Home
+              </Button>
 
-                <Form.Item
-                  label="Password"
-                  name="password"
-                  rules={[
-                    { required: true, message: 'Please input your password!' },
-                    { min: 6, message: 'Password must be at least 6 characters!' }
-                  ]}
-                >
-                  <Input.Password
-                    prefix={<LockOutlined className="input-icon" />}
-                    placeholder="Enter your password"
-                    className="login-input"
-                    iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
-                    autoComplete="current-password"
-                  />
-                </Form.Item>
-
-                <div className="login-options">
-                  <Form.Item name="remember" valuePropName="checked" noStyle>
-                    <Checkbox className="remember-checkbox">
-                      Remember me
-                    </Checkbox>
-                  </Form.Item>
-                  <Link to="/forgot-password" className="forgot-link">
-                    Forgot password?
-                  </Link>
-                </div>
-
-                <Form.Item>
-                  <Button 
-                    type="primary" 
-                    htmlType="submit" 
-                    loading={loading}
-                    className="login-button"
-                    block
-                    size="large"
-                  >
-                    {loading ? 'Signing In...' : 'Sign In'}
-                  </Button>
-                </Form.Item>
-              </Form>
-
-              {/* Demo Section */}
-              <div className="demo-section">
-                <Button 
-                  type="text" 
-                  onClick={() => setShowDemo(!showDemo)}
-                  className="demo-toggle"
-                  block
-                >
-                  {showDemo ? 'Hide Demo Accounts' : 'Try Demo Accounts'} 
-                </Button>
-                
-                {showDemo && (
-                  <div className="demo-accounts">
-                    <Paragraph className="demo-description">
-                      Explore the platform with different user roles:
-                    </Paragraph>
-                    <Space direction="vertical" size="small" style={{ width: '100%' }}>
-                      {demoAccounts.map((demo) => (
-                        <Card 
-                          key={demo.role}
-                          size="small"
-                          className="demo-card"
-                          hoverable
-                          onClick={() => handleDemoLogin(demo.role as any)}
-                        >
-                          <div className="demo-card-content">
-                            <div className="demo-icon" style={{ color: demo.color }}>
-                              {demo.icon}
-                            </div>
-                            <div className="demo-info">
-                              <Text strong>{demo.title}</Text>
-                              <Text type="secondary" className="demo-desc">
-                                {demo.description}
-                              </Text>
-                            </div>
-                          </div>
-                        </Card>
-                      ))}
-                    </Space>
-                  </div>
-                )}
-              </div>
-
-              {/* Social Login */}
-              <div className="social-section">
-                <Divider>
-                  <Text type="secondary">Or continue with</Text>
-                </Divider>
-
-                <Row gutter={[12, 12]}>
-                  <Col span={12}>
-                    <Button 
-                      icon={<GoogleOutlined />} 
-                      className="social-button google"
-                      onClick={() => handleSocialLogin('google')}
-                      loading={loading}
-                      block
-                      size="large"
-                    >
-                      Google
-                    </Button>
-                  </Col>
-                  <Col span={12}>
-                    <Button 
-                      icon={<UserOutlined />} 
-                      className="social-button facebook"
-                      onClick={() => handleSocialLogin('facebook')}
-                      loading={loading}
-                      block
-                      size="large"
-                    >
-                      Facebook
-                    </Button>
-                  </Col>
-                  <Col span={12}>
-                    <Button 
-                      icon={<MailOutlined />} 
-                      className="social-button twitter"
-                      onClick={() => handleSocialLogin('twitter')}
-                      loading={loading}
-                      block
-                      size="large"
-                    >
-                      Twitter
-                    </Button>
-                  </Col>
-                  <Col span={12}>
-                    <Button 
-                      icon={<GithubOutlined />} 
-                      className="social-button github"
-                      onClick={() => handleSocialLogin('github')}
-                      loading={loading}
-                      block
-                      size="large"
-                    >
-                      GitHub
-                    </Button>
-                  </Col>
-                </Row>
-              </div>
-
-              {/* Footer */}
-              <div className="login-footer">
-                <Text className="signup-text">
-                  Don't have an account? 
-                  <Link to="/register" className="signup-link"> Create one here</Link>
+              <div className="auth-brand-block">
+                <div className="logo-icon-badge">💧</div>
+                <Title level={2} className="auth-brand-title">
+                  AquaShield
+                </Title>
+                <Text className="auth-brand-subtitle">
+                  AI-Powered Waterborne Disease Surveillance & Early Warning
                 </Text>
-                <div className="footer-links">
-                  <Link to="/privacy" className="footer-link">Privacy Policy</Link>
-                  <span className="separator">•</span>
-                  <Link to="/terms" className="footer-link">Terms of Service</Link>
-                  <span className="separator">•</span>
-                  <Link to="/help" className="footer-link">Help Center</Link>
+              </div>
+            </div>
+
+            <div className="auth-left-options">
+              <Button
+                icon={<GoogleOutlined />}
+                className="social-button-left google"
+                onClick={() => handleSocialLogin('google')}
+                loading={loading}
+                block
+                size="large"
+              >
+                Continue with Google
+              </Button>
+
+              <div className="demo-section-left">
+                <div className="demo-header-row">
+                  <Text className="demo-label-left">Quick Demo Access</Text>
+                  <Button
+                    type="link"
+                    size="small"
+                    onClick={() => setShowDemo(!showDemo)}
+                    className="demo-toggle-link"
+                  >
+                    {showDemo ? 'Collapse' : 'Show All'}
+                  </Button>
+                </div>
+
+                <div className="demo-grid-left">
+                  {(showDemo ? demoAccounts : demoAccounts.slice(0, 4)).map((demo) => (
+                    <button
+                      key={demo.role}
+                      type="button"
+                      className="demo-pill-btn"
+                      onClick={() => handleDemoLogin(demo.role as any)}
+                      disabled={loading}
+                    >
+                      <span className="demo-pill-icon">{demo.icon}</span>
+                      <span className="demo-pill-text">{demo.title}</span>
+                    </button>
+                  ))}
                 </div>
               </div>
-            </Card>
-          </Col>
-        </Row>
+            </div>
+          </aside>
+
+          {/* Right Panel: Main Sign In Form */}
+          <main className="auth-right-panel">
+            <div className="login-header-right">
+              <Title level={2} className="login-title">
+                Welcome Back
+              </Title>
+              <Text className="login-subtitle">
+                Sign in with your credentials to access your dashboard
+              </Text>
+            </div>
+
+            <Form
+              form={form}
+              name="login"
+              size="large"
+              onFinish={onFinish}
+              autoComplete="off"
+              layout="vertical"
+              className="login-form"
+              requiredMark={false}
+            >
+              <Form.Item
+                label="Email Address"
+                name="email"
+                rules={[
+                  { required: true, message: 'Please input your email!' },
+                  { type: 'email', message: 'Please enter a valid email!' }
+                ]}
+              >
+                <Input
+                  prefix={<MailOutlined className="input-icon" />}
+                  placeholder="Enter your email address"
+                  className="login-input"
+                  autoComplete="email"
+                />
+              </Form.Item>
+
+              <Form.Item
+                label="Password"
+                name="password"
+                rules={[
+                  { required: true, message: 'Please input your password!' },
+                  { min: 6, message: 'Password must be at least 6 characters!' }
+                ]}
+              >
+                <Input.Password
+                  prefix={<LockOutlined className="input-icon" />}
+                  placeholder="Enter your password"
+                  className="login-input"
+                  iconRender={(visible) => (visible ? <EyeTwoTone /> : <EyeInvisibleOutlined />)}
+                  autoComplete="current-password"
+                />
+              </Form.Item>
+
+              <div className="login-options">
+                <Form.Item name="remember" valuePropName="checked" noStyle>
+                  <Checkbox className="remember-checkbox">
+                    Remember me
+                  </Checkbox>
+                </Form.Item>
+                <Link to="/forgot-password" className="forgot-link">
+                  Forgot password?
+                </Link>
+              </div>
+
+              <Form.Item style={{ marginBottom: 16 }}>
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  loading={loading}
+                  className="login-button"
+                  block
+                  size="large"
+                >
+                  {loading ? 'Signing In...' : 'Sign In'}
+                </Button>
+              </Form.Item>
+            </Form>
+
+            <div className="login-footer">
+              <Text className="signup-text">
+                Don't have an account?
+                <Link to="/register" className="signup-link"> Create one here</Link>
+              </Text>
+            </div>
+          </main>
+        </div>
       </div>
     </div>
   );

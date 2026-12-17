@@ -59,12 +59,12 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, onCollapse }) => {
   const [settings, setSettings] = useState<SidebarSettings>(() => {
     const saved = localStorage.getItem('sidebarSettings');
     return saved ? JSON.parse(saved) : {
-      theme: 'light',
-      accentColor: '#1890ff',
+      theme: 'dark',
+      accentColor: '#4DA3E8',
       fontSize: 14,
       showIcons: true,
       showBadges: true,
-      pinnedItems: ['/', '/dashboard'],
+      pinnedItems: ['/dashboard'],
       favoriteItems: [],
       compactMode: false,
       animationLevel: 2
@@ -192,7 +192,7 @@ const baseMenuItems = [
     ) : null,
     label: (
       <Space className="menu-item-content" style={{ width: '100%', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: settings.fontSize }}>{item.label}</span>
+        <span style={{ fontSize: settings.fontSize, letterSpacing: '0.01em', wordSpacing: '0.04em', lineHeight: 1.5 }}>{item.label}</span>
         <Space size={4}>
           {settings.showBadges && item.badge > 0 && (<Badge count={item.badge} size="small" />)}
           <div className="menu-item-actions">
@@ -238,19 +238,19 @@ const baseMenuItems = [
         collapsedWidth={80}
       >
         {/* Header */}
-        <div className="sidebar-header">
-          <div className="logo" style={{ width: '100%', justifyContent: collapsed ? 'center' : 'flex-start', display: 'flex', alignItems: 'center', minHeight: 48 }}>
+        <div className="sidebar-header" style={{ flexDirection: collapsed ? 'column' : 'row', gap: collapsed ? 8 : 0, padding: collapsed ? '12px 8px' : '16px' }}>
+          <div className="logo" style={{ width: '100%', justifyContent: collapsed ? 'center' : 'flex-start', display: 'flex', alignItems: 'center', minHeight: 40 }}>
             {!collapsed ? (
-              <div className="logo-text" style={{ display: 'flex', alignItems: 'center', gap: '10px', letterSpacing: '0.1em', fontWeight: 700, fontSize: 22 }}>
-                <img src="/images/aquashield_logo.svg" alt="AquaShield Logo" style={{ height: '40px', width: 'auto', objectFit: 'contain' }} />
-                <span style={{ paddingLeft: 0.1, paddingRight: 0.1, letterSpacing: '0.01em', fontFamily: 'inherit', fontWeight: 700 }}>AquaShield</span>
+              <div className="logo-text" style={{ display: 'flex', alignItems: 'center', gap: '10px', letterSpacing: '0.02em', fontWeight: 700, fontSize: 20 }}>
+                <img src="/images/aquashield_logo.svg" alt="AquaShield Logo" style={{ height: '36px', width: 'auto', objectFit: 'contain' }} />
+                <span style={{ letterSpacing: '0.02em', fontFamily: 'inherit', fontWeight: 700 }}>AquaShield</span>
               </div>
             ) : (
-              <img src="/images/aquashield_logo.svg" alt="AquaShield Logo" style={{ height: '40px', width: 'auto', objectFit: 'contain' }} />
+              <img src="/images/aquashield_logo.svg" alt="AquaShield Logo" style={{ height: '34px', width: 'auto', objectFit: 'contain' }} />
             )}
           </div>
-          {!collapsed && (
-            <div className="header-actions">
+          <div className="header-actions" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
+            {!collapsed && (
               <Tooltip title="Customize Sidebar">
                 <Button
                   type="text"
@@ -259,16 +259,17 @@ const baseMenuItems = [
                   className="customize-btn"
                 />
               </Tooltip>
-              <Tooltip title={collapsed ? 'Expand' : 'Collapse'}>
-                <Button
-                  type="text"
-                  icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-                  onClick={() => onCollapse(!collapsed)}
-                  className="collapse-btn"
-                />
-              </Tooltip>
-            </div>
-          )}
+            )}
+            <Tooltip title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}>
+              <Button
+                type="text"
+                icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+                onClick={() => onCollapse(!collapsed)}
+                className="collapse-btn"
+                aria-label={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
+              />
+            </Tooltip>
+          </div>
         </div>
 
         {/* User Profile */}

@@ -108,7 +108,6 @@ const HomeNavbar: React.FC = () => {
   const navItems = [
     { key: 'home', label: t('nav.home'), path: '/' },
     { key: 'map', label: t('nav.map'), path: '/map' },
-    { key: 'gallery', label: t('nav.gallery'), path: '/gallery' },
     { key: 'news', label: t('nav.news'), path: '/news' },
     { key: 'about', label: t('nav.about'), path: '/about' },
     { key: 'contact', label: t('nav.contact'), path: '/contact' },

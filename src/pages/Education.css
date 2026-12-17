@@ -7,7 +7,7 @@
 .education-page {
   width: 100%;
   overflow-x: hidden;
-  background: linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%);
+  background: linear-gradient(180deg, var(--bg-page) 0%, #ffffff 100%);
 }
 
 .container {
@@ -170,7 +170,7 @@
 .stat-number {
   font-size: 36px;
   font-weight: 700;
-  color: #40a9ff;
+  color: var(--brand-sky);
   margin-bottom: 8px;
 }
 
@@ -237,15 +237,15 @@
 }
 
 .language-card:hover {
-  border-color: #1890ff;
+  border-color: var(--brand-primary-btn);
   background: #f0f7ff;
   transform: translateY(-4px);
   box-shadow: 0 8px 24px rgba(24, 144, 255, 0.15);
 }
 
 .language-card.active {
-  background: linear-gradient(135deg, #1890ff 0%, #0050b3 100%);
-  border-color: #1890ff;
+  background: linear-gradient(135deg, var(--brand-primary-btn) 0%, #0050b3 100%);
+  border-color: var(--brand-primary-btn);
   color: #ffffff;
   box-shadow: 0 12px 32px rgba(24, 144, 255, 0.25);
 }
@@ -268,7 +268,7 @@
 /* ==================== CATEGORIES SECTION ==================== */
 .categories-section {
   padding: 80px 20px;
-  background: linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%);
+  background: linear-gradient(180deg, var(--bg-page) 0%, #ffffff 100%);
 }
 
 .categories-grid {
@@ -289,14 +289,14 @@
 }
 
 .category-card:hover {
-  border-color: #1890ff;
+  border-color: var(--brand-primary-btn);
   transform: translateY(-8px);
   box-shadow: 0 12px 32px rgba(24, 144, 255, 0.15);
 }
 
 .category-card.active {
   background: linear-gradient(135deg, rgba(24, 144, 255, 0.1), rgba(82, 196, 26, 0.05));
-  border-color: #1890ff;
+  border-color: var(--brand-primary-btn);
   box-shadow: 0 12px 32px rgba(24, 144, 255, 0.2);
 }
 
@@ -312,7 +312,7 @@
   border-radius: 12px;
   margin-left: auto;
   margin-right: auto;
-  color: #1890ff;
+  color: var(--brand-primary-btn);
 }
 
 .category-title {
@@ -345,7 +345,7 @@
 .no-videos {
   text-align: center;
   padding: 60px 20px;
-  background: #f5f7fa;
+  background: var(--bg-page);
   border-radius: 12px;
   margin: 40px 0;
 }
@@ -407,7 +407,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #f5f7fa, #e8eaed);
+  background: linear-gradient(135deg, var(--bg-page), #e8eaed);
   color: #666666;
   gap: 12px;
   font-size: 16px;
@@ -415,7 +415,7 @@
 
 .video-coming-soon .anticon {
   font-size: 32px;
-  color: #1890ff;
+  color: var(--brand-primary-btn);
 }
 
 .video-info {
@@ -445,7 +445,7 @@
 /* ==================== QUICK GUIDE SECTION ==================== */
 .quick-guide-section {
   padding: 80px 20px;
-  background: linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%);
+  background: linear-gradient(180deg, var(--bg-page) 0%, #ffffff 100%);
 }
 
 .quick-grid {
@@ -467,12 +467,12 @@
 .quick-card:hover {
   box-shadow: 0 12px 32px rgba(24, 144, 255, 0.15);
   transform: translateY(-4px);
-  border-color: #1890ff;
+  border-color: var(--brand-primary-btn);
 }
 
 .quick-icon {
   font-size: 40px;
-  color: #1890ff;
+  color: var(--brand-primary-btn);
   margin-bottom: 16px;
   display: block;
 }
@@ -521,7 +521,7 @@
 
 .prevention-card .anticon {
   font-size: 36px;
-  color: #1890ff;
+  color: var(--brand-primary-btn);
   margin-bottom: 12px;
   display: block;
 }
@@ -543,7 +543,7 @@
 /* ==================== RESOURCES SECTION ==================== */
 .resources-section {
   padding: 80px 20px;
-  background: linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%);
+  background: linear-gradient(180deg, var(--bg-page) 0%, #ffffff 100%);
 }
 
 .resource-grid {
@@ -563,14 +563,14 @@
 }
 
 .resource-card:hover {
-  border-color: #1890ff;
+  border-color: var(--brand-primary-btn);
   box-shadow: 0 12px 32px rgba(24, 144, 255, 0.15);
   transform: translateY(-4px);
 }
 
 .resource-icon {
   font-size: 44px;
-  color: #1890ff;
+  color: var(--brand-primary-btn);
   margin-bottom: 16px;
   display: block;
 }
@@ -1213,7 +1213,7 @@
 }
 
 .disease-section-title svg {
-  color: #1890ff;
+  color: var(--brand-primary-btn);
   font-size: 20px;
 }
 
@@ -1254,7 +1254,7 @@
 }
 
 .disease-icon-small {
-  color: #52c41a;
+  color: var(--status-safe);
   font-size: 16px;
   margin-right: 8px;
   margin-top: 2px;
@@ -1280,7 +1280,7 @@
 .disease-video-card {
   border-radius: 8px;
   overflow: hidden;
-  background: #f5f7fa;
+  background: var(--bg-page);
   border: 1px solid rgba(24, 144, 255, 0.2);
   transition: all 0.3s ease;
 }
@@ -1382,12 +1382,12 @@
 }
 
 .disease-info-modal .ant-btn-primary {
-  background: linear-gradient(135deg, #1890ff, #0050b3);
+  background: linear-gradient(135deg, var(--brand-primary-btn), #0050b3);
   border: none;
 }
 
 .disease-info-modal .ant-btn-primary:hover {
-  background: linear-gradient(135deg, #40a9ff, #1890ff);
+  background: linear-gradient(135deg, var(--brand-sky), var(--brand-primary-btn));
 }
 
 /* Dark Mode Support */

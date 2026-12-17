@@ -20,6 +20,6 @@
 
 .success-icon {
   font-size: 48px;
-  color: #52c41a;
+  color: var(--status-safe);
   margin-bottom: 16px;
 }

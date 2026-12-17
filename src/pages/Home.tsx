@@ -30,14 +30,6 @@
     const navigate = useNavigate();
     const { isAuthenticated, user } = useAuth();
     const { isDark } = useTheme();
-    const [videoLoaded, setVideoLoaded] = useState(false);
-
-    useEffect(() => {
-      // Preload video
-      const video = document.createElement('video');
-      video.src = '/videos/paanicarehome.mp4';
-      video.onloadeddata = () => setVideoLoaded(true);
-    }, []);
 
     const features = [
       {
@@ -125,22 +117,15 @@
         {/* Navigation Bar */}
         <HomeNavbar />
         
-        {/* Hero Section with Video Background */}
+        {/* Hero Section with Image Background */}
         <section className="hero-section">
           <div className="hero-particles"></div>
           <div className="video-background">
-            {videoLoaded && (
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="background-video"
-              >
-                <source src="/videos/paanicarehome.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            )}
+            <img
+              src="/images/hero-bg.jpg"
+              alt="AquaShield Water Health Background"
+              className="background-video"
+            />
             <div className="video-overlay"></div>
           </div>
           

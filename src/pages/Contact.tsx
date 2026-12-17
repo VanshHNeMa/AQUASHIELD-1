@@ -16,10 +16,6 @@ import {
   PhoneOutlined,
   EnvironmentOutlined,
   ClockCircleOutlined,
-  GlobalOutlined,
-  LinkedinOutlined,
-  TwitterOutlined,
-  FacebookOutlined,
 } from "@ant-design/icons";
 import { useTheme } from "../components/ThemeProvider";
 import "./Contact.css";
@@ -109,33 +105,6 @@ const Contact: React.FC = () => {
       address: "Anna Nagar, Chennai, Tamil Nadu 600040",
       phone: "+91 98765 43213",
       email: "chennai@aquashield.org",
-    },
-  ];
-
-  const socialLinks = [
-    {
-      icon: <LinkedinOutlined />,
-      name: "LinkedIn",
-      url: "https://linkedin.com/company/aquashield",
-      color: "#0077b5",
-    },
-    {
-      icon: <TwitterOutlined />,
-      name: "Twitter",
-      url: "https://twitter.com/aquashield",
-      color: "#1da1f2",
-    },
-    {
-      icon: <FacebookOutlined />,
-      name: "Facebook",
-      url: "https://facebook.com/aquashield",
-      color: "#4267B2",
-    },
-    {
-      icon: <GlobalOutlined />,
-      name: "Website",
-      url: "https://aquashield.org",
-      color: "#3b82f6",
     },
   ];
 
@@ -384,39 +353,12 @@ const Contact: React.FC = () => {
         </div>
       </section>
 
-      {/* Social Media and CTA */}
+      {/* Emergency Response CTA */}
       <section className="contact-social">
         <div className="container">
           <Card className="social-card">
             <Row justify="center">
               <Col xs={24} md={16} lg={12}>
-                <Title level={3} className="social-title">
-                  Connect With Us
-                </Title>
-                <Paragraph className="social-description">
-                  Follow us on social media for the latest updates on water
-                  surveillance technology and community health initiatives.
-                </Paragraph>
-
-                <Space size="large" className="social-links">
-                  {socialLinks.map((social, index) => (
-                    <Button
-                      key={index}
-                      type="primary"
-                      shape="circle"
-                      size="large"
-                      icon={social.icon}
-                      style={{
-                        backgroundColor: social.color,
-                        borderColor: social.color,
-                      }}
-                      onClick={() => window.open(social.url, "_blank")}
-                    />
-                  ))}
-                </Space>
-
-                <Divider />
-
                 <div className="emergency-contact">
                   <Title level={4} className="emergency-title">
                     Emergency Response

@@ -1,8 +1,8 @@
 /* Enhanced Customizable Sidebar Styles */
 .app-sidebar {
-  background: linear-gradient(180deg, #001a33 0%, #00264d 45%, #003366 100%) !important;
-  border-right: 1px solid rgba(0, 102, 204, 0.25) !important;
-  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4) !important;
+  background: var(--nav-bg, #174A78) !important;
+  border-right: 1px solid rgba(217, 229, 240, 0.2) !important;
+  box-shadow: 4px 0 20px rgba(18, 52, 86, 0.18) !important;
   transition: all var(--animation-duration, 0.3s) ease;
   overflow: hidden;
   position: fixed;
@@ -12,7 +12,6 @@
   z-index: 999;
   display: flex;
   flex-direction: column;
-  backdrop-filter: blur(12px);
 }
 
 
@@ -558,8 +557,18 @@
 .sidebar-menu .ant-menu-item {
   background: rgba(255, 255, 255, 0.06) !important;
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  color: rgba(255, 255, 255, 0.9) !important;
-  margin-bottom: 0 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  margin: 4px 8px 8px 8px !important;
+  padding: 10px 14px !important;
+  height: auto !important;
+  min-height: 44px !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.01em !important;
+  word-spacing: 0.04em !important;
+  border-radius: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
 }
 
 
@@ -603,10 +612,11 @@
 
 
 .sidebar-menu .ant-menu-item-selected {
-  background: linear-gradient(135deg, rgba(0, 122, 255, 0.45), rgba(0, 102, 204, 0.35)) !important;
-  border-color: rgba(0,122,255,0.5) !important;
+  background: var(--nav-active-bg, #4DA3E8) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 20px rgba(0,122,255,0.3);
+  box-shadow: 0 4px 14px rgba(77, 163, 232, 0.35);
+  font-weight: 600 !important;
 }
 
 .sidebar-menu .ant-menu-item-selected::before {
@@ -866,8 +876,19 @@
   color: rgba(255, 255, 255, 0.7) !important;
 }
 
-[data-theme='dark'] .app-sidebar.light .sidebar-menu .ant-menu-item {
-  color: rgba(255, 255, 255, 0.85) !important;
+[data-theme="dark"] .app-sidebar {
+  background: #1C1C1E !important;
+  border-right: 1px solid #38383F !important;
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-theme="dark"] .sidebar-menu .ant-menu-item-selected {
+  background: #60A5FA !important;
+  color: #121212 !important;
+}
+
+[data-theme="dark"] .sidebar-menu .ant-menu-item-selected .anticon {
+  color: #121212 !important;
 }
 
 /* Custom Scrollbar */

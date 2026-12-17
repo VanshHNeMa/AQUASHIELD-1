@@ -96,7 +96,7 @@
 }
 
 [data-theme="dark"] .page-header h1 {
-  color: #1890ff;
+  color: var(--brand-primary-btn);
 }
 
 [data-theme="dark"] .page-header p {

@@ -206,7 +206,7 @@
 }
 
 .alert-item.low {
-  border-left: 4px solid #52c41a;
+  border-left: 4px solid var(--status-safe);
   background: rgba(82, 196, 26, 0.05);
 }
 

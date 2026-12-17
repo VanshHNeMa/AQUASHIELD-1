@@ -1,7 +1,7 @@
 /* Community Page Enhanced Styles */
 .community {
   padding: 24px;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: linear-gradient(135deg, var(--bg-page) 0%, #c3cfe2 100%);
   min-height: calc(100vh - 80px);
   transition: all 0.3s ease;
   position: relative;
@@ -63,7 +63,7 @@
   margin: 0;
   font-size: 32px;
   font-weight: 700;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-sky) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

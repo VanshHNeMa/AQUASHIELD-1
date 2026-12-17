@@ -3,8 +3,9 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 24px;
-  background: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: var(--header-bg, #FFFFFF);
+  border-bottom: 1px solid var(--border-color, #D9E5F0);
+  box-shadow: 0 2px 8px rgba(18, 52, 86, 0.06);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -19,14 +20,14 @@
 .sidebar-trigger {
   font-size: 18px;
   line-height: 64px;
-  padding: 0 24px;
+  padding: 0 12px;
   cursor: pointer;
   transition: color 0.3s;
-  color: #1890ff;
+  color: var(--brand-navy, #174A78);
 }
 
 .sidebar-trigger:hover {
-  color: #40a9ff;
+  color: var(--brand-sky, #4DA3E8);
 }
 
 .app-title {
@@ -36,14 +37,14 @@
 
 .app-name {
   font-size: 20px;
-  font-weight: 600;
-  color: #1890ff;
+  font-weight: 700;
+  color: var(--text-heading, #123456);
   line-height: 1.2;
 }
 
 .app-subtitle {
   font-size: 12px;
-  color: #666;
+  color: var(--text-muted, #718096);
   line-height: 1.2;
 }
 
@@ -59,11 +60,11 @@
 }
 
 .user-menu-trigger:hover {
-  background-color: #f5f5f5;
+  background-color: var(--bg-blue-tint, #E8F2FC);
 }
 
 .username {
-  color: #333;
+  color: var(--text-body, #34465A);
   font-weight: 500;
 }
 
@@ -71,12 +72,13 @@
   font-size: 16px;
   padding: 8px;
   border-radius: 6px;
+  color: var(--text-body, #34465A);
   transition: all 0.3s ease;
 }
 
 .theme-toggle:hover {
-  background-color: #f5f5f5;
-  color: #1890ff;
+  background-color: var(--bg-blue-tint, #E8F2FC);
+  color: var(--brand-sky, #4DA3E8);
 }
 
 @media (max-width: 768px) {

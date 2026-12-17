@@ -18,9 +18,11 @@ import {
   HomeOutlined,
   TeamOutlined,
   ArrowLeftOutlined,
+  GoogleOutlined,
 } from '@ant-design/icons';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useTheme } from '../components/ThemeProvider';
 import './Register.css';
 
 const { Title, Text } = Typography;
@@ -38,8 +40,22 @@ interface RegisterFormData {
 const Register: React.FC = () => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
-  const { register } = useAuth();
+  const { register, socialLogin } = useAuth();
+  const { isDark } = useTheme();
   const navigate = useNavigate();
+
+  const handleGoogleRegister = async () => {
+    setLoading(true);
+    try {
+      const ok = await socialLogin('google');
+      if (ok) {
+        message.success('Signed up with Google!');
+        navigate('/community', { replace: true });
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const onFinish = async (values: RegisterFormData) => {
     if (values.password !== values.confirmPassword) {
@@ -71,234 +87,191 @@ const Register: React.FC = () => {
   };
 
   return (
-    <div className="register-page">
+    <div className={`register-page ${isDark ? 'dark' : 'light'}`}>
       {/* Animated Background */}
       <div className="register-background" />
       <div className="register-background-overlay" />
 
-      {/* Floating Elements */}
-      <div className="floating-elements">
-        <div className="floating-element element-1">👤</div>
-        <div className="floating-element element-2">🏥</div>
-        <div className="floating-element element-3">🌐</div>
-        <div className="floating-element element-4">💧</div>
-        <div className="floating-element element-5">🏘️</div>
-        <div className="floating-element element-6">🔐</div>
-      </div>
-
       <div className="register-container">
-        <Card className="register-card" bordered={false}>
-          {/* Back Button */}
-          <Link to="/login" className="back-button">
-            <ArrowLeftOutlined /> Back to Login
-          </Link>
+        <div className="register-split-card">
+          {/* Left Panel: Brand + Other Options */}
+          <aside className="auth-left-panel">
+            <div className="auth-left-top">
+              <Button
+                type="text"
+                icon={<ArrowLeftOutlined />}
+                onClick={() => navigate('/')}
+                className="back-button-left"
+              >
+                Back to Home
+              </Button>
 
-          <div className="register-header">
-            {/* Logo with Animation */}
-            <div className="logo-container">
-              <div className="logo-icon">🌊</div>
-              <div className="logo-waves">
-                <div className="wave wave-1"></div>
-                <div className="wave wave-2"></div>
-                <div className="wave wave-3"></div>
+              <div className="auth-brand-block">
+                <div className="logo-icon-badge">🌊</div>
+                <Title level={2} className="auth-brand-title">
+                  AquaShield
+                </Title>
+                <Text className="auth-brand-subtitle">
+                  Join thousands of citizens & health workers protecting water safety.
+                </Text>
               </div>
             </div>
 
-            <Title level={2} className="register-title">
-              Join AquaShield
-            </Title>
-            <Text className="register-subtitle">
-              Create your account to start protecting communities
-            </Text>
-          </div>
-
-          <Form
-            form={form}
-            name="register"
-            size="large"
-            onFinish={onFinish}
-            autoComplete="off"
-            layout="vertical"
-            className="register-form"
-            scrollToFirstError
-          >
-            <Form.Item
-              label="Full Name"
-              name="name"
-              rules={[
-                { required: true, message: 'Please input your full name!' },
-                { min: 2, message: 'Name must be at least 2 characters!' },
-              ]}
-            >
-              <Input
-                prefix={<UserOutlined className="input-icon" />}
-                placeholder="Enter your full name"
-                className="register-input"
-              />
-            </Form.Item>
-
-            <Form.Item
-              label="Email Address"
-              name="email"
-              rules={[
-                { required: true, message: 'Please input your email!' },
-                { type: 'email', message: 'Please enter a valid email!' },
-              ]}
-            >
-              <Input
-                prefix={<MailOutlined className="input-icon" />}
-                placeholder="Enter your email"
-                className="register-input"
-              />
-            </Form.Item>
-
-            {/* No Role Field here – backend forces community_user */}
-
-            <div className="password-row">
-              <Form.Item
-                label="Password"
-                name="password"
-                className="password-item"
-                rules={[
-                  { required: true, message: 'Please input your password!' },
-                  {
-                    min: 6,
-                    message: 'Password must be at least 6 characters!',
-                  },
-                  {
-                    pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
-                    message:
-                      'Password must contain uppercase, lowercase and number!',
-                  },
-                ]}
+            <div className="auth-left-options">
+              <Button
+                icon={<GoogleOutlined />}
+                className="social-button-left google"
+                onClick={handleGoogleRegister}
+                loading={loading}
+                block
+                size="large"
               >
-                <Input.Password
-                  prefix={<LockOutlined className="input-icon" />}
-                  placeholder="Enter password"
-                  className="register-input"
-                />
-              </Form.Item>
+                Continue with Google
+              </Button>
 
-              <Form.Item
-                label="Confirm Password"
-                name="confirmPassword"
-                className="password-item"
-                dependencies={['password']}
-                rules={[
-                  { required: true, message: 'Please confirm your password!' },
-                  ({ getFieldValue }) => ({
-                    validator(_, value) {
-                      if (!value || getFieldValue('password') === value) {
-                        return Promise.resolve();
-                      }
-                      return Promise.reject(
-                        new Error('Passwords do not match!'),
-                      );
-                    },
-                  }),
-                ]}
-              >
-                <Input.Password
-                  prefix={<LockOutlined className="input-icon" />}
-                  placeholder="Confirm password"
-                  className="register-input"
-                />
-              </Form.Item>
+              <div className="auth-switch-box">
+                <Text className="auth-switch-text">Already have an account?</Text>
+                <Link to="/login" className="auth-switch-link">
+                  Sign in here →
+                </Link>
+              </div>
+            </div>
+          </aside>
+
+          {/* Right Panel: Compact 2-Column Registration Form */}
+          <main className="auth-right-panel">
+            <div className="register-header-right">
+              <Title level={2} className="register-title">
+                Create Account
+              </Title>
+              <Text className="register-subtitle">
+                Fill in your details below — no scrolling required
+              </Text>
             </div>
 
-            <Form.Item label="Organization (Optional)" name="organization">
-              <Input
-                prefix={<TeamOutlined className="input-icon" />}
-                placeholder="Enter your organization"
-                className="register-input"
-              />
-            </Form.Item>
+            <Form
+              form={form}
+              name="register"
+              size="middle"
+              onFinish={onFinish}
+              autoComplete="off"
+              layout="vertical"
+              className="register-form"
+              requiredMark={false}
+            >
+              <div className="register-grid-2">
+                <Form.Item
+                  label="Full Name"
+                  name="name"
+                  rules={[
+                    { required: true, message: 'Please input your full name!' },
+                    { min: 2, message: 'Name must be at least 2 characters!' },
+                  ]}
+                >
+                  <Input
+                    prefix={<UserOutlined className="input-icon" />}
+                    placeholder="Enter your full name"
+                    className="register-input"
+                  />
+                </Form.Item>
 
-            <div className="details-row">
-              <Form.Item
-                label="Location (Optional)"
-                name="location"
-                className="details-item"
-              >
-                <Input
-                  prefix={<HomeOutlined className="input-icon" />}
-                  placeholder="City, State"
-                  className="register-input"
-                />
-              </Form.Item>
+                <Form.Item
+                  label="Email Address"
+                  name="email"
+                  rules={[
+                    { required: true, message: 'Please input your email!' },
+                    { type: 'email', message: 'Please enter a valid email!' },
+                  ]}
+                >
+                  <Input
+                    prefix={<MailOutlined className="input-icon" />}
+                    placeholder="Enter your email"
+                    className="register-input"
+                  />
+                </Form.Item>
 
-              <Form.Item
-                label="Phone (Optional)"
-                name="phone"
-                className="details-item"
-              >
+                <Form.Item
+                  label="Password"
+                  name="password"
+                  rules={[
+                    { required: true, message: 'Please input your password!' },
+                    { min: 6, message: 'At least 6 characters!' },
+                    {
+                      pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/,
+                      message: 'Needs uppercase, lowercase & number!',
+                    },
+                  ]}
+                >
+                  <Input.Password
+                    prefix={<LockOutlined className="input-icon" />}
+                    placeholder="Enter password"
+                    className="register-input"
+                  />
+                </Form.Item>
+
+                <Form.Item
+                  label="Confirm Password"
+                  name="confirmPassword"
+                  dependencies={['password']}
+                  rules={[
+                    { required: true, message: 'Please confirm your password!' },
+                    ({ getFieldValue }) => ({
+                      validator(_, value) {
+                        if (!value || getFieldValue('password') === value) {
+                          return Promise.resolve();
+                        }
+                        return Promise.reject(new Error('Passwords do not match!'));
+                      },
+                    }),
+                  ]}
+                >
+                  <Input.Password
+                    prefix={<LockOutlined className="input-icon" />}
+                    placeholder="Confirm password"
+                    className="register-input"
+                  />
+                </Form.Item>
+
+                <Form.Item label="Organization (Optional)" name="organization">
+                  <Input
+                    prefix={<TeamOutlined className="input-icon" />}
+                    placeholder="Organization"
+                    className="register-input"
+                  />
+                </Form.Item>
+
+                <Form.Item label="Location (Optional)" name="location">
+                  <Input
+                    prefix={<HomeOutlined className="input-icon" />}
+                    placeholder="City, State"
+                    className="register-input"
+                  />
+                </Form.Item>
+              </div>
+
+              <Form.Item label="Phone (Optional)" name="phone" style={{ marginBottom: 14 }}>
                 <Input
                   prefix={<PhoneOutlined className="input-icon" />}
                   placeholder="+91-XXXXXXXXXX"
                   className="register-input"
                 />
               </Form.Item>
-            </div>
 
-            <Form.Item>
-              <Button
-                type="primary"
-                htmlType="submit"
-                loading={loading}
-                className="register-button"
-                block
-                size="large"
-              >
-                {loading ? 'Creating Account...' : 'Create Account'}
-              </Button>
-            </Form.Item>
-          </Form>
-
-          <Divider />
-
-          {/* Social Registration (can later be disabled or hooked to OAuth) */}
-          <div className="social-section">
-            <Text className="social-text">Or register with</Text>
-            <Space
-              direction="horizontal"
-              size="middle"
-              style={{ width: '100%', justifyContent: 'center' }}
-            >
-              <Button className="social-button google" icon="G">
-                Google
-              </Button>
-              <Button className="social-button facebook" icon="f">
-                Facebook
-              </Button>
-              <Button className="social-button github" icon="⚡">
-                GitHub
-              </Button>
-            </Space>
-          </div>
-
-          <div className="register-footer">
-            <Text className="login-text">
-              Already have an account?
-              <Link to="/login" className="login-link">
-                Sign in here
-              </Link>
-            </Text>
-
-            <div className="footer-links">
-              <Link to="/privacy" className="footer-link">
-                Privacy Policy
-              </Link>
-              <span className="separator">•</span>
-              <Link to="/terms" className="footer-link">
-                Terms of Service
-              </Link>
-              <span className="separator">•</span>
-              <Link to="/help" className="footer-link">
-                Help Center
-              </Link>
-            </div>
-          </div>
-        </Card>
+              <Form.Item style={{ marginBottom: 0 }}>
+                <Button
+                  type="primary"
+                  htmlType="submit"
+                  loading={loading}
+                  className="register-button"
+                  block
+                  size="large"
+                >
+                  {loading ? 'Creating Account...' : 'Create Account'}
+                </Button>
+              </Form.Item>
+            </Form>
+          </main>
+        </div>
       </div>
     </div>
   );

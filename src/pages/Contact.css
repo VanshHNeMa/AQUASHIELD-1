@@ -1,7 +1,7 @@
 /* Contact Page Styles */
 .contact-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: linear-gradient(135deg, var(--bg-page) 0%, #c3cfe2 100%);
 }
 
 .contact-page.dark {
@@ -18,7 +18,7 @@
 /* Hero Section */
 .contact-hero {
   padding: 80px 0;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-sky) 100%);
   color: white;
   text-align: center;
   position: relative;
@@ -121,7 +121,7 @@
 
 .contact-icon {
   font-size: 2.5rem;
-  color: #1890ff;
+  color: var(--brand-primary-btn);
   margin-bottom: 15px;
 }
 
@@ -155,13 +155,13 @@
 }
 
 .contact-link {
-  color: #1890ff;
+  color: var(--brand-primary-btn);
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 .contact-link:hover {
-  color: #40a9ff;
+  color: var(--brand-sky);
   text-decoration: underline;
 }
 
@@ -273,7 +273,7 @@
 
 .map-icon {
   font-size: 3rem;
-  color: #1890ff;
+  color: var(--brand-primary-btn);
   margin-bottom: 20px;
 }
 
@@ -337,7 +337,7 @@
 }
 
 .office-type {
-  color: #1890ff;
+  color: var(--brand-primary-btn);
   font-weight: 500;
   text-transform: uppercase;
   font-size: 0.9rem;
@@ -352,7 +352,7 @@
 }
 
 .detail-icon {
-  color: #1890ff;
+  color: var(--brand-primary-btn);
   margin-top: 2px;
   font-size: 1.1rem;
 }
@@ -366,7 +366,7 @@
 }
 
 .office-detail a:hover {
-  color: #1890ff;
+  color: var(--brand-primary-btn);
 }
 
 .contact-page.dark .office-detail .ant-typography,

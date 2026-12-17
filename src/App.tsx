@@ -20,7 +20,6 @@ import Education from './pages/Education';
 import Alerts from './pages/Alerts';
 import CommunityChat from './pages/CommunityChat';
 import Map from './pages/Map';
-import Gallery from './pages/Gallery';
 import News from './pages/News';
 import DiseaseMapping from './pages/DiseaseMapping';
 import ASHACommunication from './pages/ASHACommunication';
@@ -49,7 +48,6 @@ function App() {
               <Route path="/about" element={<PublicLayout><About /></PublicLayout>} />
               <Route path="/contact" element={<PublicLayout><Contact /></PublicLayout>} />
               <Route path="/map" element={<PublicLayout><Map /></PublicLayout>} />
-              <Route path="/gallery" element={<PublicLayout><Gallery /></PublicLayout>} />
               <Route path="/news" element={<PublicLayout><News /></PublicLayout>} />
 
               {/* COMMUNITY CHAT */}

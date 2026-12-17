@@ -16,7 +16,7 @@
 }
 
 .reporting-card .ant-card-head {
-  background: linear-gradient(135deg, #1890ff, #52c41a);
+  background: linear-gradient(135deg, var(--brand-primary-btn), var(--status-safe));
   border-bottom: none;
 }
 
@@ -35,7 +35,7 @@
 .prevention-card {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  border-left: 4px solid #52c41a;
+  border-left: 4px solid var(--status-safe);
 }
 
 .guideline-section {
@@ -58,7 +58,7 @@
 .success-card {
   text-align: center;
   border-radius: 12px;
-  border: 2px solid #52c41a;
+  border: 2px solid var(--status-safe);
   box-shadow: 0 4px 16px rgba(82, 196, 26, 0.2);
 }
 
@@ -68,7 +68,7 @@
 
 .success-icon {
   font-size: 64px;
-  color: #52c41a;
+  color: var(--status-safe);
   margin-bottom: 24px;
   animation: successPulse 2s ease-in-out infinite;
 }
@@ -176,7 +176,7 @@
 
 [data-theme="dark"] .next-steps {
   background: #1a2a1a;
-  border-color: #52c41a;
+  border-color: var(--status-safe);
   color: #ffffff;
 }
 
@@ -186,7 +186,7 @@
 
 [data-theme="dark"] .success-card {
   background: var(--color-bg-container);
-  border-color: #52c41a;
+  border-color: var(--status-safe);
 }
 
 /* Animation for form submission */
@@ -214,7 +214,7 @@
 
 /* Submit button styling */
 .ant-btn-primary {
-  background: linear-gradient(135deg, #1890ff, #52c41a);
+  background: linear-gradient(135deg, var(--brand-primary-btn), var(--status-safe));
   border: none;
   font-weight: 600;
   height: 40px;
@@ -224,7 +224,7 @@
 }
 
 .ant-btn-primary:hover {
-  background: linear-gradient(135deg, #40a9ff, #73d13d);
+  background: linear-gradient(135deg, var(--brand-sky), #73d13d);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
 }

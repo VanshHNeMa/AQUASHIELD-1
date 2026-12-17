@@ -5,12 +5,7 @@ import {
   PhoneOutlined, 
   EnvironmentOutlined, 
   GlobalOutlined, 
-  HeartOutlined,
-  TwitterOutlined,
-  FacebookOutlined,
-  LinkedinOutlined,
-  InstagramOutlined,
-  GithubOutlined
+  HeartOutlined
 } from '@ant-design/icons';
 import { useTheme } from './ThemeProvider';
 import './Footer.css';
@@ -137,51 +132,9 @@ const Footer: React.FC = () => {
 
         <Divider className="footer-divider" />
 
-        {/* Social Links & Newsletter */}
+        {/* Newsletter */}
         <Row gutter={[32, 16]} className="footer-social">
-          <Col xs={24} md={12}>
-            <div className="social-section">
-              <h4>Follow Us</h4>
-              <Space size="large" className="social-links">
-                <Button 
-                  type="text" 
-                  icon={<TwitterOutlined />} 
-                  className="social-button"
-                  href="https://twitter.com/aquashield"
-                  target="_blank"
-                />
-                <Button 
-                  type="text" 
-                  icon={<FacebookOutlined />} 
-                  className="social-button"
-                  href="https://facebook.com/aquashield"
-                  target="_blank"
-                />
-                <Button 
-                  type="text" 
-                  icon={<LinkedinOutlined />} 
-                  className="social-button"
-                  href="https://linkedin.com/company/aquashield"
-                  target="_blank"
-                />
-                <Button 
-                  type="text" 
-                  icon={<InstagramOutlined />} 
-                  className="social-button"
-                  href="https://instagram.com/aquashield"
-                  target="_blank"
-                />
-                <Button 
-                  type="text" 
-                  icon={<GithubOutlined />} 
-                  className="social-button"
-                  href="https://github.com/aquashield"
-                  target="_blank"
-                />
-              </Space>
-            </div>
-          </Col>
-          <Col xs={24} md={12}>
+          <Col xs={24}>
             <div className="newsletter-section">
               <h4>Stay Updated</h4>
               <Text className="newsletter-text">

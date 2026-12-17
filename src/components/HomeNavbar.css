@@ -49,7 +49,7 @@
   position: relative;
   width: 50px;
   height: 50px;
-  background: linear-gradient(135deg, #1890ff, #52c41a);
+  background: linear-gradient(135deg, var(--brand-sky), var(--status-safe));
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -74,7 +74,7 @@
   transform: translate(-50%, -50%);
   width: 8px;
   height: 8px;
-  background: #1890ff;
+  background: var(--brand-sky);
   border-radius: 50%;
 }
 
@@ -87,7 +87,7 @@
 .brand-name {
   font-size: 24px;
   font-weight: 800;
-  color: #1890ff;
+  color: var(--brand-sky);
   letter-spacing: -0.5px;
 }
 
@@ -142,14 +142,14 @@
 }
 
 .nav-link:hover {
-  color: #1890ff !important;
+  color: var(--brand-sky) !important;
   background: rgba(24, 144, 255, 0.08) !important;
   transform: translateY(-1px) !important;
 }
 
 /* Active Navigation Link */
 .nav-link-active {
-  color: #1890ff !important;
+  color: var(--brand-sky) !important;
   background: rgba(24, 144, 255, 0.12) !important;
   font-weight: 600 !important;
 }
@@ -187,7 +187,7 @@
 }
 
 .theme-toggle:hover {
-  color: #1890ff !important;
+  color: var(--brand-sky) !important;
   background: rgba(24, 144, 255, 0.08) !important;
   transform: rotate(180deg) !important;
 }
@@ -206,14 +206,14 @@
   padding: 0 20px !important;
   font-size: 15px !important;
   font-weight: 600 !important;
-  color: #52c41a !important;
-  border: 2px solid #52c41a !important;
+  color: var(--status-safe) !important;
+  border: 2px solid var(--status-safe) !important;
   border-radius: 22px !important;
   transition: all 0.3s ease !important;
 }
 
 .dashboard-btn:hover {
-  background: #52c41a !important;
+  background: var(--status-safe) !important;
   color: white !important;
   transform: translateY(-1px) !important;
   box-shadow: 0 4px 15px rgba(82, 196, 26, 0.3) !important;
@@ -230,7 +230,7 @@
 }
 
 .login-btn:hover {
-  color: #1890ff !important;
+  color: var(--brand-sky) !important;
   background: rgba(24, 144, 255, 0.08) !important;
 }
 
@@ -248,7 +248,7 @@
   padding: 0 24px !important;
   font-size: 15px !important;
   font-weight: 600 !important;
-  background: linear-gradient(135deg, #1890ff, #52c41a) !important;
+  background: linear-gradient(135deg, var(--brand-sky), var(--status-safe)) !important;
   border: none !important;
   border-radius: 22px !important;
   box-shadow: 0 4px 15px rgba(24, 144, 255, 0.3) !important;
@@ -345,12 +345,12 @@
 }
 
 .mobile-nav-link:hover {
-  color: #1890ff !important;
+  color: var(--brand-sky) !important;
   background: rgba(24, 144, 255, 0.08) !important;
 }
 
 .mobile-nav-link-active {
-  color: #1890ff !important;
+  color: var(--brand-sky) !important;
   background: rgba(24, 144, 255, 0.12) !important;
   font-weight: 600 !important;
 }
@@ -404,7 +404,7 @@
   height: 48px !important;
   font-size: 16px !important;
   font-weight: 600 !important;
-  background: linear-gradient(135deg, #1890ff, #52c41a) !important;
+  background: linear-gradient(135deg, var(--brand-sky), var(--status-safe)) !important;
   border: none !important;
   border-radius: 12px !important;
   box-shadow: 0 4px 15px rgba(24, 144, 255, 0.3) !important;
@@ -480,7 +480,7 @@
 
 .language-selector:hover {
   background: rgba(255, 255, 255, 1) !important;
-  border-color: #1890ff !important;
+  border-color: var(--brand-sky) !important;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(24, 144, 255, 0.15) !important;
 }
@@ -493,7 +493,7 @@
 
 .dark-theme .language-selector:hover {
   background: rgba(31, 31, 31, 1) !important;
-  border-color: #52c41a !important;
+  border-color: var(--status-safe) !important;
 }
 
 .current-lang-flag {
@@ -607,7 +607,7 @@
 .mobile-lang-option:hover,
 .mobile-lang-option.active {
   background: rgba(24, 144, 255, 0.1) !important;
-  border-color: #1890ff !important;
+  border-color: var(--brand-sky) !important;
   transform: scale(1.02);
 }
 
@@ -619,7 +619,7 @@
 .dark-theme .mobile-lang-option:hover,
 .dark-theme .mobile-lang-option.active {
   background: rgba(82, 196, 26, 0.15) !important;
-  border-color: #52c41a !important;
+  border-color: var(--status-safe) !important;
 }
 
 .mobile-lang-content {

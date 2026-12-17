@@ -137,7 +137,7 @@
 }
 
 [data-theme="dark"] .page-header h1 {
-  color: #1890ff;
+  color: var(--brand-primary-btn);
 }
 
 [data-theme="dark"] .page-header p {
@@ -234,7 +234,7 @@
 }
 
 .param-safe {
-  color: #52c41a;
+  color: var(--status-safe);
   font-weight: 600;
 }
 
