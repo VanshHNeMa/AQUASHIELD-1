@@ -62,7 +62,7 @@
   height: 24px;
   background: white;
   border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
+  transform: rotate(135deg);
   position: relative;
 }
 
@@ -314,6 +314,7 @@
     opacity: 0;
     transform: translateY(-20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -418,28 +419,29 @@
 }
 
 @media (max-width: 768px) {
+
   .desktop-nav,
   .desktop-actions {
     display: none !important;
   }
-  
+
   .mobile-menu-toggle {
     display: flex !important;
   }
-  
+
   .navbar-container {
     padding: 0 16px;
   }
-  
+
   .brand-name {
     font-size: 20px !important;
   }
-  
+
   .brand-icon {
     width: 40px !important;
     height: 40px !important;
   }
-  
+
   .water-drop {
     width: 20px !important;
     height: 20px !important;
@@ -451,16 +453,16 @@
     height: 70px !important;
     line-height: 70px !important;
   }
-  
+
   .brand-text {
     display: none;
   }
-  
+
   .brand-icon {
     width: 36px !important;
     height: 36px !important;
   }
-  
+
   .water-drop {
     width: 18px !important;
     height: 18px !important;
@@ -645,7 +647,7 @@
   .language-selector .current-lang-name {
     display: none;
   }
-  
+
   .current-lang-flag {
     font-size: 14px;
   }
