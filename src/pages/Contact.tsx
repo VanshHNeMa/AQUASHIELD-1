@@ -55,22 +55,22 @@ const Contact: React.FC = () => {
       icon: <PhoneOutlined />,
       title: "Phone",
       description: "24/7 Emergency Hotline",
-      value: "+91 8329789841",
-      link: "tel:+918329789841",
+      value: "+91 9xxxxxxxxx",
+      link: "tel:+917yyyyyyy",
     },
     {
       icon: <EnvironmentOutlined />,
       title: "Head Office",
       description: "Visit our main office",
       value:
-        "St. Francis Institute of Technology, Borivali (West), Maharashtra- 400103",
+        "Acropolis Institute of Technology and Research , Mangliya , Indore",
       link: "https://maps.google.com",
     },
     {
       icon: <ClockCircleOutlined />,
-      title: "Working Hours",
+      title: "SITE AVAILAIBILTY",
       description: "When we are available",
-      value: "Mon-Fri: 9AM-6PM\nSat: 9AM-2PM",
+      value: "24*7",
       link: null,
     },
   ];
@@ -200,7 +200,7 @@ const Contact: React.FC = () => {
                   </Form.Item>
 
                   <Form.Item name="phone" label="Phone Number">
-                    <Input placeholder="+91 98765 43210" />
+                    <Input placeholder="+91 9xxxx yyyyy" />
                   </Form.Item>
 
                   <Form.Item name="organization" label="Organization">
@@ -256,9 +256,9 @@ const Contact: React.FC = () => {
                     <EnvironmentOutlined className="map-icon" />
                     <Title level={4}>Interactive Map</Title>
                     <Paragraph>
-                      St. Francis Institute of Technology
+                      Acropolis Institute of Technology and Research
                       <br />
-                      Borivali (West), Maharashtra- 400103
+                      Mangliya , Indore
                     </Paragraph>
                     <Button type="primary" icon={<EnvironmentOutlined />}>
                       Get Directions
@@ -290,7 +290,7 @@ const Contact: React.FC = () => {
                     size="large"
                     icon={<PhoneOutlined />}
                   >
-                    Emergency Hotline: +91 98765 43200
+                    Emergency Hotline: +91 98xxxxxxxxx
                   </Button>
                 </div>
               </Col>

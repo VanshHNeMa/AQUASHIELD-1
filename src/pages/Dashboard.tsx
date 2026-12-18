@@ -1,9 +1,9 @@
 // src/pages/Dashboard.tsx
 import React from 'react';
 import { Row, Col, Card, Statistic, Table, Tag, Progress, Timeline, List, Button, Empty } from 'antd';
-import { 
-  ArrowUpOutlined, 
-  ArrowDownOutlined, 
+import {
+  ArrowUpOutlined,
+  ArrowDownOutlined,
   AlertOutlined,
   CheckCircleOutlined,
   ExclamationCircleOutlined,
@@ -73,9 +73,9 @@ const recentAlerts = [
 const alertColumns = [
   { title: 'Type', dataIndex: 'type', key: 'type' },
   { title: 'Location', dataIndex: 'location', key: 'location' },
-  { 
-    title: 'Severity', 
-    dataIndex: 'severity', 
+  {
+    title: 'Severity',
+    dataIndex: 'severity',
     key: 'severity',
     render: (severity: string) => {
       // Use stronger, high-contrast colors (hex) so tags are clearly visible
@@ -89,9 +89,9 @@ const alertColumns = [
     }
   },
   { title: 'Time', dataIndex: 'time', key: 'time' },
-  { 
-    title: 'Status', 
-    dataIndex: 'status', 
+  {
+    title: 'Status',
+    dataIndex: 'status',
     key: 'status',
     render: (status: string) => {
       const map: Record<string, { bg: string; fg: string }> = {
@@ -325,20 +325,20 @@ const FullDashboard: React.FC = () => {
           <Card title="Weekly Health Trends" className="chart-card">
             <ResponsiveContainer width="100%" height={300}>
               <LineChart data={weeklyData}>
-                <CartesianGrid 
-                  strokeDasharray="3 3" 
-                  stroke={isDark ? '#434343' : '#DCE4EA'} 
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke={isDark ? '#434343' : '#DCE4EA'}
                 />
-                <XAxis 
-                  dataKey="day" 
+                <XAxis
+                  dataKey="day"
                   tick={{ fill: isDark ? '#f0f0f0' : '#667784' }}
                   axisLine={{ stroke: isDark ? '#434343' : '#DCE4EA' }}
                 />
-                <YAxis 
+                <YAxis
                   tick={{ fill: isDark ? '#f0f0f0' : '#667784' }}
                   axisLine={{ stroke: isDark ? '#434343' : '#DCE4EA' }}
                 />
-                <Tooltip 
+                <Tooltip
                   contentStyle={{
                     backgroundColor: isDark ? '#1f1f1f' : '#FFFFFF',
                     border: `1px solid ${isDark ? '#434343' : '#DCE4EA'}`,
@@ -377,7 +377,7 @@ const FullDashboard: React.FC = () => {
                     );
                   })}
                 </Pie>
-                <Tooltip 
+                <Tooltip
                   contentStyle={{
                     backgroundColor: isDark ? '#1f1f1f' : '#FFFFFF',
                     border: `1px solid ${isDark ? '#434343' : '#DCE4EA'}`,
@@ -452,9 +452,9 @@ const FullDashboard: React.FC = () => {
       <Row gutter={[16, 16]}>
         <Col span={24}>
           <Card title="Recent Alerts">
-            <Table 
-              columns={alertColumns} 
-              dataSource={recentAlerts} 
+            <Table
+              columns={alertColumns}
+              dataSource={recentAlerts}
               pagination={false}
               size="small"
             />
