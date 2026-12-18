@@ -234,59 +234,68 @@ const About: React.FC = () => {
         </div>
       </section>
 
-      {/* Impact Section */}
+      {/* About Project / Core Capabilities Section */}
       <section className="about-impact">
         <div className="container">
           <Row gutter={[48, 48]} align="middle">
             <Col xs={24} lg={12}>
-              <Title level={2}>Our Impact</Title>
+              <Title level={2}>Why We Built AquaShield</Title>
               <Paragraph>
-                Since our launch, AquaShield has made significant strides in
-                improving public health outcomes across rural India. Our
-                platform has successfully:
+                As a student engineering team developing AquaShield for our minor
+                project, we set out to bridge the gap between everyday water
+                safety checks and timely public health action. Our platform
+                brings together:
               </Paragraph>
               <ul className="impact-list">
                 <li>
-                  Prevented 45+ potential disease outbreaks through early
-                  detection
+                  AI-assisted outbreak risk prediction using a trained CatBoost
+                  classifier
                 </li>
                 <li>
-                  Connected over 2,500 healthcare workers in a unified network
+                  Water quality tracking across pH, turbidity, and microbial
+                  contamination indicators
                 </li>
                 <li>
-                  Provided clean water access guidance to 150+ communities
+                  Dedicated portals for community users, ASHA workers, and
+                  health officials
                 </li>
                 <li>
-                  Trained 500+ ASHA workers on digital health surveillance
+                  Interactive hotspot mapping and real-time alerts for faster
+                  local response
                 </li>
-                <li>Achieved 95% accuracy in water quality predictions</li>
+                <li>
+                  Multilingual health education and an AI assistant for
+                  preventive care
+                </li>
               </ul>
             </Col>
             <Col xs={24} lg={12}>
               <Card className="impact-card">
-                <Title level={3}>Recognition</Title>
+                <Title level={3}>From Drop to Decision</Title>
                 <Space
                   direction="vertical"
                   size="middle"
                   style={{ width: "100%" }}
                 >
                   <div className="recognition-item">
-                    <Text strong>WHO Digital Health Award 2024</Text>
+                    <Text strong>Water Quality Intelligence</Text>
                     <Paragraph>
-                      Recognized for innovation in community health surveillance
+                      Turns field water readings into clear risk levels so
+                      unsafe sources can be flagged early.
                     </Paragraph>
                   </div>
                   <div className="recognition-item">
-                    <Text strong>Ministry of Health Partnership</Text>
+                    <Text strong>Community-First Surveillance</Text>
                     <Paragraph>
-                      Official collaboration with Government of India's health
-                      ministry
+                      Enables residents and ASHA workers to report symptoms and
+                      water issues quickly through simple workflows.
                     </Paragraph>
                   </div>
                   <div className="recognition-item">
-                    <Text strong>UNICEF Innovation Grant</Text>
+                    <Text strong>Built With Purpose</Text>
                     <Paragraph>
-                      Recipient of innovation grant for child health protection
+                      Crafted by a four-member student team combining full-stack
+                      engineering and machine learning for safer communities.
                     </Paragraph>
                   </div>
                 </Space>

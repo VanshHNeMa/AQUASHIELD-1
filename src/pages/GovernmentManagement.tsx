@@ -280,7 +280,7 @@ const GovernmentManagement: React.FC = () => {
               </Button>
 
               <div className="hint-text">
-                Auto Email Format: <code>ashaworker@aquashield.gov.in</code>
+                Auto Email Format: <code>ashaworker@aquashield.sample.in</code>
               </div>
             </Form>
           </Card>
@@ -411,7 +411,7 @@ const GovernmentManagement: React.FC = () => {
             </div>
 
             <div className="credentials-hint">
-              Give these credentials to the user securely.  
+              Give these credentials to the user securely.
               They should log in & change password immediately.
             </div>
           </>

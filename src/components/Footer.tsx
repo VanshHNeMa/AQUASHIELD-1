@@ -61,7 +61,7 @@ const Footer: React.FC = () => {
                 <Space direction="vertical" size="small">
                   <div className="contact-item">
                     <EnvironmentOutlined />
-                    <Text>Guwahati, Assam, India</Text>
+                    <Text>Indore, Madhya Pradesh, India</Text>
                   </div>
                   <div className="contact-item">
                     <PhoneOutlined />
