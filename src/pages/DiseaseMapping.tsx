@@ -205,51 +205,6 @@ const DiseaseMapping: React.FC = () => {
   const [loadingDistrictStats, setLoadingDistrictStats] =
     useState<boolean>(false);
 
-  /* ---------------------- Mock Data ---------------------- */
-
-  const mockHotspots: Hotspot[] = [
-    {
-      location: 'Jorhat',
-      disease: 'Hepatitis A',
-      count: 12,
-      severity: 'high',
-      center: [26.7509, 94.2037],
-      samples: [{ patientName: 'Patient A', predicted_at: new Date().toISOString() }],
-    },
-    {
-      location: 'Dibrugarh Town',
-      disease: 'Typhoid',
-      count: 8,
-      severity: 'medium',
-      center: [27.4728, 94.912],
-      samples: [{ patientName: 'Patient B', predicted_at: new Date().toISOString() }],
-    },
-    {
-      location: 'Guwahati Central',
-      disease: 'Cholera',
-      count: 16,
-      severity: 'high',
-      center: [26.1445, 91.7362],
-      samples: [{ patientName: 'Patient C', predicted_at: new Date().toISOString() }],
-    },
-    {
-      location: 'Vasai (test)',
-      disease: 'Typhoid',
-      count: 10,
-      severity: 'medium',
-      center: [19.391, 72.8397],
-      samples: [{ patientName: 'Test User', predicted_at: new Date().toISOString() }],
-    },
-    {
-      location: 'Tezpur',
-      disease: 'Gastroenteritis',
-      count: 4,
-      severity: 'low',
-      center: [26.6341, 92.7789],
-      samples: [{ patientName: 'Patient D', predicted_at: new Date().toISOString() }],
-    },
-  ];
-
   useEffect(() => {
     const mockReports: DiseaseReport[] = [
       {
@@ -332,8 +287,8 @@ const DiseaseMapping: React.FC = () => {
       setHotspots(mapped);
     } catch (err) {
       console.error('loadHotspots error', err);
-      setHotspots(mockHotspots);
-      message.warning('Using mock hotspots (backend unavailable).');
+      setHotspots([]);
+      message.error('Could not load live hotspots. Check the backend connection.');
     } finally {
       setLoadingHotspots(false);
     }

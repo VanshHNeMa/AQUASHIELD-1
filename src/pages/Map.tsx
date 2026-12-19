@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Card, Row, Col, Select, Button, Space, Modal, Slider, Switch, Statistic, Tooltip, Divider } from 'antd';
+import { Card, Row, Col, Select, Button, Space, Modal, Slider, Switch, Statistic, Tooltip, Divider, Tag, Typography } from 'antd';
 import { 
   PlayCircleOutlined,
   PauseOutlined,
   GlobalOutlined,
   CloudOutlined,
   ThunderboltOutlined,
-  CompassOutlined
+  CompassOutlined,
+  ReloadOutlined
 } from '@ant-design/icons';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
@@ -24,6 +25,8 @@ L.Icon.Default.mergeOptions({
 });
 
 const { Option } = Select;
+const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:8000';
+const DEFAULT_MAP_CENTER: [number, number] = [25.5788, 91.8933];
 
 // Custom marker icons for different location types and statuses
 const createCustomIcon = (type: string, status: string): L.DivIcon => {
@@ -88,6 +91,7 @@ interface MapLocation {
   coordinates: [number, number];
   type: 'water_source' | 'health_facility' | 'outbreak' | 'safe_zone' | 'monitoring_station' | 'treatment_plant';
   status: 'safe' | 'warning' | 'danger' | 'critical';
+  source?: 'live' | 'demo';
   details: {
     description: string;
     lastUpdated: string;
@@ -102,7 +106,106 @@ interface MapLocation {
     humidity?: number;
     audioGuide?: string;
     category?: string;
+    district?: string;
+    diseaseCounts?: Record<string, number>;
   };
+}
+
+interface HotspotApiRecord {
+  location?: string;
+  district?: string;
+  disease?: string;
+  count?: number;
+  severity?: 'high' | 'medium' | 'low';
+  center?: [number, number] | null;
+  samples?: Array<{ predicted_at?: string }>;
+}
+
+interface HotspotGroup {
+  name: string;
+  district: string;
+  coordinates: [number, number];
+  status: MapLocation['status'];
+  cases: number;
+  diseaseCounts: Record<string, number>;
+  lastUpdated: string;
+}
+
+const hotspotStatusRank: Record<MapLocation['status'], number> = {
+  safe: 0,
+  warning: 1,
+  danger: 2,
+  critical: 3,
+};
+
+function mapHotspotsToLocations(records: HotspotApiRecord[]): MapLocation[] {
+  const groups = new globalThis.Map<string, HotspotGroup>();
+  const statusForSeverity: Record<string, MapLocation['status']> = {
+    high: 'critical',
+    medium: 'danger',
+    low: 'warning',
+  };
+
+  records.forEach((record) => {
+    const lat = Number(record.center?.[0]);
+    const lng = Number(record.center?.[1]);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+    const name = record.location || record.district || 'Unknown location';
+    const district = record.district || '';
+    const key = `${name.toLowerCase()}|${district.toLowerCase()}|${lat.toFixed(4)}|${lng.toFixed(4)}`;
+    const severity: MapLocation['status'] = statusForSeverity[record.severity || 'low'] || 'warning';
+    const disease = record.disease || 'Unspecified disease';
+    const count = Math.max(0, Number(record.count) || 0);
+    const latestSample = (record.samples || [])
+      .map((sample) => sample.predicted_at || '')
+      .filter(Boolean)
+      .sort()
+      .pop();
+    const previous = groups.get(key);
+
+    if (previous) {
+      previous.cases += count;
+      previous.diseaseCounts[disease] = (previous.diseaseCounts[disease] || 0) + count;
+      if (hotspotStatusRank[severity] > hotspotStatusRank[previous.status]) {
+        previous.status = severity;
+      }
+      if (latestSample && latestSample > previous.lastUpdated) previous.lastUpdated = latestSample;
+      return;
+    }
+
+    groups.set(key, {
+      name,
+      district,
+      coordinates: [lat, lng],
+      status: severity,
+      cases: count,
+      diseaseCounts: { [disease]: count },
+      lastUpdated: latestSample || '',
+    });
+  });
+
+  return Array.from(groups.entries()).map(([key, group]) => {
+    const diseaseSummary = Object.entries(group.diseaseCounts)
+      .map(([disease, count]) => `${disease}: ${count}`)
+      .join(', ');
+    return {
+      id: `live-${key}`,
+      name: group.name,
+      coordinates: group.coordinates,
+      type: 'outbreak',
+      status: group.status,
+      source: 'live',
+      details: {
+        description: `${group.cases} active prediction${group.cases === 1 ? '' : 's'}${diseaseSummary ? ` — ${diseaseSummary}` : ''}`,
+        lastUpdated: group.lastUpdated || new Date().toISOString(),
+        cases: group.cases,
+        category: 'Live predictions',
+        district: group.district,
+        diseaseCounts: group.diseaseCounts,
+      },
+    };
+  });
 }
 
 interface WeatherData {
@@ -332,13 +435,73 @@ const Map: React.FC = () => {
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [audioEnabled, setAudioEnabled] = useState(true);
   const [zoomLevel, setZoomLevel] = useState(7);
+  const [liveLocations, setLiveLocations] = useState<MapLocation[]>([]);
+  const [showSampleLocations, setShowSampleLocations] = useState(false);
+  const [loadingLiveData, setLoadingLiveData] = useState(true);
+  const [liveDataError, setLiveDataError] = useState<string | null>(null);
+  const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
 
-  // Filter locations based on type and status
-  const filteredLocations = mockLocations.filter(location => {
+  const loadLiveLocations = useCallback(async (signal?: AbortSignal) => {
+    setLoadingLiveData(true);
+    try {
+      const response = await fetch(`${API_BASE}/api/hotspots?days=7&threshold=1&limit=100`, { signal });
+      if (!response.ok) throw new Error(`Hotspot request failed (${response.status})`);
+      const payload = await response.json();
+      if (!Array.isArray(payload.hotspots)) throw new Error('The hotspot response has an unexpected format');
+      setLiveLocations(mapHotspotsToLocations(payload.hotspots));
+      setLiveDataError(null);
+      setLastSyncedAt(new Date());
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') return;
+      console.error('Could not load public map hotspots:', error);
+      setLiveDataError('Live predictions are unavailable. Check that the backend and database are running.');
+    } finally {
+      if (!signal?.aborted) setLoadingLiveData(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadLiveLocations(controller.signal);
+    const intervalId = window.setInterval(() => void loadLiveLocations(), 30_000);
+    const handleFocus = () => void loadLiveLocations();
+    window.addEventListener('focus', handleFocus);
+    return () => {
+      controller.abort();
+      window.clearInterval(intervalId);
+      window.removeEventListener('focus', handleFocus);
+    };
+  }, [loadLiveLocations]);
+
+  useEffect(() => {
+    if (showSampleLocations) {
+      setWeatherData({
+        temperature: 24,
+        humidity: 78,
+        condition: 'Partly Cloudy',
+        windSpeed: 12,
+        description: 'Illustrative demo weather, not a live weather feed',
+      });
+    } else {
+      setWeatherData(null);
+    }
+  }, [showSampleLocations]);
+
+  // Live saved predictions are the default. Sample places appear only when explicitly enabled.
+  const locations = showSampleLocations
+    ? [...liveLocations, ...mockLocations.map((location) => ({ ...location, source: 'demo' as const }))]
+    : liveLocations;
+
+  const filteredLocations = locations.filter(location => {
     const typeMatch = filterType === 'all' || location.type === filterType;
     const statusMatch = filterStatus === 'all' || location.status === filterStatus;
     return typeMatch && statusMatch;
   });
+
+  const mapCenter: [number, number] =
+    filteredLocations.find((location) => location.source === 'live')?.coordinates ||
+    filteredLocations[0]?.coordinates ||
+    DEFAULT_MAP_CENTER;
 
   // Get status color
   const getStatusColor = useCallback((status: string): string => {
@@ -391,21 +554,6 @@ const Map: React.FC = () => {
     }
   };
 
-  // Mock weather data fetch
-  useEffect(() => {
-    const fetchWeatherData = () => {
-      setWeatherData({
-        temperature: 24,
-        humidity: 78,
-        condition: 'Partly Cloudy',
-        windSpeed: 12,
-        description: 'Pleasant weather conditions for field monitoring'
-      });
-    };
-
-    fetchWeatherData();
-  }, []);
-
   return (
     <div className={`map-container ${isDark ? 'map-dark' : ''}`} style={{ 
       height: '100vh', 
@@ -430,7 +578,7 @@ const Map: React.FC = () => {
               color: isDark ? '#fff' : '#263746',
               fontSize: '18px'
             }}>
-              Water Monitoring Map
+              Live Health Map
             </h2>
           </Col>
           
@@ -441,13 +589,19 @@ const Map: React.FC = () => {
               style={{ width: '100%' }}
               placeholder="Filter by Type"
             >
-              <Option value="all">All Types</Option>
-              <Option value="water_source">Water Source</Option>
-              <Option value="health_facility">Health Facility</Option>
-              <Option value="outbreak">Outbreak</Option>
-              <Option value="safe_zone">Safe Zone</Option>
-              <Option value="monitoring_station">Monitoring Station</Option>
-              <Option value="treatment_plant">Treatment Plant</Option>
+              <Option value="all">{showSampleLocations ? 'All Types' : 'All Live Hotspots'}</Option>
+              {showSampleLocations ? (
+                <>
+                  <Option value="water_source">Water Source</Option>
+                  <Option value="health_facility">Health Facility</Option>
+                  <Option value="outbreak">Outbreak</Option>
+                  <Option value="safe_zone">Safe Zone</Option>
+                  <Option value="monitoring_station">Monitoring Station</Option>
+                  <Option value="treatment_plant">Treatment Plant</Option>
+                </>
+              ) : (
+                <Option value="outbreak">Predicted Disease Cluster</Option>
+              )}
             </Select>
           </Col>
           
@@ -458,11 +612,21 @@ const Map: React.FC = () => {
               style={{ width: '100%' }}
               placeholder="Filter by Status"
             >
-              <Option value="all">All Statuses</Option>
-              <Option value="safe">Safe</Option>
-              <Option value="warning">Warning</Option>
-              <Option value="danger">Danger</Option>
-              <Option value="critical">Critical</Option>
+              <Option value="all">{showSampleLocations ? 'All Statuses' : 'All Risk Levels'}</Option>
+              {showSampleLocations ? (
+                <>
+                  <Option value="safe">Safe</Option>
+                  <Option value="warning">Warning</Option>
+                  <Option value="danger">Danger</Option>
+                  <Option value="critical">Critical</Option>
+                </>
+              ) : (
+                <>
+                  <Option value="warning">Low Risk</Option>
+                  <Option value="danger">Medium Risk</Option>
+                  <Option value="critical">High Risk</Option>
+                </>
+              )}
             </Select>
           </Col>
           
@@ -512,6 +676,40 @@ const Map: React.FC = () => {
             </Space>
           </Col>
         </Row>
+        <Row gutter={[12, 8]} align="middle" justify="space-between" style={{ marginTop: 10 }}>
+          <Col xs={24} md={13}>
+            <Space wrap size={[8, 4]}>
+              <Tag color={liveDataError ? 'red' : lastSyncedAt ? 'green' : 'blue'}>
+                {liveDataError ? 'Backend unavailable' : lastSyncedAt ? 'Live predictions' : 'Connecting'}
+              </Tag>
+              <Typography.Text type="secondary">
+                {lastSyncedAt ? `Synced ${lastSyncedAt.toLocaleTimeString()}` : 'Reading active predictions from the administrator map'}
+              </Typography.Text>
+              {liveDataError && <Typography.Text type="danger">{liveDataError}</Typography.Text>}
+            </Space>
+          </Col>
+          <Col xs={24} md={11}>
+            <Space wrap>
+              <Typography.Text>Show demo locations</Typography.Text>
+              <Switch
+                checked={showSampleLocations}
+                onChange={(checked) => {
+                  setShowSampleLocations(checked);
+                  setFilterType('all');
+                  setFilterStatus('all');
+                }}
+              />
+              <Button
+                size="small"
+                icon={<ReloadOutlined spin={loadingLiveData} />}
+                onClick={() => void loadLiveLocations()}
+                loading={loadingLiveData}
+              >
+                Refresh
+              </Button>
+            </Space>
+          </Col>
+        </Row>
       </div>
 
       {/* Weather Widget */}
@@ -520,7 +718,7 @@ const Map: React.FC = () => {
           size="small"
           style={{
             position: 'absolute',
-            top: '100px',
+            top: '165px',
             right: '20px',
             zIndex: 1000,
             width: 250,
@@ -531,7 +729,7 @@ const Map: React.FC = () => {
           title={
             <Space>
               <CloudOutlined style={{ color: isDark ? '#1890ff' : '#31566F' }} />
-              Weather Conditions
+              Sample weather (demo)
             </Space>
           }
         >
@@ -565,48 +763,57 @@ const Map: React.FC = () => {
           backdropFilter: 'blur(10px)',
           border: `1px solid ${isDark ? '#1f1f1f' : '#DCE4EA'}`
         }}
-        title="Monitoring Statistics"
+        title={showSampleLocations ? 'Map Statistics · includes demo data' : 'Live Prediction Statistics'}
       >
         <Row gutter={[16, 8]}>
           <Col span={12}>
             <Statistic
-              title="Total Locations"
+              title="Map Locations"
               value={filteredLocations.length}
               valueStyle={{ color: isDark ? '#1890ff' : '#31566F', fontSize: '16px' }}
             />
           </Col>
           <Col span={12}>
             <Statistic
-              title="Critical Alerts"
+              title="High Risk"
               value={filteredLocations.filter(l => l.status === 'critical').length}
               valueStyle={{ color: '#ff4d4f', fontSize: '16px' }}
             />
           </Col>
           <Col span={12}>
             <Statistic
-              title="Safe Locations"
-              value={filteredLocations.filter(l => l.status === 'safe').length}
+              title="Active Reports"
+              value={filteredLocations.reduce((total, location) => total + (location.details.cases || 0), 0)}
               valueStyle={{ color: isDark ? '#52c41a' : '#66849A', fontSize: '16px' }}
             />
           </Col>
           <Col span={12}>
             <Statistic
-              title="Active Outbreaks"
-              value={filteredLocations.filter(l => l.type === 'outbreak').length}
+              title="Live Clusters"
+              value={filteredLocations.filter(l => l.source === 'live').length}
               valueStyle={{ color: '#faad14', fontSize: '16px' }}
             />
           </Col>
         </Row>
       </Card>
 
+      {!loadingLiveData && !liveDataError && liveLocations.length === 0 && !showSampleLocations && (
+        <Card
+          size="small"
+          style={{ position: 'absolute', top: 165, left: 20, zIndex: 900, maxWidth: 360 }}
+        >
+          No active predictions were found in the last 7 days. New predictions saved by the backend will appear here automatically.
+        </Card>
+      )}
+
       {/* Leaflet Map */}
-      <div style={{ height: '100%', marginTop: '80px' }}>
+      <div style={{ height: '100%', marginTop: '145px' }}>
         <MapContainer
-          center={[25.5788, 91.8933]}
+          center={mapCenter}
           zoom={zoomLevel}
           style={{ height: '100%', width: '100%' }}
         >
-          <MapController center={[25.5788, 91.8933]} zoom={zoomLevel} />
+          <MapController center={mapCenter} zoom={zoomLevel} />
           
           {/* Tile Layer - OpenStreetMap (dark mode styled via CSS on .leaflet-tile-pane) */}
           <TileLayer
@@ -627,6 +834,8 @@ const Map: React.FC = () => {
               <Popup>
                 <div style={{ maxWidth: '250px', padding: '10px' }}>
                   <h3 style={{ margin: '0 0 10px 0', color: isDark ? '#1890ff' : '#31566F' }}>{location.name}</h3>
+                  {location.source === 'demo' && <Tag color="default">Demo sample</Tag>}
+                  {location.details.district && <p style={{ margin: '5px 0' }}><strong>District:</strong> {location.details.district}</p>}
                   <p style={{ margin: '5px 0' }}>
                     <strong>Type:</strong> {location.type.replace('_', ' ').toUpperCase()}
                   </p>
@@ -644,7 +853,12 @@ const Map: React.FC = () => {
                   )}
                   {location.details.cases && (
                     <p style={{ margin: '5px 0' }}>
-                      <strong>Cases:</strong> {location.details.cases}
+                      <strong>{location.source === 'live' ? 'Active predictions:' : 'Cases:'}</strong> {location.details.cases}
+                    </p>
+                  )}
+                  {location.details.diseaseCounts && (
+                    <p style={{ margin: '5px 0' }}>
+                      <strong>Diseases:</strong> {Object.entries(location.details.diseaseCounts).map(([disease, count]) => `${disease} (${count})`).join(', ')}
                     </p>
                   )}
                   {location.details.phLevel && (

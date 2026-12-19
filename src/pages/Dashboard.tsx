@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Alert, Button, Card, Col, Empty, Progress, Row, Space, Spin, Statistic, Switch, Table, Tag, Typography } from "antd";
+import { Alert, Button, Card, Col, Empty, Progress, Row, Space, Spin, Statistic, Switch, Table, Tag, Tooltip, Typography } from "antd";
 import { AlertOutlined, CheckCircleOutlined, ClockCircleOutlined, DatabaseOutlined, EnvironmentOutlined, ExperimentOutlined, EyeOutlined, FileTextOutlined, HeartOutlined, ReloadOutlined, RobotOutlined, SafetyCertificateOutlined } from "@ant-design/icons";
-import { CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip as ChartTooltip, XAxis, YAxis } from "recharts";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { groupDiseaseCategories, groupWaterCategories, waterReadingCategory } from "../utils/healthCategories";
@@ -54,6 +54,7 @@ interface AlertRow {
   severity: string;
   time: string;
   status: string;
+  occurredAt?: string;
 }
 
 const roleLabels: Record<string, string> = {
@@ -109,10 +110,39 @@ const DEMO_RESOURCES = [
   { name: "Ambulances Available", value: "6/8" },
 ];
 
-const formatRelative = (date?: string) => {
-  if (!date) return "Recent";
-  const hours = Math.max(0, Math.floor((Date.now() - new Date(date).getTime()) / 3600000));
-  return hours < 1 ? "Under 1 hour ago" : hours < 24 ? `${hours} hours ago` : `${Math.floor(hours / 24)} days ago`;
+const parseBackendDate = (value?: string) => {
+  if (!value) return null;
+  // Mongo/Python datetimes are UTC but may arrive without a timezone suffix.
+  const hasTimezone = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(value);
+  const parsed = new Date(hasTimezone ? value : `${value}Z`);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+};
+
+const formatRelative = (value?: string, now = Date.now()) => {
+  const date = parseBackendDate(value);
+  if (!date) return "Time unavailable";
+  const deltaSeconds = Math.round((date.getTime() - now) / 1000);
+  const direction = deltaSeconds < 0 ? "ago" : "from now";
+  const seconds = Math.abs(deltaSeconds);
+  if (seconds < 60) return deltaSeconds < 0 ? "Just now" : "In a moment";
+  if (seconds < 3600) {
+    const minutes = Math.floor(seconds / 60);
+    return `${minutes} min ${direction}`;
+  }
+  if (seconds < 86400) {
+    const hours = Math.floor(seconds / 3600);
+    return `${hours} hr ${direction}`;
+  }
+  if (seconds < 7 * 86400) {
+    const days = Math.floor(seconds / 86400);
+    return `${days} day${days === 1 ? "" : "s"} ${direction}`;
+  }
+  return date.toLocaleDateString();
+};
+
+const formatAbsolute = (value?: string) => {
+  const date = parseBackendDate(value);
+  return date ? date.toLocaleString() : "Timestamp unavailable";
 };
 
 const Dashboard: React.FC = () => {
@@ -123,6 +153,7 @@ const Dashboard: React.FC = () => {
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [clock, setClock] = useState(() => Date.now());
 
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -144,6 +175,12 @@ const Dashboard: React.FC = () => {
     const timer = window.setInterval(() => void refresh(), 60000);
     return () => window.clearInterval(timer);
   }, [refresh]);
+
+  useEffect(() => {
+    if (mode !== "live") return;
+    const timer = window.setInterval(() => setClock(Date.now()), 30000);
+    return () => window.clearInterval(timer);
+  }, [mode]);
 
   const demo = mode === "demo";
   const metrics = demo ? {
@@ -176,16 +213,18 @@ const Dashboard: React.FC = () => {
       type: `Outbreak · ${item.disease}`,
       location: `${item.location}, ${item.district}`,
       severity: item.count >= 10 ? "High" : "Medium",
-      time: formatRelative(item.last_seen),
+      time: "",
       status: "Active",
+      occurredAt: item.last_seen,
     }));
     const waterAlerts = (summary?.water_reports_data || []).filter((item) => Number(item.coliform || 0) > 20 || Number(item.turbidity || 0) > 20).slice(0, 5).map((item, index) => ({
       key: `water-${item.district}-${item.location}-${index}`,
       type: "Water reading review",
       location: `${item.location}, ${item.district}`,
       severity: Number(item.coliform || 0) > 50 || Number(item.turbidity || 0) > 40 ? "High" : "Medium",
-      time: formatRelative(item.created_at),
+      time: "",
       status: "Investigating",
+      occurredAt: item.created_at,
     }));
     return [...clusterAlerts, ...waterAlerts].slice(0, 8);
   }, [demo, summary]);
@@ -257,7 +296,7 @@ const Dashboard: React.FC = () => {
     { title: "Type", dataIndex: "type", key: "type" },
     { title: "Location", dataIndex: "location", key: "location" },
     { title: "Severity", dataIndex: "severity", key: "severity", render: (severity: string) => <Tag color={severity === "High" ? "red" : severity === "Medium" ? "orange" : "blue"}>{severity}</Tag> },
-    { title: "Time", dataIndex: "time", key: "time" },
+    { title: "Time", dataIndex: "time", key: "time", width: 150, render: (value: string, row: AlertRow) => row.occurredAt ? <Tooltip title={formatAbsolute(row.occurredAt)}><span className="dashboard-alert-time">{formatRelative(row.occurredAt, clock)}</span></Tooltip> : value },
     { title: "Status", dataIndex: "status", key: "status", render: (status: string) => <Tag color={status === "Resolved" ? "green" : status === "Investigating" ? "orange" : "red"}>{status}</Tag> },
   ];
 
@@ -310,7 +349,7 @@ const Dashboard: React.FC = () => {
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="day" />
                   <YAxis allowDecimals={false} />
-                  <Tooltip />
+                  <ChartTooltip />
                   <Legend />
                   <Line type="monotone" dataKey="cases" name={demo ? "Cases" : "Predictions"} stroke="#174A78" strokeWidth={2.5} activeDot={{ r: 5 }} />
                   <Line type="monotone" dataKey="recovered" name={demo ? "Recovered" : "Resolved records"} stroke="#36B77A" strokeWidth={2.5} />
@@ -329,7 +368,7 @@ const Dashboard: React.FC = () => {
                   <Pie data={diseaseDistribution} cx="50%" cy="45%" innerRadius={55} outerRadius={92} paddingAngle={4} dataKey="value" nameKey="name">
                     {diseaseDistribution.map((entry, index) => <Cell key={entry.name} fill={entry.color || DEMO_DISEASES[index % DEMO_DISEASES.length].color} />)}
                   </Pie>
-                  <Tooltip />
+                  <ChartTooltip />
                   <Legend verticalAlign="bottom" />
                 </PieChart>
               </ResponsiveContainer>
@@ -371,7 +410,7 @@ const Dashboard: React.FC = () => {
               return <div className="dashboard-water-source" key={`${source.district}-${source.location}-${index}`}>
                 <div className="dashboard-hotspot-heading"><Text strong>{source.location || "Unspecified location"}</Text><Tag color={category.color}>{category.label}</Tag></div>
                 <Text type="secondary">{source.district} · Turbidity {source.turbidity ?? "—"} · Coliform {source.coliform ?? "—"}</Text>
-                <div><Text type="secondary">Last reported: {formatRelative(source.created_at)}</Text></div>
+                <div><Text type="secondary">Last reported: {formatRelative(source.created_at, clock)}</Text>{source.created_at && <Tooltip title={formatAbsolute(source.created_at)}><Text className="dashboard-time-info" type="secondary"> ⓘ</Text></Tooltip>}</div>
               </div>;
             }) : <Empty description="No live water reports in the last 7 days." />}
             <Text type="secondary">Reading categories use the same thresholds in demo and live mode. These are triage cues, not an official water safety determination.</Text>

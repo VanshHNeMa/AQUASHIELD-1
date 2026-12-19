@@ -23,6 +23,8 @@
 .dashboard-resource-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-color, #D9E5F0); }
 .dashboard-resource-row:last-child { border-bottom: 0; }
 .dashboard-section-card .ant-card-head-title { color: var(--text-heading, #263746); }
+.dashboard-alert-time { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
+.dashboard-time-info { cursor: help; }
 
 .dashboard-live-note {
   display: flex;
