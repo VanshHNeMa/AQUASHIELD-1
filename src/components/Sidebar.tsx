@@ -145,18 +145,18 @@ const baseMenuItems = [
       case 'admin':
         return all;
       case 'asha_worker':
-        // ASHA: dashboard, asha communication, report water, report symptoms, alerts, education, community
-        return ['/dashboard', '/asha-communication', '/ai-prediction', '/ml-demo', '/report-symptoms', '/alerts', '/education', '/community'];
+        // ASHA: field reporting, water quality, communication, mapping, alerts, education, community
+        return ['/dashboard', '/ai-prediction', '/report-symptoms', '/asha-communication', '/disease-mapping', '/alerts', '/education', '/community'];
       case 'community_user':
-  return ['/community', '/alerts', '/education', '/self-report'];
+        return ['/dashboard', '/self-report', '/alerts', '/community', '/education'];
       case 'healthcare_worker':
-        return ['/dashboard', '/health', '/disease-mapping', '/ml-demo', '/alerts'];
+        return ['/dashboard', '/health', '/disease-mapping', '/alerts'];
       case 'district_health_official':
-        return ['/dashboard', '/disease-mapping', '/health', '/ml-demo', '/alerts', '/reports'];
+        return ['/dashboard', '/health', '/water-quality', '/disease-mapping', '/asha-communication', '/alerts', '/reports'];
       case 'government_body':
-        return all.filter(k => !['/asha-communication', '/ai-prediction', '/report-symptoms'].includes(k));
+        return all.filter(k => !['/asha-communication', '/ai-prediction', '/report-symptoms', '/ml-demo', '/self-report'].includes(k));
       case 'volunteer':
-        return ['/dashboard', '/community', '/report-symptoms', '/alerts', '/education'];
+        return ['/dashboard', '/report-symptoms', '/water-quality', '/alerts', '/community', '/education'];
       default:
         return ['/dashboard'];
     }

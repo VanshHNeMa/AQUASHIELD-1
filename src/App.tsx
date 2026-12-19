@@ -107,9 +107,9 @@ function App() {
                 </ProtectedRoute>
               } />
 
-              {/* LIVE ML TESTING */}
+              {/* LIVE ML TESTING — Admin Only */}
               <Route path="/ml-demo" element={
-                <ProtectedRoute requiredRole={["admin", "asha_worker", "healthcare_worker", "district_health_official", "government_body"]}>
+                <ProtectedRoute requiredRole={["admin"]}>
                   <Layout type="dashboard"><LiveMLLab /></Layout>
                 </ProtectedRoute>
               } />

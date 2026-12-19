@@ -141,6 +141,33 @@ const Alerts: React.FC = () => {
     }
   };
 
+  const unresolveAlert = async (item: Resolution) => {
+    const key = `${item.district}|${item.location}|${item.disease}`;
+    setResolvingKey(key);
+    setError("");
+    try {
+      const res = await fetch(`${API_BASE}/api/hotspots/unresolve`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...authHeaders() },
+        body: JSON.stringify({
+          district: item.district,
+          location: item.location,
+          disease: item.disease,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Could not reopen this alert");
+      await Promise.all([
+        fetch(`${API_BASE}/api/hotspots?threshold=5`).then((r) => r.json()).then((d) => setHotspots(d.hotspots || [])),
+        fetchResolutions(),
+      ]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not reopen this alert");
+    } finally {
+      setResolvingKey(null);
+    }
+  };
+
   // ----------------------------
   // Convert hotspots → alerts
   // ----------------------------
@@ -316,6 +343,17 @@ const Alerts: React.FC = () => {
                   <span><strong>When:</strong> {new Date(item.resolved_at).toLocaleString()}</span>
                 </div>
                 {item.note && <p className="resolution-note"><strong>Note:</strong> {item.note}</p>}
+                {canResolve && (
+                  <button
+                    type="button"
+                    className="filter-button"
+                    disabled={resolvingKey === `${item.district}|${item.location}|${item.disease}`}
+                    onClick={() => void unresolveAlert(item)}
+                    style={{ alignSelf: "flex-start" }}
+                  >
+                    {resolvingKey === `${item.district}|${item.location}|${item.disease}` ? "Reopening…" : "Unresolve / Reopen Alert"}
+                  </button>
+                )}
               </article>
             ))}
           </div>}

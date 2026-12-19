@@ -4,7 +4,7 @@ import { AlertOutlined, CheckCircleOutlined, ClockCircleOutlined, DatabaseOutlin
 import { CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
-import { groupDiseaseCategories, waterReadingCategory } from "../utils/healthCategories";
+import { groupDiseaseCategories, groupWaterCategories, waterReadingCategory } from "../utils/healthCategories";
 import "./Dashboard.css";
 
 const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:8000";
@@ -77,10 +77,11 @@ const DEMO_WEEKLY = [
 ];
 
 const DEMO_DISEASES = [
-  { name: "Diarrhea", value: 45, color: "#31566F" },
-  { name: "Cholera", value: 25, color: "#66849A" },
-  { name: "Typhoid", value: 20, color: "#667784" },
-  { name: "Hepatitis A", value: 10, color: "#263746" },
+  { name: "Diarrhea", value: 42, color: "#174A78" },
+  { name: "Cholera", value: 24, color: "#4DA3E8" },
+  { name: "Gastroenteritis", value: 14, color: "#69CFC8" },
+  { name: "Typhoid", value: 14, color: "#B9A7F5" },
+  { name: "Hepatitis A", value: 6, color: "#36B77A" },
 ];
 
 const DEMO_ALERTS: AlertRow[] = [
@@ -216,7 +217,7 @@ const Dashboard: React.FC = () => {
     asha_worker: [
       { label: "Report water quality", path: "/ai-prediction", icon: <ExperimentOutlined /> },
       { label: "Report symptoms", path: "/report-symptoms", icon: <HeartOutlined /> },
-      { label: "Open live ML lab", path: "/ml-demo", icon: <RobotOutlined /> },
+      { label: "ASHA communication", path: "/asha-communication", icon: <FileTextOutlined /> },
       { label: "View local alerts", path: "/alerts", icon: <AlertOutlined /> },
       { label: "Open disease map", path: "/disease-mapping", icon: <EnvironmentOutlined /> },
     ],
@@ -228,14 +229,14 @@ const Dashboard: React.FC = () => {
     district_health_official: [
       { label: "Review district data", path: "/health", icon: <HeartOutlined /> },
       { label: "Review active alerts", path: "/alerts", icon: <AlertOutlined /> },
+      { label: "Explore disease map", path: "/disease-mapping", icon: <EnvironmentOutlined /> },
       { label: "Build a report", path: "/reports", icon: <FileTextOutlined /> },
-      { label: "Open live ML lab", path: "/ml-demo", icon: <RobotOutlined /> },
     ],
     government_body: [
       { label: "Review district data", path: "/health", icon: <HeartOutlined /> },
       { label: "Review active alerts", path: "/alerts", icon: <AlertOutlined /> },
+      { label: "Manage accounts", path: "/government/manage-accounts", icon: <SafetyCertificateOutlined /> },
       { label: "Build a report", path: "/reports", icon: <FileTextOutlined /> },
-      { label: "Open live ML lab", path: "/ml-demo", icon: <RobotOutlined /> },
     ],
     volunteer: [
       { label: "Report symptoms", path: "/report-symptoms", icon: <HeartOutlined /> },
@@ -311,9 +312,9 @@ const Dashboard: React.FC = () => {
                   <YAxis allowDecimals={false} />
                   <Tooltip />
                   <Legend />
-                  <Line type="monotone" dataKey="cases" name={demo ? "Cases" : "Predictions"} stroke="#31566F" strokeWidth={2.5} activeDot={{ r: 5 }} />
-                  <Line type="monotone" dataKey="recovered" name={demo ? "Recovered" : "Resolved records"} stroke="#66849A" strokeWidth={2.5} />
-                  <Line type="monotone" dataKey="active" name={demo ? "Active" : "Unresolved predictions"} stroke="#667784" strokeWidth={2.5} />
+                  <Line type="monotone" dataKey="cases" name={demo ? "Cases" : "Predictions"} stroke="#174A78" strokeWidth={2.5} activeDot={{ r: 5 }} />
+                  <Line type="monotone" dataKey="recovered" name={demo ? "Recovered" : "Resolved records"} stroke="#36B77A" strokeWidth={2.5} />
+                  <Line type="monotone" dataKey="active" name={demo ? "Active" : "Unresolved predictions"} stroke="#4DA3E8" strokeWidth={2.5} />
                 </LineChart>
               </ResponsiveContainer>
             ) : <Empty description="No prediction records are available for this period." />}
@@ -358,6 +359,13 @@ const Dashboard: React.FC = () => {
         </Col>
         <Col xs={24} xl={8}>
           <Card title={demo ? "Water Sources Status · sample" : "Latest Water Source Readings"} className="dashboard-section-card">
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
+              {groupWaterCategories(waterReports).map((cat) => (
+                <Tag key={cat.name} color={cat.name === "Elevated readings" ? "red" : cat.name === "Needs review" ? "orange" : cat.name === "Routine range" ? "green" : "default"}>
+                  {cat.name}: {cat.value}
+                </Tag>
+              ))}
+            </div>
             {loading && !demo ? <Spin /> : waterSources.length ? waterSources.map((source, index) => {
               const category = waterReadingCategory(source);
               return <div className="dashboard-water-source" key={`${source.district}-${source.location}-${index}`}>

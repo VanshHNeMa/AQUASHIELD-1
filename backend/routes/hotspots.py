@@ -186,6 +186,33 @@ async def resolve_hotspot(
     return {"status": "resolved", "resolved_count": result.modified_count, "resolution": serialize_bson(event)}
 
 
+@router.post("/hotspots/unresolve")
+async def unresolve_hotspot(
+    request: ResolveHotspotRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    """Reopen a previously resolved prediction cluster."""
+    if current_user.get("role") not in RESOLUTION_ROLES:
+        raise HTTPException(status_code=403, detail="Your role cannot reopen outbreak alerts")
+
+    group_query = {
+        "input_water.district": {"$regex": f"^{re.escape(request.district.strip())}$", "$options": "i"},
+        "input_water.location": {"$regex": f"^{re.escape(request.location.strip())}$", "$options": "i"},
+        "features.predicted_disease": {"$regex": f"^{re.escape(request.disease.strip())}$", "$options": "i"},
+        "status": "resolved",
+    }
+    result = await prediction_col.update_many(
+        group_query,
+        {"$unset": {"status": "", "resolved_at": "", "resolved_by": ""}},
+    )
+    await resolution_col.delete_many({
+        "district": {"$regex": f"^{re.escape(request.district.strip())}$", "$options": "i"},
+        "location": {"$regex": f"^{re.escape(request.location.strip())}$", "$options": "i"},
+        "disease": {"$regex": f"^{re.escape(request.disease.strip())}$", "$options": "i"},
+    })
+    return {"status": "unresolved", "reopened_count": result.modified_count}
+
+
 @router.get("/hotspot-resolutions")
 async def get_hotspot_resolutions(
     days: int = Query(90, ge=1, le=3650),
