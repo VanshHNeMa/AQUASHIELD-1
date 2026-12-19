@@ -7,7 +7,8 @@
 .education-page {
   width: 100%;
   overflow-x: hidden;
-  background: linear-gradient(180deg, var(--bg-page) 0%, #ffffff 100%);
+  background: var(--bg-page, #F4F8FC);
+  color: var(--text-body, #34465A);
 }
 
 .container {
@@ -18,21 +19,18 @@
 
 /* ==================== HERO SECTION ==================== */
 .education-hero {
-  background: linear-gradient(135deg, #001a33 0%, #003366 50%, #004d99 100%);
+  background: linear-gradient(135deg, var(--brand-navy, #174A78) 0%, var(--brand-sky, #4DA3E8) 100%);
   color: #ffffff;
-  padding: 80px 20px;
+  padding: 64px 20px;
   text-align: center;
   position: relative;
   overflow: hidden;
+  border-radius: 12px;
 }
-.education-hero {
-  /* Stronger theme gradient and solid base to improve contrast */
-  background: linear-gradient(180deg, #00264d 0%, #003a73 45%, #0050a0 100%);
-  color: #ffffff;
-  padding: 80px 20px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+
+[data-theme="dark"] .education-hero {
+  background: linear-gradient(135deg, #1C1C1E 0%, #252529 100%);
+  border: 1px solid var(--border-color, #38383F);
 }
 
 .education-hero::before {
@@ -100,19 +98,19 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
   flex-wrap: wrap;
   gap: 20px;
+}
+
 .education-hero .hero-title {
-  font-size: 56px !important;
+  font-size: 48px !important;
   font-weight: 800 !important;
-  margin: 20px 0 !important;
-  line-height: 1.1;
+  margin: 16px 0 !important;
+  line-height: 1.15;
   letter-spacing: -0.5px;
   color: #ffffff !important;
-  /* stronger, crisp shadow for legibility */
-  text-shadow: 0 6px 18px rgba(0, 20, 40, 0.55), 0 2px 6px rgba(0, 0, 0, 0.45);
-}
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
 .brand {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { ThemeProvider } from './components/ThemeProvider';
@@ -6,30 +6,32 @@ import { LanguageProvider } from './contexts/LanguageContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/Layout';
 import PublicLayout from './components/PublicLayout';
-
-import Home from './pages/Home';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import ForgotPassword from './pages/ForgotPassword';
-import About from './pages/About';
-import Contact from './pages/Contact';
-import Dashboard from './pages/Dashboard';
-import HealthData from './pages/HealthData';
-import WaterQuality from './pages/WaterQuality';
-import Education from './pages/Education';
-import Alerts from './pages/Alerts';
-import CommunityChat from './pages/CommunityChat';
-import Map from './pages/Map';
-import News from './pages/News';
-import DiseaseMapping from './pages/DiseaseMapping';
-import ASHACommunication from './pages/ASHACommunication';
-import WaterQualityPrediction from './pages/ReportWaterQuality';
-import SymptomReporting from './pages/SymptomReporting';
-import GovernmentManagement from './pages/GovernmentManagement';
-import SelfReport from "./pages/SelfReport";
-
+import LoadingSpinner from './components/LoadingSpinner';
 import './App.css';
 import './locales';
+
+const Home = lazy(() => import('./pages/Home'));
+const Login = lazy(() => import('./pages/Login'));
+const Register = lazy(() => import('./pages/Register'));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword'));
+const About = lazy(() => import('./pages/About'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const HealthData = lazy(() => import('./pages/HealthData'));
+const WaterQuality = lazy(() => import('./pages/WaterQuality'));
+const Education = lazy(() => import('./pages/Education'));
+const Alerts = lazy(() => import('./pages/Alerts'));
+const CommunityChat = lazy(() => import('./pages/CommunityChat'));
+const Map = lazy(() => import('./pages/Map'));
+const News = lazy(() => import('./pages/News'));
+const DiseaseMapping = lazy(() => import('./pages/DiseaseMapping'));
+const ASHACommunication = lazy(() => import('./pages/ASHACommunication'));
+const WaterQualityPrediction = lazy(() => import('./pages/ReportWaterQuality'));
+const SymptomReporting = lazy(() => import('./pages/SymptomReporting'));
+const GovernmentManagement = lazy(() => import('./pages/GovernmentManagement'));
+const SelfReport = lazy(() => import('./pages/SelfReport'));
+const LiveMLLab = lazy(() => import('./pages/LiveMLLab'));
+const Reports = lazy(() => import('./pages/Reports'));
 
 function App() {
   return (
@@ -37,6 +39,7 @@ function App() {
       <ThemeProvider>
         <LanguageProvider>
           <Router>
+            <Suspense fallback={<LoadingSpinner message="Opening AquaShield…" />}>
             <Routes>
 
               {/* PUBLIC ROUTES */}
@@ -59,7 +62,7 @@ function App() {
 
               {/* EXISTING ASHA REPORTING */}
               <Route path="/report-symptoms" element={
-                <ProtectedRoute requiredRole={["asha_worker"]}>
+                <ProtectedRoute requiredRole={["admin", "asha_worker", "volunteer"]}>
                   <Layout type="dashboard"><SymptomReporting /></Layout>
                 </ProtectedRoute>
               } />
@@ -68,7 +71,7 @@ function App() {
               <Route 
                 path="/self-report"
                 element={
-                  <ProtectedRoute requiredRole={["community_user"]}>
+                  <ProtectedRoute requiredRole={["admin", "community_user", "district_health_official", "government_body"]}>
                     <Layout type="dashboard">
                       <SelfReport />
                     </Layout>
@@ -78,21 +81,21 @@ function App() {
 
               {/* DISEASE MAPPING */}
               <Route path="/disease-mapping" element={
-                <ProtectedRoute requiredRole={["healthcare_worker", "asha_worker", "district_health_official", "government_body"]}>
+                <ProtectedRoute requiredRole={["admin", "healthcare_worker", "asha_worker", "district_health_official", "government_body"]}>
                   <Layout type="dashboard"><DiseaseMapping /></Layout>
                 </ProtectedRoute>
               } />
 
               {/* ASHA COMMUNICATION */}
               <Route path="/asha-communication" element={
-                <ProtectedRoute requiredRole={["asha_worker", "government_body", "district_health_official"]}>
+                <ProtectedRoute requiredRole={["admin", "asha_worker", "government_body", "district_health_official"]}>
                   <Layout type="dashboard"><ASHACommunication /></Layout>
                 </ProtectedRoute>
               } />
 
               {/* AI WATER QUALITY PREDICTION */}
               <Route path="/ai-prediction" element={
-                <ProtectedRoute requiredRole={["asha_worker", "volunteer", "district_health_official", "government_body"]}>
+                <ProtectedRoute requiredRole={["admin", "asha_worker", "volunteer", "district_health_official", "government_body"]}>
                   <Layout type="dashboard"><WaterQualityPrediction /></Layout>
                 </ProtectedRoute>
               } />
@@ -104,9 +107,16 @@ function App() {
                 </ProtectedRoute>
               } />
 
+              {/* LIVE ML TESTING */}
+              <Route path="/ml-demo" element={
+                <ProtectedRoute requiredRole={["admin", "asha_worker", "healthcare_worker", "district_health_official", "government_body"]}>
+                  <Layout type="dashboard"><LiveMLLab /></Layout>
+                </ProtectedRoute>
+              } />
+
               {/* HEALTH DATA */}
               <Route path="/health" element={
-                <ProtectedRoute requiredRole={["healthcare_worker", "admin"]}>
+                <ProtectedRoute requiredRole={["healthcare_worker", "admin", "district_health_official", "government_body"]}>
                   <Layout type="dashboard"><HealthData /></Layout>
                 </ProtectedRoute>
               } />
@@ -141,12 +151,13 @@ function App() {
 
               {/* ADMIN REPORTS */}
               <Route path="/reports" element={
-                <ProtectedRoute requiredRole="admin">
-                  <Layout type="dashboard"><div>Reports Page (Coming Soon)</div></Layout>
+                <ProtectedRoute requiredRole={["admin", "district_health_official", "government_body"]}>
+                  <Layout type="dashboard"><Reports /></Layout>
                 </ProtectedRoute>
               } />
 
             </Routes>
+            </Suspense>
           </Router>
         </LanguageProvider>
       </ThemeProvider>

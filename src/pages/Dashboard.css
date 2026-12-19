@@ -7,6 +7,48 @@
 
 .dashboard-header {
   margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.dashboard-hero-row { align-items: flex-end; }
+.dashboard-mode-toggle { padding: 9px 12px; border: 1px solid var(--border-color, #D9E5F0); border-radius: 10px; background: var(--card-bg, #fff); }
+.dashboard-section-card { border: 1px solid var(--border-color, #D9E5F0); border-radius: 12px; box-shadow: 0 4px 12px rgba(18, 52, 86, 0.05); }
+.dashboard-hotspot-card, .dashboard-water-source { padding: 12px 0; border-bottom: 1px solid var(--border-color, #D9E5F0); }
+.dashboard-hotspot-card:last-child, .dashboard-water-source:last-child { border-bottom: 0; }
+.dashboard-hotspot-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+.dashboard-resource-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-color, #D9E5F0); }
+.dashboard-resource-row:last-child { border-bottom: 0; }
+.dashboard-section-card .ant-card-head-title { color: var(--text-heading, #263746); }
+
+.dashboard-live-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: -10px 0 16px;
+}
+
+.dashboard-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #21a675;
+  box-shadow: 0 0 0 4px rgba(33, 166, 117, 0.13);
+}
+
+.dashboard-live-dot.offline { background: #d89614; box-shadow: 0 0 0 4px rgba(216, 150, 20, 0.13); }
+.dashboard-live-note .ant-typography:last-child { margin-left: auto; }
+.dashboard-district-list { display: grid; gap: 14px; }
+.dashboard-district-row, .dashboard-hotspot-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border-color, #D9E5F0); }
+.dashboard-district-row:last-child, .dashboard-hotspot-row:last-child { border-bottom: 0; }
+.dashboard-actions-card .ant-btn { text-align: left; height: 40px; }
+
+@media (max-width: 640px) {
+  .dashboard-live-note { align-items: flex-start; flex-wrap: wrap; }
+  .dashboard-live-note .ant-typography:last-child { margin-left: 0; width: 100%; }
 }
 
 .dashboard-header h1 {

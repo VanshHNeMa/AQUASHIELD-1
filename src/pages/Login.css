@@ -607,9 +607,9 @@
 
 .login-split-card,
 .register-split-card {
-  width: min(94vw, 1040px);
+  width: min(94vw, 1080px);
   display: grid;
-  grid-template-columns: 380px 1fr;
+  grid-template-columns: 400px 1fr;
   background: var(--bg-surface, #FFFFFF);
   border: 1px solid var(--border-color, #D9E5F0);
   border-radius: 20px;
@@ -730,23 +730,27 @@
 
 .demo-grid-left {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
 }
 
 .demo-pill-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 10px;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.12);
   color: #FFFFFF;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
+  line-height: 1.25;
   cursor: pointer;
   text-align: left;
+  overflow: hidden;
   transition: background 0.2s ease, transform 0.15s ease;
 }
 
@@ -755,10 +759,17 @@
   transform: translateY(-1px);
 }
 
+.demo-pill-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
 .demo-pill-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .auth-switch-box {

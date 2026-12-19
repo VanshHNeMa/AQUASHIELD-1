@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 import joblib
+import numpy as np
 import pandas as pd
 import traceback 
 
@@ -116,8 +117,13 @@ def predict_disease(w_doc: dict, s_doc: dict):
     # Create DataFrame in correct order
     df = pd.DataFrame([feat_dict], columns=_feature_cols)
 
-    # Predict (CatBoost returns [[class_index]])
-    pred_idx = int(_model.predict(df)[0])
+    # CatBoost returns a nested one-item array for a one-row prediction.
+    # Flatten it and extract the scalar before converting to int; recent
+    # NumPy versions reject int(array([value])).
+    prediction = np.asarray(_model.predict(df)).reshape(-1)
+    if prediction.size == 0:
+        raise ValueError("The disease model returned no prediction")
+    pred_idx = int(prediction[0].item())
 
     # Convert back to label
     pred_label = _label_encoder.inverse_transform([pred_idx])[0]

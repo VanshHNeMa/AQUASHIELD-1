@@ -1,578 +1,395 @@
-// src/pages/Dashboard.tsx
-import React from 'react';
-import { Row, Col, Card, Statistic, Table, Tag, Progress, Timeline, List, Button, Empty } from 'antd';
-import {
-  ArrowUpOutlined,
-  ArrowDownOutlined,
-  AlertOutlined,
-  CheckCircleOutlined,
-  ExclamationCircleOutlined,
-  ClockCircleOutlined,
-  BellOutlined,
-  FileTextOutlined,
-  BookOutlined
-} from '@ant-design/icons';
-import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { useTranslation } from 'react-i18next';
-import { useTheme } from '../components/ThemeProvider';
-import { useAuth } from '../contexts/AuthContext';
-import './Dashboard.css';
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { Alert, Button, Card, Col, Empty, Progress, Row, Space, Spin, Statistic, Switch, Table, Tag, Typography } from "antd";
+import { AlertOutlined, CheckCircleOutlined, ClockCircleOutlined, DatabaseOutlined, EnvironmentOutlined, ExperimentOutlined, EyeOutlined, FileTextOutlined, HeartOutlined, ReloadOutlined, RobotOutlined, SafetyCertificateOutlined } from "@ant-design/icons";
+import { CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
+import { groupDiseaseCategories, waterReadingCategory } from "../utils/healthCategories";
+import "./Dashboard.css";
 
-// Mock data (kept from your original file)
-const weeklyData = [
-  { day: 'Mon', cases: 12, recovered: 8, active: 4 },
-  { day: 'Tue', cases: 19, recovered: 15, active: 4 },
-  { day: 'Wed', cases: 8, recovered: 12, active: 0 },
-  { day: 'Thu', cases: 15, recovered: 10, active: 5 },
-  { day: 'Fri', cases: 22, recovered: 18, active: 4 },
-  { day: 'Sat', cases: 18, recovered: 14, active: 4 },
-  { day: 'Sun', cases: 25, recovered: 20, active: 5 },
-];
+const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:8000";
+const { Title, Text, Paragraph } = Typography;
+type Mode = "demo" | "live";
 
-const diseaseDistribution = [
-  { name: 'Diarrhea', value: 45, color: '#8884d8' },
-  { name: 'Cholera', value: 25, color: '#82ca9d' },
-  { name: 'Typhoid', value: 20, color: '#ffc658' },
-  { name: 'Hepatitis A', value: 10, color: '#ff7c7c' },
-];
+interface Hotspot {
+  district: string;
+  location: string;
+  disease: string;
+  count: number;
+  severity: string;
+  last_seen?: string;
+}
 
-const waterQualityData = [
-  { location: 'Village A', safe: 75, warning: 20, contaminated: 5 },
-  { location: 'Village B', safe: 60, warning: 30, contaminated: 10 },
-  { location: 'Village C', safe: 80, warning: 15, contaminated: 5 },
-  { location: 'Village D', safe: 50, warning: 35, contaminated: 15 },
-];
+interface WaterReport {
+  location?: string;
+  district?: string;
+  created_at?: string;
+  ph?: number;
+  turbidity?: number;
+  tds?: number;
+  chlorine?: number;
+  coliform?: number;
+}
 
-const recentAlerts = [
-  {
-    key: '1',
-    type: 'Outbreak',
-    location: 'Village A',
-    severity: 'High',
-    time: '2 hours ago',
-    status: 'Active'
-  },
-  {
-    key: '2',
-    type: 'Water Contamination',
-    location: 'Village B',
-    severity: 'Medium',
-    time: '5 hours ago',
-    status: 'Investigating'
-  },
-  {
-    key: '3',
-    type: 'General Alert',
-    location: 'Village C',
-    severity: 'Low',
-    time: '1 day ago',
-    status: 'Resolved'
-  }
-];
-
-const alertColumns = [
-  { title: 'Type', dataIndex: 'type', key: 'type' },
-  { title: 'Location', dataIndex: 'location', key: 'location' },
-  {
-    title: 'Severity',
-    dataIndex: 'severity',
-    key: 'severity',
-    render: (severity: string) => {
-      // Use stronger, high-contrast colors (hex) so tags are clearly visible
-      const map: Record<string, { bg: string; fg: string }> = {
-        High: { bg: '#f5222d', fg: '#ffffff' },
-        Medium: { bg: '#faad14', fg: '#000000' },
-        Low: { bg: '#40a9ff', fg: '#ffffff' },
-      };
-      const c = map[severity] || { bg: '#d9d9d9', fg: '#000' };
-      return <Tag style={{ backgroundColor: c.bg, color: c.fg, fontWeight: 600 }}>{severity}</Tag>;
-    }
-  },
-  { title: 'Time', dataIndex: 'time', key: 'time' },
-  {
-    title: 'Status',
-    dataIndex: 'status',
-    key: 'status',
-    render: (status: string) => {
-      const map: Record<string, { bg: string; fg: string }> = {
-        Active: { bg: '#f5222d', fg: '#ffffff' },
-        Investigating: { bg: '#faad14', fg: '#000000' },
-        Resolved: { bg: '#52c41a', fg: '#ffffff' },
-      };
-      const c = map[status] || { bg: '#d9d9d9', fg: '#000' };
-      return <Tag style={{ backgroundColor: c.bg, color: c.fg, fontWeight: 600 }}>{status}</Tag>;
-    }
-  }
-];
-
-// --- Small sub-views for role-specific dashboards ---
-
-const AshaView: React.FC = () => {
-  // For now we show a compact view using the same mock data.
-  // You can replace these with real API calls later.
-  const recentWater = waterQualityData.slice(0, 6);
-  const recentPreds = diseaseDistribution.slice(0, 4);
-
-  return (
-    <div className="dashboard">
-      <div className="dashboard-header">
-        <h1>ASHA Dashboard</h1>
-        <p className="dashboard-sub">Overview of tests and local alerts</p>
-      </div>
-
-      <Row gutter={[16, 16]} className="stats-row">
-        <Col xs={24} sm={12} md={8}>
-          <Card className="chart-card">
-            <Statistic title="Water tests" value={recentWater.length * 5} prefix={<FileTextOutlined />} />
-            <div className="stat-sub">Your recent tests</div>
-          </Card>
-        </Col>
-        <Col xs={24} sm={12} md={8}>
-          <Card className="chart-card">
-            <Statistic title="Distinct sites" value={recentWater.length} prefix={<CheckCircleOutlined />} />
-            <div className="stat-sub">Unique water sources</div>
-          </Card>
-        </Col>
-        <Col xs={24} sm={12} md={8}>
-          <Card className="chart-card">
-            <Statistic title="Alerts flagged" value={recentPreds.length} prefix={<ExclamationCircleOutlined />} />
-            <div className="stat-sub">Potential issues</div>
-          </Card>
-        </Col>
-      </Row>
-
-      <Row gutter={[16, 16]} className="charts-row">
-        <Col xs={24} lg={14}>
-          <Card className="chart-card" title="Recent Water Test Summary">
-            <Table
-              dataSource={recentWater.map((r, i) => ({ key: i, ...r }))}
-              columns={[
-                { title: 'Location', dataIndex: 'location', key: 'location' },
-                { title: 'Safe %', dataIndex: 'safe', key: 'safe' },
-                { title: 'Warning %', dataIndex: 'warning', key: 'warning' },
-                { title: 'Contaminated %', dataIndex: 'contaminated', key: 'contaminated' }
-              ]}
-              pagination={{ pageSize: 5 }}
-              size="small"
-            />
-          </Card>
-        </Col>
-
-        <Col xs={24} lg={10}>
-          <Card className="chart-card" title="Recent Alerts">
-            <List
-              dataSource={recentAlerts}
-              renderItem={item => (
-                <List.Item>
-                  <List.Item.Meta
-                    title={`${item.type} - ${item.location}`}
-                    description={`${item.severity} | ${item.time}`}
-                  />
-                  <div>{item.status}</div>
-                </List.Item>
-              )}
-            />
-          </Card>
-
-          <Card className="chart-card" style={{ marginTop: 16 }}>
-            <h3 style={{ marginBottom: 8 }}>Quick Actions</h3>
-            <Button type="primary" block style={{ marginBottom: 8 }}>Report Water Quality</Button>
-            <Button block style={{ marginBottom: 8 }}>Report Symptoms</Button>
-            <Button block>View My Submissions</Button>
-          </Card>
-        </Col>
-      </Row>
-    </div>
-  );
+interface DashboardSummary {
+  metrics: {
+    total_predictions: number;
+    active_alert_clusters: number;
+    resolved_predictions: number;
+    water_reports: number;
+    districts_at_outbreak_threshold: number;
+  };
+  weekly_trend: { date: string; day: string; predictions: number; resolved: number; active: number }[];
+  disease_distribution: { name: string; value: number }[];
+  active_clusters: Hotspot[];
+  water_reports_data: WaterReport[];
+  resource_tracking_available: boolean;
+  generated_at: string;
 };
 
-const CommunityView: React.FC = () => {
-  return (
-    <div className="dashboard">
-      <div className="dashboard-header">
-        <h1>Community Dashboard</h1>
-        <p className="dashboard-sub">Simple overview for community users</p>
-      </div>
+interface AlertRow {
+  key: string;
+  type: string;
+  location: string;
+  severity: string;
+  time: string;
+  status: string;
+}
 
-      <Row gutter={[16, 16]}>
-        <Col xs={24} sm={12} md={8}>
-          <Card className="chart-card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div>
-                <h3 style={{ margin: 0 }}>Alerts</h3>
-                <p style={{ margin: 0, color: 'var(--text-secondary)' }}>Active notifications</p>
-              </div>
-              <BellOutlined style={{ fontSize: 28, color: 'var(--primary-color)' }} />
-            </div>
-            <div style={{ marginTop: 12 }}>
-              <Button type="primary" block>View Alerts</Button>
-            </div>
-          </Card>
-        </Col>
-
-        <Col xs={24} sm={12} md={8}>
-          <Card className="chart-card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div>
-                <h3 style={{ margin: 0 }}>Report</h3>
-                <p style={{ margin: 0, color: 'var(--text-secondary)' }}>Report issues quickly</p>
-              </div>
-              <FileTextOutlined style={{ fontSize: 28, color: 'var(--primary-color)' }} />
-            </div>
-            <div style={{ marginTop: 12 }}>
-              <Button block style={{ marginBottom: 8 }}>Report Symptoms</Button>
-              <Button block>Report Water Quality</Button>
-            </div>
-          </Card>
-        </Col>
-
-        <Col xs={24} sm={12} md={8}>
-          <Card className="chart-card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div>
-                <h3 style={{ margin: 0 }}>Education</h3>
-                <p style={{ margin: 0, color: 'var(--text-secondary)' }}>Helpful resources</p>
-              </div>
-              <BookOutlined style={{ fontSize: 28, color: 'var(--primary-color)' }} />
-            </div>
-            <div style={{ marginTop: 12 }}>
-              <Button block>Open Education</Button>
-            </div>
-          </Card>
-        </Col>
-      </Row>
-
-      <Row style={{ marginTop: 16 }}>
-        <Col xs={24}>
-          <Card className="chart-card" title="Community Resources">
-            <List
-              size="small"
-              dataSource={[
-                { title: 'How to treat water at home' },
-                { title: 'Recognizing dehydration in children' },
-                { title: 'When to visit a clinic' }
-              ]}
-              renderItem={item => <List.Item>{item.title}</List.Item>}
-            />
-          </Card>
-        </Col>
-      </Row>
-    </div>
-  );
+const roleLabels: Record<string, string> = {
+  admin: "System Administrator",
+  asha_worker: "ASHA Worker",
+  healthcare_worker: "Healthcare Professional",
+  district_health_official: "District Health Official",
+  government_body: "Government Official",
+  volunteer: "Community Volunteer",
+  community_user: "Community User",
 };
 
-// --- Original full dashboard (kept mostly unchanged) ---
-const FullDashboard: React.FC = () => {
-  const { t } = useTranslation();
-  const { isDark } = useTheme();
+const DEMO_WEEKLY = [
+  { day: "Mon", cases: 12, recovered: 8, active: 4 },
+  { day: "Tue", cases: 19, recovered: 15, active: 4 },
+  { day: "Wed", cases: 8, recovered: 12, active: 0 },
+  { day: "Thu", cases: 15, recovered: 10, active: 5 },
+  { day: "Fri", cases: 22, recovered: 18, active: 4 },
+  { day: "Sat", cases: 18, recovered: 14, active: 4 },
+  { day: "Sun", cases: 25, recovered: 20, active: 5 },
+];
 
-  return (
-    <div className="dashboard">
-      <div className="dashboard-header">
-        <h1>{t('dashboard.title')}</h1>
-      </div>
+const DEMO_DISEASES = [
+  { name: "Diarrhea", value: 45, color: "#31566F" },
+  { name: "Cholera", value: 25, color: "#66849A" },
+  { name: "Typhoid", value: 20, color: "#667784" },
+  { name: "Hepatitis A", value: 10, color: "#263746" },
+];
 
-      {/* Statistics Cards */}
-      <Row gutter={[16, 16]} className="stats-row">
-        <Col xs={24} sm={12} lg={6}>
-          <Card>
-            <Statistic
-              title={t('dashboard.totalCases')}
-              value={1128}
-              prefix={<AlertOutlined />}
-              valueStyle={{ color: isDark ? '#1890ff' : '#31566F' }}
-            />
-          </Card>
-        </Col>
-        <Col xs={24} sm={12} lg={6}>
-          <Card>
-            <Statistic
-              title={t('dashboard.activeCases')}
-              value={26}
-              prefix={<ExclamationCircleOutlined />}
-              valueStyle={{ color: '#f5222d' }}
-              suffix={<ArrowUpOutlined style={{ color: '#f5222d' }} />}
-            />
-          </Card>
-        </Col>
-        <Col xs={24} sm={12} lg={6}>
-          <Card>
-            <Statistic
-              title={t('dashboard.resolvedCases')}
-              value={1102}
-              prefix={<CheckCircleOutlined />}
-              valueStyle={{ color: isDark ? '#52c41a' : '#31566F' }}
-              suffix={<ArrowUpOutlined style={{ color: isDark ? '#52c41a' : '#31566F' }} />}
-            />
-          </Card>
-        </Col>
-        <Col xs={24} sm={12} lg={6}>
-          <Card>
-            <Statistic
-              title={t('dashboard.casesThisWeek')}
-              value={119}
-              prefix={<ClockCircleOutlined />}
-              valueStyle={{ color: isDark ? '#722ed1' : '#66849A' }}
-              suffix={<ArrowDownOutlined style={{ color: isDark ? '#52c41a' : '#66849A' }} />}
-            />
-          </Card>
-        </Col>
-      </Row>
+const DEMO_ALERTS: AlertRow[] = [
+  { key: "demo-alert-1", type: "Outbreak", location: "Village A", severity: "High", time: "2 hours ago", status: "Active" },
+  { key: "demo-alert-2", type: "Water Contamination", location: "Village B", severity: "Medium", time: "5 hours ago", status: "Investigating" },
+  { key: "demo-alert-3", type: "General Alert", location: "Village C", severity: "Low", time: "1 day ago", status: "Resolved" },
+];
 
-      {/* Charts Row */}
-      <Row gutter={[16, 16]} className="charts-row">
-        <Col xs={24} lg={16}>
-          <Card title="Weekly Health Trends" className="chart-card">
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={weeklyData}>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  stroke={isDark ? '#434343' : '#DCE4EA'}
-                />
-                <XAxis
-                  dataKey="day"
-                  tick={{ fill: isDark ? '#f0f0f0' : '#667784' }}
-                  axisLine={{ stroke: isDark ? '#434343' : '#DCE4EA' }}
-                />
-                <YAxis
-                  tick={{ fill: isDark ? '#f0f0f0' : '#667784' }}
-                  axisLine={{ stroke: isDark ? '#434343' : '#DCE4EA' }}
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: isDark ? '#1f1f1f' : '#FFFFFF',
-                    border: `1px solid ${isDark ? '#434343' : '#DCE4EA'}`,
-                    borderRadius: '6px',
-                    color: isDark ? '#f0f0f0' : '#263746'
-                  }}
-                />
-                <Legend />
-                <Line type="monotone" dataKey="cases" stroke={isDark ? '#8884d8' : '#31566F'} strokeWidth={2} />
-                <Line type="monotone" dataKey="recovered" stroke={isDark ? '#82ca9d' : '#66849A'} strokeWidth={2} />
-                <Line type="monotone" dataKey="active" stroke={isDark ? '#ffc658' : '#667784'} strokeWidth={2} />
-              </LineChart>
-            </ResponsiveContainer>
-          </Card>
-        </Col>
-        <Col xs={24} lg={8}>
-          <Card title="Disease Distribution" className="chart-card">
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={diseaseDistribution}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={60}
-                  outerRadius={100}
-                  paddingAngle={5}
-                  dataKey="value"
-                >
-                  {diseaseDistribution.map((entry, index) => {
-                    const lightPiePalette = ['#31566F', '#66849A', '#667784', '#263746'];
-                    return (
-                      <Cell
-                        key={`cell-${index}`}
-                        fill={isDark ? entry.color : lightPiePalette[index % lightPiePalette.length]}
-                      />
-                    );
-                  })}
-                </Pie>
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: isDark ? '#1f1f1f' : '#FFFFFF',
-                    border: `1px solid ${isDark ? '#434343' : '#DCE4EA'}`,
-                    borderRadius: '6px',
-                    color: isDark ? '#f0f0f0' : '#263746'
-                  }}
-                />
-                <Legend />
-              </PieChart>
-            </ResponsiveContainer>
-          </Card>
-        </Col>
-      </Row>
+const DEMO_HOTSPOTS: Hotspot[] = [
+  { district: "Demo district", location: "Village A", disease: "Diarrhea", count: 12, severity: "critical" },
+  { district: "Demo district", location: "Village B", disease: "Cholera", count: 8, severity: "high" },
+  { district: "Demo district", location: "Village C", disease: "Typhoid", count: 3, severity: "medium" },
+];
 
-      {/* Water Quality and Recent Activity */}
-      <Row gutter={[16, 16]}>
-        <Col xs={24} lg={14}>
-          <Card title="Water Quality Overview" className="chart-card">
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={waterQualityData}>
-                <CartesianGrid strokeDasharray="3 3" stroke={isDark ? undefined : '#DCE4EA'} />
-                <XAxis
-                  dataKey="location"
-                  tick={isDark ? undefined : { fill: '#667784' }}
-                  axisLine={isDark ? undefined : { stroke: '#DCE4EA' }}
-                />
-                <YAxis
-                  tick={isDark ? undefined : { fill: '#667784' }}
-                  axisLine={isDark ? undefined : { stroke: '#DCE4EA' }}
-                />
-                <Tooltip
-                  contentStyle={isDark ? undefined : {
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #DCE4EA',
-                    borderRadius: '6px',
-                    color: '#263746'
-                  }}
-                />
-                <Legend />
-                <Bar dataKey="safe" stackId="a" fill={isDark ? '#52c41a' : '#31566F'} />
-                <Bar dataKey="warning" stackId="a" fill={isDark ? '#faad14' : '#66849A'} />
-                <Bar dataKey="contaminated" stackId="a" fill={isDark ? '#f5222d' : '#263746'} />
-              </BarChart>
-            </ResponsiveContainer>
-          </Card>
-        </Col>
-        <Col xs={24} lg={10}>
-          <Card title="Recent Activity">
-            <Timeline>
-              <Timeline.Item color="red">
-                <p>Outbreak alert in Village A</p>
-                <p className="timeline-time">2 hours ago</p>
-              </Timeline.Item>
-              <Timeline.Item color="orange">
-                <p>Water contamination reported</p>
-                <p className="timeline-time">5 hours ago</p>
-              </Timeline.Item>
-              <Timeline.Item color="green">
-                <p>Alert resolved in Village C</p>
-                <p className="timeline-time">1 day ago</p>
-              </Timeline.Item>
-              <Timeline.Item color="blue">
-                <p>Weekly health report generated</p>
-                <p className="timeline-time">2 days ago</p>
-              </Timeline.Item>
-            </Timeline>
-          </Card>
-        </Col>
-      </Row>
+const DEMO_WATER: WaterReport[] = [
+  { location: "Main Well - Village A", district: "Demo district", turbidity: 46, coliform: 65, created_at: new Date(Date.now() - 2 * 3600000).toISOString() },
+  { location: "Tube Well - Village B", district: "Demo district", turbidity: 24, coliform: 25, created_at: new Date(Date.now() - 5 * 3600000).toISOString() },
+  { location: "Hand Pump - Village C", district: "Demo district", turbidity: 5, coliform: 1, created_at: new Date(Date.now() - 24 * 3600000).toISOString() },
+];
 
-      {/* Recent Alerts Table */}
-      <Row gutter={[16, 16]}>
-        <Col span={24}>
-          <Card title="Recent Alerts">
-            <Table
-              columns={alertColumns}
-              dataSource={recentAlerts}
-              pagination={false}
-              size="small"
-            />
-          </Card>
-        </Col>
-      </Row>
+const DEMO_RESOURCES = [
+  { name: "Medical Teams Deployed", value: "8/12" },
+  { name: "Water Testing Kits", value: "15/20" },
+  { name: "Emergency Supplies", value: "75%" },
+  { name: "Ambulances Available", value: "6/8" },
+];
 
-      {/* Hotspots / Water sources / Resources */}
-      <Row gutter={[16, 16]}>
-        <Col xs={24} lg={8}>
-          <Card title="Hotspots">
-            <div className="hotspot-item">
-              <div className="hotspot-header">
-                <span className="hotspot-name">Village A</span>
-                <Tag style={{ backgroundColor: '#f5222d', color: '#ffffff', fontWeight: 600 }}>Critical</Tag>
-              </div>
-              <Progress percent={85} status="exception" />
-              <p className="hotspot-details">12 active cases, water contamination detected</p>
-            </div>
-            <div className="hotspot-item">
-              <div className="hotspot-header">
-                <span className="hotspot-name">Village B</span>
-                <Tag style={{ backgroundColor: '#faad14', color: '#000000', fontWeight: 600 }}>High</Tag>
-              </div>
-              <Progress percent={65} />
-              <p className="hotspot-details">8 active cases, monitoring ongoing</p>
-            </div>
-            <div className="hotspot-item">
-              <div className="hotspot-header">
-                <span className="hotspot-name">Village C</span>
-                <Tag style={{ backgroundColor: '#40a9ff', color: '#ffffff', fontWeight: 600 }}>Medium</Tag>
-              </div>
-              <Progress percent={35} />
-              <p className="hotspot-details">3 active cases, preventive measures active</p>
-            </div>
-          </Card>
-        </Col>
-        <Col xs={24} lg={8}>
-          <Card title="Water Sources Status">
-            <div className="water-source-item">
-              <div className="source-header">
-                <span>Main Well - Village A</span>
-                <Tag style={{ backgroundColor: '#f5222d', color: '#ffffff', fontWeight: 600 }}>Contaminated</Tag>
-              </div>
-              <p>Last tested: 2 hours ago</p>
-            </div>
-            <div className="water-source-item">
-              <div className="source-header">
-                <span>Tube Well - Village B</span>
-                <Tag style={{ backgroundColor: '#faad14', color: '#000000', fontWeight: 600 }}>Warning</Tag>
-              </div>
-              <p>Last tested: 5 hours ago</p>
-            </div>
-            <div className="water-source-item">
-              <div className="source-header">
-                <span>Hand Pump - Village C</span>
-                <Tag style={{ backgroundColor: '#52c41a', color: '#ffffff', fontWeight: 600 }}>Safe</Tag>
-              </div>
-              <p>Last tested: 1 day ago</p>
-            </div>
-          </Card>
-        </Col>
-        <Col xs={24} lg={8}>
-          <Card title="Resource Allocation">
-            <div className="resource-item">
-              <span>Medical Teams Deployed</span>
-              <span className="resource-count">8/12</span>
-            </div>
-            <div className="resource-item">
-              <span>Water Testing Kits</span>
-              <span className="resource-count">15/20</span>
-            </div>
-            <div className="resource-item">
-              <span>Emergency Supplies</span>
-              <span className="resource-count">75%</span>
-            </div>
-            <div className="resource-item">
-              <span>Ambulances Available</span>
-              <span className="resource-count">6/8</span>
-            </div>
-          </Card>
-        </Col>
-      </Row>
-    </div>
-  );
+const formatRelative = (date?: string) => {
+  if (!date) return "Recent";
+  const hours = Math.max(0, Math.floor((Date.now() - new Date(date).getTime()) / 3600000));
+  return hours < 1 ? "Under 1 hour ago" : hours < 24 ? `${hours} hours ago` : `${Math.floor(hours / 24)} days ago`;
 };
 
-// --- Main Dashboard component with role switch ---
 const Dashboard: React.FC = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const role = user?.role || "community_user";
+  const [mode, setMode] = useState<Mode>("demo");
+  const [summary, setSummary] = useState<DashboardSummary | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  // not logged in (fallback)
-  if (!user) {
-    return (
-      <div className="dashboard">
-        <div className="dashboard-header">
-          <h1>Dashboard</h1>
+  const refresh = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const response = await fetch(`${API_BASE}/api/dashboard/summary?days=7`);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || "Dashboard data could not be loaded.");
+      setSummary(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not connect to the live dashboard API.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void refresh();
+    const timer = window.setInterval(() => void refresh(), 60000);
+    return () => window.clearInterval(timer);
+  }, [refresh]);
+
+  const demo = mode === "demo";
+  const metrics = demo ? {
+    total: 1128,
+    active: 26,
+    resolved: 1102,
+    weekly: 119,
+  } : {
+    total: summary?.metrics.total_predictions || 0,
+    active: summary?.metrics.active_alert_clusters || 0,
+    resolved: summary?.metrics.resolved_predictions || 0,
+    weekly: summary?.metrics.water_reports || 0,
+  };
+
+  const weeklyTrend = demo
+    ? DEMO_WEEKLY
+    : (summary?.weekly_trend || []).map((row) => ({ day: row.day, cases: row.predictions, recovered: row.resolved, active: row.active }));
+
+  const diseaseDistribution = groupDiseaseCategories(
+    demo ? DEMO_DISEASES : summary?.disease_distribution || []
+  );
+
+  const hotspots = useMemo(() => demo ? DEMO_HOTSPOTS : summary?.active_clusters || [], [demo, summary]);
+  const waterReports = useMemo(() => demo ? DEMO_WATER : summary?.water_reports_data || [], [demo, summary]);
+
+  const recentAlerts = useMemo<AlertRow[]>(() => {
+    if (demo) return DEMO_ALERTS;
+    const clusterAlerts = (summary?.active_clusters || []).filter((item) => item.count >= 5).map((item, index) => ({
+      key: `cluster-${item.district}-${item.location}-${item.disease}-${index}`,
+      type: `Outbreak · ${item.disease}`,
+      location: `${item.location}, ${item.district}`,
+      severity: item.count >= 10 ? "High" : "Medium",
+      time: formatRelative(item.last_seen),
+      status: "Active",
+    }));
+    const waterAlerts = (summary?.water_reports_data || []).filter((item) => Number(item.coliform || 0) > 20 || Number(item.turbidity || 0) > 20).slice(0, 5).map((item, index) => ({
+      key: `water-${item.district}-${item.location}-${index}`,
+      type: "Water reading review",
+      location: `${item.location}, ${item.district}`,
+      severity: Number(item.coliform || 0) > 50 || Number(item.turbidity || 0) > 40 ? "High" : "Medium",
+      time: formatRelative(item.created_at),
+      status: "Investigating",
+    }));
+    return [...clusterAlerts, ...waterAlerts].slice(0, 8);
+  }, [demo, summary]);
+
+  const waterSources = useMemo(() => {
+    if (demo) return DEMO_WATER;
+    const latestByLocation = new Map<string, WaterReport>();
+    waterReports.forEach((report) => {
+      const key = `${report.district || ""}|${report.location || ""}`;
+      if (!latestByLocation.has(key)) latestByLocation.set(key, report);
+    });
+    return Array.from(latestByLocation.values()).slice(0, 5);
+  }, [demo, waterReports]);
+
+  const districtSummary = useMemo(() => {
+    const districtCounts = new Map<string, number>();
+    hotspots.forEach((item) => districtCounts.set(item.district, (districtCounts.get(item.district) || 0) + item.count));
+    return Array.from(districtCounts, ([district, cases]) => ({ district, cases })).sort((a, b) => b.cases - a.cases).slice(0, 5);
+  }, [hotspots]);
+
+  const actionsByRole: Record<string, { label: string; path: string; icon: React.ReactNode }[]> = {
+    admin: [
+      { label: "Open live ML lab", path: "/ml-demo", icon: <RobotOutlined /> },
+      { label: "Review active alerts", path: "/alerts", icon: <AlertOutlined /> },
+      { label: "Explore disease map", path: "/disease-mapping", icon: <EnvironmentOutlined /> },
+      { label: "Manage accounts", path: "/government/manage-accounts", icon: <SafetyCertificateOutlined /> },
+      { label: "Build a report", path: "/reports", icon: <FileTextOutlined /> },
+    ],
+    asha_worker: [
+      { label: "Report water quality", path: "/ai-prediction", icon: <ExperimentOutlined /> },
+      { label: "Report symptoms", path: "/report-symptoms", icon: <HeartOutlined /> },
+      { label: "Open live ML lab", path: "/ml-demo", icon: <RobotOutlined /> },
+      { label: "View local alerts", path: "/alerts", icon: <AlertOutlined /> },
+      { label: "Open disease map", path: "/disease-mapping", icon: <EnvironmentOutlined /> },
+    ],
+    healthcare_worker: [
+      { label: "Review health data", path: "/health", icon: <HeartOutlined /> },
+      { label: "Review active alerts", path: "/alerts", icon: <AlertOutlined /> },
+      { label: "Explore disease map", path: "/disease-mapping", icon: <EnvironmentOutlined /> },
+    ],
+    district_health_official: [
+      { label: "Review district data", path: "/health", icon: <HeartOutlined /> },
+      { label: "Review active alerts", path: "/alerts", icon: <AlertOutlined /> },
+      { label: "Build a report", path: "/reports", icon: <FileTextOutlined /> },
+      { label: "Open live ML lab", path: "/ml-demo", icon: <RobotOutlined /> },
+    ],
+    government_body: [
+      { label: "Review district data", path: "/health", icon: <HeartOutlined /> },
+      { label: "Review active alerts", path: "/alerts", icon: <AlertOutlined /> },
+      { label: "Build a report", path: "/reports", icon: <FileTextOutlined /> },
+      { label: "Open live ML lab", path: "/ml-demo", icon: <RobotOutlined /> },
+    ],
+    volunteer: [
+      { label: "Report symptoms", path: "/report-symptoms", icon: <HeartOutlined /> },
+      { label: "Review active alerts", path: "/alerts", icon: <AlertOutlined /> },
+      { label: "Community", path: "/community", icon: <EnvironmentOutlined /> },
+    ],
+    community_user: [
+      { label: "Submit a self report", path: "/self-report", icon: <HeartOutlined /> },
+      { label: "Review active alerts", path: "/alerts", icon: <AlertOutlined /> },
+      { label: "Browse education", path: "/education", icon: <FileTextOutlined /> },
+    ],
+  };
+  const actions = actionsByRole[role] || actionsByRole.community_user;
+  const isAsha = role === "asha_worker";
+  const isAdmin = role === "admin";
+
+  const alertColumns = [
+    { title: "Type", dataIndex: "type", key: "type" },
+    { title: "Location", dataIndex: "location", key: "location" },
+    { title: "Severity", dataIndex: "severity", key: "severity", render: (severity: string) => <Tag color={severity === "High" ? "red" : severity === "Medium" ? "orange" : "blue"}>{severity}</Tag> },
+    { title: "Time", dataIndex: "time", key: "time" },
+    { title: "Status", dataIndex: "status", key: "status", render: (status: string) => <Tag color={status === "Resolved" ? "green" : status === "Investigating" ? "orange" : "red"}>{status}</Tag> },
+  ];
+
+  return (
+    <div className="dashboard">
+      <div className="dashboard-header dashboard-hero-row">
+        <div>
+          <Text type="secondary">{roleLabels[role] || "AquaShield"}</Text>
+          <Title level={2} style={{ margin: "4px 0" }}>{isAsha ? "ASHA Field Dashboard" : isAdmin ? "AquaShield Health Surveillance Dashboard" : "Health Operations Dashboard"}</Title>
+          <Paragraph style={{ margin: 0 }}>{isAsha ? "Field reports, water readings, and community health signals." : "A shared view of health signals, water quality, and response activity."}</Paragraph>
         </div>
-        <Card>
-          <Empty description="Please login to view the dashboard." />
-        </Card>
+        <Space wrap className="dashboard-mode-toggle">
+          <Text type="secondary">Data source</Text>
+          <Space size={8}>
+            <EyeOutlined aria-hidden="true" />
+            <Switch
+              checked={mode === "live"}
+              checkedChildren="Live"
+              unCheckedChildren="Demo"
+              onChange={(checked) => setMode(checked ? "live" : "demo")}
+              aria-label="Switch between demo preview and live database data"
+            />
+            <DatabaseOutlined aria-hidden="true" />
+          </Space>
+          <Button icon={<ReloadOutlined />} onClick={() => void refresh()} loading={loading}>Refresh</Button>
+        </Space>
       </div>
-    );
-  }
 
-  // choose view by role (switch)
-  switch (user.role) {
-    case 'asha_worker':
-      return <AshaView />;
-    case 'community_user':
-      return <CommunityView />;
-    case 'admin':
-    case 'healthcare_worker':
-    case 'district_health_official':
-    case 'government_body':
-    default:
-      return <FullDashboard />;
-  }
+      {demo ? (
+        <Alert showIcon type="info" message="Demo preview · fictional sample data" description="This view restores the exhibition dashboard with sample charts, alerts, hotspots, water sources, and resource figures. It is separate from MongoDB. Switch to Live database to see only saved project records." style={{ marginBottom: 16 }} />
+      ) : (
+        <Alert showIcon type={error ? "warning" : "success"} message={error ? "Live dashboard data is unavailable" : "Live database view"} description={error || "Charts and operational records below are aggregated from saved ML predictions and water quality reports. Resource inventory is not connected to the database."} action={error ? <Button size="small" onClick={() => void refresh()}>Retry</Button> : null} style={{ marginBottom: 16 }} />
+      )}
+
+      {isAsha && !demo && <Alert type="info" showIcon message="Shared district data" description="The current API does not associate report records with a signed-in ASHA account, so live totals are district-wide rather than personal submission counts." style={{ marginBottom: 16 }} />}
+
+      <Row gutter={[16, 16]} className="stats-row">
+        <Col xs={24} sm={12} lg={6}><Card><Statistic title={demo ? "Total Cases" : "Model Predictions · 7 days"} value={demo ? metrics.total : loading ? "—" : metrics.total} prefix={<AlertOutlined />} /></Card></Col>
+        <Col xs={24} sm={12} lg={6}><Card><Statistic title={demo ? "Active Cases" : "Active Alert Clusters"} value={demo ? metrics.active : loading ? "—" : metrics.active} prefix={<AlertOutlined />} valueStyle={{ color: "#d9485f" }} /></Card></Col>
+        <Col xs={24} sm={12} lg={6}><Card><Statistic title={demo ? "Resolved Cases" : "Resolved Predictions · 7 days"} value={demo ? metrics.resolved : loading ? "—" : metrics.resolved} prefix={<CheckCircleOutlined />} /></Card></Col>
+        <Col xs={24} sm={12} lg={6}><Card><Statistic title={demo ? "Cases This Week" : "Water Reports · 7 days"} value={demo ? metrics.weekly : loading ? "—" : metrics.weekly} prefix={<ClockCircleOutlined />} /></Card></Col>
+      </Row>
+
+      <Row gutter={[16, 16]} className="charts-row">
+        <Col xs={24} lg={16}>
+          <Card title={demo ? "Weekly Health Trends" : "Weekly Prediction Trends"} className="chart-card">
+            {loading && !demo ? <Spin /> : weeklyTrend.some((item) => item.cases > 0) ? (
+              <ResponsiveContainer width="100%" height={300}>
+                <LineChart data={weeklyTrend}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="day" />
+                  <YAxis allowDecimals={false} />
+                  <Tooltip />
+                  <Legend />
+                  <Line type="monotone" dataKey="cases" name={demo ? "Cases" : "Predictions"} stroke="#31566F" strokeWidth={2.5} activeDot={{ r: 5 }} />
+                  <Line type="monotone" dataKey="recovered" name={demo ? "Recovered" : "Resolved records"} stroke="#66849A" strokeWidth={2.5} />
+                  <Line type="monotone" dataKey="active" name={demo ? "Active" : "Unresolved predictions"} stroke="#667784" strokeWidth={2.5} />
+                </LineChart>
+              </ResponsiveContainer>
+            ) : <Empty description="No prediction records are available for this period." />}
+            <Text type="secondary">{demo ? "Fictional weekly figures for presentation layout." : "Counts are computed from prediction timestamps and resolution status in the last 7 days."}</Text>
+          </Card>
+        </Col>
+        <Col xs={24} lg={8}>
+          <Card title={demo ? "Disease Distribution" : "Predicted Disease Distribution"} className="chart-card">
+            {loading && !demo ? <Spin /> : diseaseDistribution.length ? (
+              <ResponsiveContainer width="100%" height={300}>
+                <PieChart>
+                  <Pie data={diseaseDistribution} cx="50%" cy="45%" innerRadius={55} outerRadius={92} paddingAngle={4} dataKey="value" nameKey="name">
+                    {diseaseDistribution.map((entry, index) => <Cell key={entry.name} fill={entry.color || DEMO_DISEASES[index % DEMO_DISEASES.length].color} />)}
+                  </Pie>
+                  <Tooltip />
+                  <Legend verticalAlign="bottom" />
+                </PieChart>
+              </ResponsiveContainer>
+            ) : <Empty description="No disease predictions are available." />}
+            <Text type="secondary">{demo ? "Sample distribution, not a real case count." : "Known model labels use the same disease categories as Demo. Unmatched labels are included under Other labels. This is not a clinical diagnosis."}</Text>
+          </Card>
+        </Col>
+      </Row>
+
+      <Card title={demo ? "Recent Alerts · sample" : "Recent Alerts · live records"} className="dashboard-section-card">
+        {loading && !demo ? <Spin /> : <Table<AlertRow> rowKey="key" dataSource={recentAlerts} columns={alertColumns} pagination={false} size="middle" locale={{ emptyText: "No active prediction clusters or elevated water readings found." }} />}
+      </Card>
+
+      <Row gutter={[16, 16]} style={{ marginTop: 16 }}>
+        <Col xs={24} xl={8}>
+          <Card title={demo ? "Hotspots · sample" : "Active Hotspots"} className="dashboard-section-card">
+            {loading && !demo ? <Spin /> : hotspots.length ? hotspots.slice(0, 5).map((item) => {
+              const level = item.count >= 10 ? "Critical" : item.count >= 5 ? "High" : item.count >= 2 ? "Medium" : "Low";
+              const percent = Math.min(100, Math.round((item.count / (demo ? 12 : 10)) * 100));
+              return <div className="dashboard-hotspot-card" key={`${item.district}-${item.location}-${item.disease}`}>
+                <div className="dashboard-hotspot-heading"><Text strong>{item.location}</Text><Tag color={level === "Critical" ? "red" : level === "High" ? "orange" : level === "Medium" ? "blue" : "green"}>{level}</Tag></div>
+                <Progress percent={percent} showInfo={false} status={level === "Critical" ? "exception" : "normal"} />
+                <Text type="secondary">{item.count} {demo ? "sample cases" : "model predictions"} · {item.disease} · {item.district}</Text>
+              </div>;
+            }) : <Empty description="No prediction clusters in the live data." />}
+          </Card>
+        </Col>
+        <Col xs={24} xl={8}>
+          <Card title={demo ? "Water Sources Status · sample" : "Latest Water Source Readings"} className="dashboard-section-card">
+            {loading && !demo ? <Spin /> : waterSources.length ? waterSources.map((source, index) => {
+              const category = waterReadingCategory(source);
+              return <div className="dashboard-water-source" key={`${source.district}-${source.location}-${index}`}>
+                <div className="dashboard-hotspot-heading"><Text strong>{source.location || "Unspecified location"}</Text><Tag color={category.color}>{category.label}</Tag></div>
+                <Text type="secondary">{source.district} · Turbidity {source.turbidity ?? "—"} · Coliform {source.coliform ?? "—"}</Text>
+                <div><Text type="secondary">Last reported: {formatRelative(source.created_at)}</Text></div>
+              </div>;
+            }) : <Empty description="No live water reports in the last 7 days." />}
+            <Text type="secondary">Reading categories use the same thresholds in demo and live mode. These are triage cues, not an official water safety determination.</Text>
+          </Card>
+        </Col>
+        <Col xs={24} xl={8}>
+          <Card title={demo ? "Resource Allocation · sample" : "Resource Allocation"} className="dashboard-section-card">
+            {demo ? DEMO_RESOURCES.map((item) => <div className="dashboard-resource-row" key={item.name}><Text>{item.name}</Text><Text strong>{item.value}</Text></div>) : (
+              <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Live staff and supply inventory is not connected to this project database." />
+            )}
+          </Card>
+          <Card title="Role shortcuts" className="dashboard-section-card" style={{ marginTop: 16 }}>
+            <Space direction="vertical" style={{ width: "100%" }}>
+              {actions.map((action) => <Button key={action.path} block icon={action.icon} onClick={() => navigate(action.path)}>{action.label}</Button>)}
+            </Space>
+          </Card>
+        </Col>
+      </Row>
+
+      <Card title={demo ? "Sample District Summary" : "Predictions by District"} style={{ marginTop: 16 }} extra={<Button type="link" onClick={() => navigate("/disease-mapping")}>Open disease map</Button>}>
+        {loading && !demo ? <Spin /> : districtSummary.length ? districtSummary.map((row) => (
+          <div className="dashboard-district-row" key={row.district}><div><Text strong>{row.district}</Text><br /><Text type="secondary">{row.cases} model predictions</Text></div><Progress type="circle" percent={Math.min(100, Math.round(row.cases / Math.max(metrics.total, 1) * 100))} size={46} format={() => String(row.cases)} /></div>
+        )) : <Empty description="No district prediction data is available." />}
+      </Card>
+    </div>
+  );
 };
 
 export default Dashboard;

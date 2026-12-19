@@ -62,6 +62,7 @@ from backend.services.merger import merge_and_predict_and_store
 from backend.auth.routes import router as auth_router
 from backend.routes.hotspots import router as hotspots_router
 from backend.routes.district_stats import router as district_router
+from backend.routes.dashboard import router as dashboard_router
 
 # ------------------------------------------------------
 # FastAPI Init
@@ -79,6 +80,7 @@ app.add_middleware(
 app.include_router(auth_router)
 app.include_router(hotspots_router)
 app.include_router(district_router)
+app.include_router(dashboard_router)
 
 ML_READY = _ml_model is not None
 
@@ -276,6 +278,10 @@ async def twilio_whatsapp_webhook(
 class Report(BaseModel):
     location: Optional[str] = None
     district: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+    primary_water_source: Optional[str] = None
+    water_source: Optional[str] = None
     pH: Optional[float] = None
     ph: Optional[float] = None
     turbidity: Optional[float] = None
@@ -290,6 +296,13 @@ class Report(BaseModel):
     family_members_affected: Optional[int] = None
 
 
+@app.get("/water_reports")
+async def get_water_reports(limit: int = 200):
+    cursor = water_col.find().sort("created_at", -1).limit(limit)
+    docs = await cursor.to_list(length=limit)
+    return serialize_bson(docs)
+
+
 @app.post("/predict")
 async def predict_endpoint(payload: Report):
     if not ML_READY:
@@ -302,7 +315,11 @@ async def predict_endpoint(payload: Report):
     water_doc = {
         "location": payload.location or payload.district,
         "district": payload.district,
-        "ph": payload.pH or payload.ph,
+        "coordinates": [payload.latitude, payload.longitude]
+        if payload.latitude is not None and payload.longitude is not None
+        else None,
+        "primary_water_source": payload.primary_water_source or payload.water_source,
+        "ph": payload.pH if payload.pH is not None else payload.ph,
         "turbidity": payload.turbidity,
         "tds": payload.tds,
         "chlorine": payload.chlorine,
@@ -330,6 +347,7 @@ async def predict_endpoint(payload: Report):
             "predicted_disease": result["predicted_disease"],
             "predicted_at": datetime.utcnow(),
             "feature_vector": result["features_used"],
+            "center": water_doc["coordinates"],
         },
     }
 
@@ -386,8 +404,14 @@ async def schedule_immediate_processing(symptom_id: str):
         print("poller error:", e)
 
 async def schedule_processing_by_location(location: str):
+    loc_clean = (location or "").strip()
+    if not loc_clean:
+        return
     cursor = (
-        symptom_col.find({"location": location, "processed_by_model": {"$ne": True}})
+        symptom_col.find({
+            "location": {"$regex": f"^\\s*{re.escape(loc_clean)}\\s*$", "$options": "i"},
+            "processed_by_model": {"$ne": True}
+        })
         .sort("created_at", -1)
         .limit(20)
     )
@@ -396,10 +420,13 @@ async def schedule_processing_by_location(location: str):
 
 async def try_match_and_predict(sym_doc):
     if not ML_READY: return None
-    loc = sym_doc.get("location")
+    loc = (sym_doc.get("location") or "").strip()
     if not loc: return None
 
-    water_doc = await water_col.find_one({"location": loc}, sort=[("created_at", -1)])
+    water_doc = await water_col.find_one(
+        {"location": {"$regex": f"^\\s*{re.escape(loc)}\\s*$", "$options": "i"}},
+        sort=[("created_at", -1)]
+    )
     if not water_doc: return None
 
     try:

@@ -123,6 +123,7 @@ const baseMenuItems = [
   { key: '/disease-mapping', icon: <EnvironmentOutlined />, label: 'Disease Mapping', badge: 0 },
   { key: '/asha-communication', icon: <MessageOutlined />, label: 'ASHA Communication', badge: 0 },
   { key: '/ai-prediction', icon: <RobotOutlined />, label: 'Report Water Quality', badge: 0 },
+  { key: '/ml-demo', icon: <RobotOutlined />, label: 'Live ML Lab', badge: 0 },
   { key: '/alerts', icon: <AlertOutlined />, label: t('nav.alerts'), badge: 0 },
   { key: '/report-symptoms', icon: <MedicineBoxOutlined />, label: 'Report Symptoms', badge: 0 },
   { key: '/community', icon: <TeamOutlined />, label: t('nav.community'), badge: 0 },
@@ -145,13 +146,13 @@ const baseMenuItems = [
         return all;
       case 'asha_worker':
         // ASHA: dashboard, asha communication, report water, report symptoms, alerts, education, community
-        return ['/dashboard', '/asha-communication', '/ai-prediction', '/report-symptoms', '/alerts', '/education', '/community'];
+        return ['/dashboard', '/asha-communication', '/ai-prediction', '/ml-demo', '/report-symptoms', '/alerts', '/education', '/community'];
       case 'community_user':
   return ['/community', '/alerts', '/education', '/self-report'];
       case 'healthcare_worker':
-        return ['/dashboard', '/health', '/disease-mapping', '/alerts'];
+        return ['/dashboard', '/health', '/disease-mapping', '/ml-demo', '/alerts'];
       case 'district_health_official':
-        return ['/dashboard', '/disease-mapping', '/health', '/alerts', '/reports'];
+        return ['/dashboard', '/disease-mapping', '/health', '/ml-demo', '/alerts', '/reports'];
       case 'government_body':
         return all.filter(k => !['/asha-communication', '/ai-prediction', '/report-symptoms'].includes(k));
       case 'volunteer':
@@ -239,7 +240,13 @@ const baseMenuItems = [
       >
         {/* Header */}
         <div className="sidebar-header" style={{ flexDirection: collapsed ? 'column' : 'row', gap: collapsed ? 8 : 0, padding: collapsed ? '12px 8px' : '16px' }}>
-          <div className="logo" style={{ width: '100%', justifyContent: collapsed ? 'center' : 'flex-start', display: 'flex', alignItems: 'center', minHeight: 40 }}>
+          <button
+            type="button"
+            className="logo"
+            aria-label="Go to home page"
+            onClick={() => navigate('/')}
+            style={{ width: '100%', justifyContent: collapsed ? 'center' : 'flex-start', display: 'flex', alignItems: 'center', minHeight: 40, background: 'transparent', border: 0, padding: 0, color: 'inherit', cursor: 'pointer' }}
+          >
             {!collapsed ? (
               <div className="logo-text" style={{ display: 'flex', alignItems: 'center', gap: '10px', letterSpacing: '0.02em', fontWeight: 700, fontSize: 20 }}>
                 <img src="/images/aquashield_logo.svg" alt="AquaShield Logo" style={{ height: '36px', width: 'auto', objectFit: 'contain' }} />
@@ -248,7 +255,7 @@ const baseMenuItems = [
             ) : (
               <img src="/images/aquashield_logo.svg" alt="AquaShield Logo" style={{ height: '34px', width: 'auto', objectFit: 'contain' }} />
             )}
-          </div>
+          </button>
           <div className="header-actions" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
             {!collapsed && (
               <Tooltip title="Customize Sidebar">

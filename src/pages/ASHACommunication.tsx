@@ -42,6 +42,7 @@ interface EmergencyAlert {
 
 const { Option } = Select;
 const { TextArea } = Input;
+const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:8000';
 
 const ASHACommunication: React.FC = () => {
   const { user } = useAuth();
@@ -129,32 +130,24 @@ const ASHACommunication: React.FC = () => {
       }
     ];
 
-    const mockEmergencyAlerts: EmergencyAlert[] = [
-      {
-        id: '1',
-        location: 'Fancy Bazar, Kamrup Metro',
-        disease: 'Cholera',
-        severity: 'high',
-        casesCount: 15,
-        timestamp: '2024-01-16T08:00:00Z',
-        assignedWorkers: ['1', '2'],
-        status: 'in-progress'
-      },
-      {
-        id: '2',
-        location: 'Cinnamara, Jorhat',
-        disease: 'Hepatitis A',
-        severity: 'high',
-        casesCount: 12,
-        timestamp: '2024-01-16T07:30:00Z',
-        assignedWorkers: ['3'],
-        status: 'assigned'
-      }
-    ];
-
     setAshaWorkers(mockASHAWorkers);
     setMessages(mockMessages);
-    setEmergencyAlerts(mockEmergencyAlerts);
+    fetch(`${API_BASE}/api/hotspots?days=7&threshold=1&limit=200`)
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Live hotspot request failed');
+        return response.json();
+      })
+      .then((data) => setEmergencyAlerts((data.hotspots || []).map((item: any, index: number) => ({
+        id: `${item.district}-${item.location}-${item.disease}-${index}`,
+        location: `${item.location}, ${item.district}`,
+        disease: item.disease,
+        severity: item.count >= 5 ? 'high' : item.count >= 2 ? 'medium' : 'low',
+        casesCount: Number(item.count || 0),
+        timestamp: item.samples?.[0]?.predicted_at || new Date().toISOString(),
+        assignedWorkers: [],
+        status: item.count >= 5 ? 'pending' : 'in-progress',
+      }))))
+      .catch((error) => console.warn('Could not load live hotspot alerts', error));
   }, [user]);
 
   const getStatusColor = (status: string) => {
@@ -202,7 +195,7 @@ const ASHACommunication: React.FC = () => {
       setMessages([...messages, newMessage]);
       setIsMessageModalVisible(false);
       messageForm.resetFields();
-      message.success('Message sent successfully!');
+      message.info('Added to this browser’s demo communication timeline. No SMS or external message was sent.');
     } catch (error) {
       message.error('Failed to send message. Please try again.');
     }
@@ -224,7 +217,7 @@ const ASHACommunication: React.FC = () => {
       setEmergencyAlerts([...emergencyAlerts, newAlert]);
       setIsAlertModalVisible(false);
       alertForm.resetFields();
-      message.success('Emergency alert created and sent to ASHA workers!');
+      message.info('Demo coordination item added to this browser session. It was not sent to external devices.');
     } catch (error) {
       message.error('Failed to create alert. Please try again.');
     }
@@ -240,8 +233,16 @@ const ASHACommunication: React.FC = () => {
     <div className="asha-communication">
       <div className="asha-communication-header">
         <h2>ASHA Worker Communication Hub</h2>
-        <p>Coordinate with ASHA workers for efficient healthcare response</p>
+        <p>Review live prediction clusters and practice a field coordination workflow</p>
       </div>
+
+      <Alert
+        type="info"
+        showIcon
+        message="Live alerts, demo directory"
+        description="Disease clusters below are loaded from saved backend predictions. The ASHA directory and message/coordination actions are fictional demo items kept in this page session; they do not send SMS, WhatsApp, or external notifications. Use the reporting forms to submit real test records to the backend."
+        style={{ marginBottom: 20 }}
+      />
 
       {/* Emergency Alerts */}
       {activeAlerts.length > 0 && (
@@ -273,7 +274,7 @@ const ASHACommunication: React.FC = () => {
             icon={<MessageOutlined />}
             onClick={() => setIsAlertModalVisible(true)}
           >
-            Create Emergency Alert
+            Create Demo Coordination Item
           </Button>
         </Col>
       </Row>
@@ -281,7 +282,7 @@ const ASHACommunication: React.FC = () => {
       <Row gutter={[16, 16]}>
         {/* ASHA Workers List */}
         <Col xs={24} lg={12}>
-          <Card title="ASHA Workers" className="workers-card">
+          <Card title="Sample ASHA Directory" className="workers-card">
             <div className="workers-list">
               {ashaWorkers.map(worker => (
                 <div 

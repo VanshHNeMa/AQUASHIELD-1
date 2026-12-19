@@ -1,12 +1,11 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useAuth } from "../contexts/AuthContext";
 import "./Alerts.css";
 
 // ----------------------------
 // Types
 // ----------------------------
 type Priority = "critical" | "high" | "medium" | "low";
-type Status = "active" | "monitoring" | "resolved";
-
 interface Hotspot {
   location: string;
   district: string;
@@ -17,6 +16,18 @@ interface Hotspot {
   center?: [number, number] | null;
 }
 
+interface Resolution {
+  _id: string;
+  district: string;
+  location: string;
+  disease: string;
+  resolved_at: string;
+  resolved_by_name: string;
+  resolved_by_role: string;
+  affected_predictions: number;
+  note?: string;
+}
+
 interface Alert {
   id: string;
   title: string;
@@ -25,7 +36,6 @@ interface Alert {
   time: string;
   description: string;
   affected: string;
-  status: Status;
 }
 
 // ----------------------------
@@ -46,9 +56,6 @@ const FILTERS = [
   "high",
   "medium",
   "low",
-  "active",
-  "monitoring",
-  "resolved",
 ] as const;
 
 const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:8000";
@@ -57,9 +64,26 @@ const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:8000";
 // Component
 // ----------------------------
 const Alerts: React.FC = () => {
+  const { user, authHeaders } = useAuth();
   const [hotspots, setHotspots] = useState<Hotspot[]>([]);
+  const [resolutions, setResolutions] = useState<Resolution[]>([]);
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [loading, setLoading] = useState<boolean>(true);
+  const [historyView, setHistoryView] = useState(false);
+  const [resolvingKey, setResolvingKey] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  const canResolve = ["admin", "government_body", "district_health_official", "healthcare_worker"].includes(user?.role || "");
+
+  const fetchResolutions = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/api/hotspot-resolutions?days=3650&limit=200`);
+      if (!res.ok) throw new Error("Could not load resolution history");
+      const data = await res.json();
+      setResolutions(data.resolutions || []);
+    } catch (err) {
+      console.error("Failed to load resolution history", err);
+    }
+  };
 
   // ----------------------------
   // Fetch real hotspots
@@ -72,6 +96,7 @@ const Alerts: React.FC = () => {
           `${API_BASE}/api/hotspots?threshold=5`
         );
         const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Could not load alerts");
         setHotspots(data.hotspots || []);
       } catch (err) {
         console.error("Failed to load hotspots", err);
@@ -81,26 +106,56 @@ const Alerts: React.FC = () => {
     };
 
     fetchHotspots();
+    fetchResolutions();
     const interval = setInterval(fetchHotspots, 30000); // auto-refresh every 30s
     return () => clearInterval(interval);
   }, []);
+
+  const resolveAlert = async (hotspot: Hotspot) => {
+    const note = window.prompt(`Optional resolution note for ${hotspot.location}, ${hotspot.district}:`, "");
+    if (note === null) return;
+    const key = `${hotspot.district}|${hotspot.location}|${hotspot.disease}`;
+    setResolvingKey(key);
+    setError("");
+    try {
+      const res = await fetch(`${API_BASE}/api/hotspots/resolve`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...authHeaders() },
+        body: JSON.stringify({
+          district: hotspot.district,
+          location: hotspot.location,
+          disease: hotspot.disease,
+          note,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "Could not resolve this alert");
+      await Promise.all([
+        fetch(`${API_BASE}/api/hotspots?threshold=5`).then((r) => r.json()).then((d) => setHotspots(d.hotspots || [])),
+        fetchResolutions(),
+      ]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not resolve this alert");
+    } finally {
+      setResolvingKey(null);
+    }
+  };
 
   // ----------------------------
   // Convert hotspots → alerts
   // ----------------------------
   const alerts: Alert[] = useMemo(() => {
-    return hotspots.map((h, index) => {
+    return hotspots.map((h) => {
       const priority = severityToPriority[h.severity] || "medium";
 
       return {
-        id: String(index),
+        id: `${h.district}|${h.location}|${h.disease}`,
         title: `Outbreak Detected: ${h.disease}`,
         priority,
         location: `${h.location}, ${h.district}`,
         time: `${h.count} confirmed cases`,
         description: `Outbreak cluster detected for ${h.disease} at ${h.location}. AI detected ${h.count} cases in the last 7 days.`,
         affected: `${h.count}+ individuals`,
-        status: "active" as Status,
       };
     });
   }, [hotspots]);
@@ -111,9 +166,7 @@ const Alerts: React.FC = () => {
   const filtered = useMemo(() => {
     if (activeFilter === "all") return alerts;
     return alerts.filter(
-      (a) =>
-        a.priority === activeFilter ||
-        a.status === activeFilter
+      (a) => a.priority === activeFilter
     );
   }, [activeFilter, alerts]);
 
@@ -194,15 +247,22 @@ const Alerts: React.FC = () => {
 
         {/* Alerts */}
         <section className="alerts-list-section">
-          <h2 className="section-title">Detected Outbreaks</h2>
+          <div className="alerts-view-toggle">
+            <h2 className="section-title">{historyView ? "Resolution History" : "Detected Outbreaks"}</h2>
+            <button className="btn-outline" onClick={() => setHistoryView((value) => !value)}>
+              {historyView ? "View active alerts" : `View resolution history (${resolutions.length})`}
+            </button>
+          </div>
 
-          {loading && <p>Loading alerts...</p>}
+          {error && <p className="alerts-error" role="alert">{error}</p>}
 
-          {!loading && filtered.length === 0 && (
+          {!historyView && loading && <p>Loading alerts...</p>}
+
+          {!historyView && !loading && filtered.length === 0 && (
             <p>No alerts match the selected filter.</p>
           )}
 
-          <div className="alerts-list">
+          {!historyView && <div className="alerts-list">
             {filtered.map((a) => (
               <article
                 key={a.id}
@@ -223,9 +283,42 @@ const Alerts: React.FC = () => {
                   <span><strong>Affected:</strong> {a.affected}</span>
                   <span><strong>Cases:</strong> {a.time}</span>
                 </div>
+                {canResolve && (
+                  <div className="alert-actions">
+                    <button
+                      className="btn-primary"
+                      disabled={resolvingKey === a.id}
+                      onClick={() => {
+                        const hotspot = hotspots.find((h) => `${h.district}|${h.location}|${h.disease}` === a.id);
+                        if (hotspot) void resolveAlert(hotspot);
+                      }}
+                    >
+                      {resolvingKey === a.id ? "Saving…" : "Mark as resolved"}
+                    </button>
+                  </div>
+                )}
               </article>
             ))}
-          </div>
+          </div>}
+
+          {historyView && resolutions.length === 0 && <p>No resolved alerts recorded yet.</p>}
+          {historyView && resolutions.length > 0 && <div className="alerts-list">
+            {resolutions.map((item) => (
+              <article key={item._id} className="alert-card resolved">
+                <div className="alert-header">
+                  <h3 className="alert-title">Resolved: {item.disease}</h3>
+                  <span className="resolution-status">RESOLVED</span>
+                </div>
+                <p className="alert-description">{item.location}, {item.district}</p>
+                <div className="alert-footer">
+                  <span><strong>Predictions closed:</strong> {item.affected_predictions}</span>
+                  <span><strong>Resolved by:</strong> {item.resolved_by_name} ({item.resolved_by_role.split("_").join(" ")})</span>
+                  <span><strong>When:</strong> {new Date(item.resolved_at).toLocaleString()}</span>
+                </div>
+                {item.note && <p className="resolution-note"><strong>Note:</strong> {item.note}</p>}
+              </article>
+            ))}
+          </div>}
         </section>
       </main>
     </div>

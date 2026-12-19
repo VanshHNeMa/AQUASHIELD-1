@@ -1,12 +1,24 @@
 # backend/routes/hotspots.py 
-from fastapi import APIRouter, Query, HTTPException
+from fastapi import APIRouter, Query, HTTPException, Depends
 from datetime import datetime, timedelta
 from typing import Optional, List, Dict, Any
+from pydantic import BaseModel, Field
+import re
 
-from backend.services.mongo_client import prediction_col
+from backend.services.mongo_client import prediction_col, resolution_col
 from backend.app import serialize_bson   # <── IMPORTANT FIX
+from backend.auth.deps import get_current_user
 
 router = APIRouter(prefix="/api", tags=["hotspots"])
+
+RESOLUTION_ROLES = {"admin", "government_body", "district_health_official", "healthcare_worker"}
+
+
+class ResolveHotspotRequest(BaseModel):
+    district: str = Field(..., min_length=1, max_length=120)
+    location: str = Field(..., min_length=1, max_length=200)
+    disease: str = Field(..., min_length=1, max_length=120)
+    note: Optional[str] = Field(None, max_length=1000)
 
 
 # Approx coordinates for your NE districts
@@ -34,7 +46,8 @@ async def get_hotspots(
     since = now - timedelta(days=days)
 
     match_stage = {
-        "features.predicted_at": {"$gte": since}
+        "features.predicted_at": {"$gte": since},
+        "status": {"$ne": "resolved"},
     }
 
     if disease:
@@ -59,6 +72,7 @@ async def get_hotspots(
                     "disease": "$features.predicted_disease",
                 },
                 "count": {"$sum": 1},
+                "center": {"$first": "$features.center"},
                 "samples": {
                     "$push": {
                         "prediction_id": "$_id",
@@ -81,6 +95,7 @@ async def get_hotspots(
                 "location": {"$ifNull": ["$_id.location", "$_id.district"]},
                 "disease": "$_id.disease",
                 "count": 1,
+                "center": 1,
                 "samples": {"$slice": ["$samples", 10]},
             }
         },
@@ -93,13 +108,15 @@ async def get_hotspots(
         async for doc in cursor:
             count = int(doc.get("count", 0))
 
-            if count >= threshold * 1.5:
+            if count >= 5:
                 severity = "high"
-            else:
+            elif count >= 2:
                 severity = "medium"
+            else:
+                severity = "low"
 
             district_name = doc.get("district") or ""
-            coords = DISTRICT_COORDS.get(district_name)
+            coords = doc.get("center") or DISTRICT_COORDS.get(district_name)
 
             clean_doc = {
                 "location": doc.get("location"),
@@ -123,3 +140,58 @@ async def get_hotspots(
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Aggregation failed: {e}")
+
+
+@router.post("/hotspots/resolve")
+async def resolve_hotspot(
+    request: ResolveHotspotRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    """Mark the matching prediction cluster resolved and write an audit event."""
+    if current_user.get("role") not in RESOLUTION_ROLES:
+        raise HTTPException(status_code=403, detail="Your role cannot resolve outbreak alerts")
+
+    group_query = {
+        "input_water.district": {"$regex": f"^{re.escape(request.district.strip())}$", "$options": "i"},
+        "input_water.location": {"$regex": f"^{re.escape(request.location.strip())}$", "$options": "i"},
+        "features.predicted_disease": {"$regex": f"^{re.escape(request.disease.strip())}$", "$options": "i"},
+        "features.predicted_at": {"$gte": _now_utc() - timedelta(days=7)},
+        "status": {"$ne": "resolved"},
+    }
+    now = _now_utc()
+    result = await prediction_col.update_many(
+        group_query,
+        {"$set": {
+            "status": "resolved",
+            "resolved_at": now,
+            "resolved_by": str(current_user.get("id", current_user.get("_id", "unknown"))),
+        }},
+    )
+    if result.modified_count == 0:
+        raise HTTPException(status_code=404, detail="No active predictions found for this alert")
+
+    event = {
+        "district": request.district.strip(),
+        "location": request.location.strip(),
+        "disease": request.disease.strip(),
+        "resolved_at": now,
+        "resolved_by": str(current_user.get("id", current_user.get("_id", "unknown"))),
+        "resolved_by_name": current_user.get("full_name") or current_user.get("name") or current_user.get("email") or "Unknown user",
+        "resolved_by_role": current_user.get("role", "unknown"),
+        "affected_predictions": result.modified_count,
+        "note": (request.note or "").strip(),
+    }
+    inserted = await resolution_col.insert_one(event)
+    event["_id"] = inserted.inserted_id
+    return {"status": "resolved", "resolved_count": result.modified_count, "resolution": serialize_bson(event)}
+
+
+@router.get("/hotspot-resolutions")
+async def get_hotspot_resolutions(
+    days: int = Query(90, ge=1, le=3650),
+    limit: int = Query(100, ge=1, le=500),
+):
+    since = _now_utc() - timedelta(days=days)
+    cursor = resolution_col.find({"resolved_at": {"$gte": since}}).sort("resolved_at", -1).limit(limit)
+    events = [serialize_bson(event) async for event in cursor]
+    return {"resolutions": events, "window_days": days}

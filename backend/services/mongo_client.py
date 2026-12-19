@@ -21,6 +21,7 @@ raw_col = db["raw_reports"]
 users_col = db["users"]
 complaint_col = db["complaint_reports"]
 emergency_col = db["emergency_reports"]
+resolution_col = db["hotspot_resolutions"]
 
 # NEW: ASHA workers collection
 asha_col = db["asha_workers"]

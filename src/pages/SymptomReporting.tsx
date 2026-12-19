@@ -128,16 +128,14 @@ const SymptomReporting: React.FC = () => {
 
   const showEmergencyModal = () => {
     Modal.info({
-      title: 'Emergency Contacts Notified',
+      title: 'Urgent follow-up recommended',
       content: (
         <div>
-          <p>Due to the severity of symptoms reported, emergency contacts have been notified:</p>
+          <p>This report has been saved, but this project prototype does not send emergency notifications. For urgent symptoms, contact a health professional directly:</p>
           <ul>
-            <li>District Health Officer: +91-9876543210</li>
-            <li>Local ASHA Worker: +91-9876543211</li>
             <li>Emergency Helpline: 108</li>
           </ul>
-          <p>Medical assistance will be arranged shortly.</p>
+          <p>Do not wait for the application to arrange medical assistance.</p>
         </div>
       ),
       okText: 'Understood',

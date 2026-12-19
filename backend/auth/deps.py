@@ -24,6 +24,19 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token payload")
 
     user = None
+    if sub.startswith("demo-"):
+        email = payload.get("email", "")
+        role = payload.get("role", "community_user")
+        return {
+            "id": sub,
+            "email": email,
+            "role": role,
+            "full_name": f"Demo {role.replace('_', ' ').title()}",
+            "organization": "AquaShield Demo",
+            "location": "Guwahati, Assam",
+            "phone": None,
+        }
+
     try:
         user = await users_col.find_one({"_id": ObjectId(sub)})
     except Exception:

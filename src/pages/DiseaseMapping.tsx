@@ -19,6 +19,7 @@ import {
   Spin,
   InputNumber,
   Switch,
+  Typography,
 } from 'antd';
 import {
   EnvironmentFilled,
@@ -42,6 +43,8 @@ import 'leaflet/dist/leaflet.css';
 import 'leaflet.heat';
 
 const { Option } = Select;
+const { Text } = Typography;
+const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:8000';
 
 /* ---------------------- Types ---------------------- */
 
@@ -63,6 +66,7 @@ interface DiseaseReport {
 
 type Hotspot = {
   location?: string;
+  district?: string;
   disease: string;
   count: number;
   severity: 'high' | 'medium' | 'low';
@@ -189,12 +193,13 @@ const DiseaseMapping: React.FC = () => {
   const [hotspots, setHotspots] = useState<Hotspot[]>([]);
   const [loadingHotspots, setLoadingHotspots] = useState(false);
   const [hotspotDays, setHotspotDays] = useState<number>(7);
-  const [hotspotThreshold, setHotspotThreshold] = useState<number>(10);
+  const [hotspotThreshold, setHotspotThreshold] = useState<number>(1);
   const [hotspotDiseaseFilter, setHotspotDiseaseFilter] =
     useState<string | undefined>(undefined);
 
   const [showHeatmap, setShowHeatmap] = useState<boolean>(false);
   const [showCircles, setShowCircles] = useState<boolean>(true);
+  const [showSampleZones, setShowSampleZones] = useState<boolean>(false);
 
   const [districtStats, setDistrictStats] = useState<DistrictStats | null>(null);
   const [loadingDistrictStats, setLoadingDistrictStats] =
@@ -296,26 +301,23 @@ const DiseaseMapping: React.FC = () => {
       qs.set('threshold', String(hotspotThreshold));
       if (hotspotDiseaseFilter) qs.set('disease', hotspotDiseaseFilter);
 
-      const res = await fetch(`/api/hotspots?${qs.toString()}`, {
+      const res = await fetch(`${API_BASE}/api/hotspots?${qs.toString()}`, {
         headers: { 'Content-Type': 'application/json' },
       });
 
-      if (!res.ok) {
-        setHotspots(mockHotspots);
-        setLoadingHotspots(false);
-        return;
-      }
+      if (!res.ok) throw new Error(`Hotspots request failed: ${res.status}`);
 
       const payload = await res.json();
       const mapped = (payload.hotspots || []).map((h: any) => ({
         location: h.location,
+        district: h.district,
         disease: h.disease,
         count: h.count,
         severity:
           h.severity ||
-          (h.count >= hotspotThreshold * 1.5
+        (h.count >= 5
             ? 'high'
-            : h.count >= hotspotThreshold
+            : h.count >= 2
             ? 'medium'
             : 'low'),
         samples: h.samples || [],
@@ -325,11 +327,9 @@ const DiseaseMapping: React.FC = () => {
             : null,
       })) as Hotspot[];
 
-      if (!mapped || mapped.length === 0 || !mapped.some((m) => m.center)) {
-        setHotspots(mockHotspots);
-      } else {
-        setHotspots(mapped);
-      }
+      // An empty response means there are no matching saved predictions.
+      // Keep it empty instead of showing unrelated demo hotspots.
+      setHotspots(mapped);
     } catch (err) {
       console.error('loadHotspots error', err);
       setHotspots(mockHotspots);
@@ -349,7 +349,7 @@ const DiseaseMapping: React.FC = () => {
     setLoadingDistrictStats(true);
     try {
       const res = await fetch(
-        `/api/district-disease-stats?district=${encodeURIComponent(district)}`,
+        `${API_BASE}/api/district-disease-stats?district=${encodeURIComponent(district)}`,
       );
       if (!res.ok) throw new Error('Failed to load stats');
       const data = await res.json();
@@ -421,7 +421,7 @@ const DiseaseMapping: React.FC = () => {
         h.center &&
         h.location &&
         (selectedDistrict === 'all' ||
-          h.location.toLowerCase().includes(lowerDistrict)),
+          h.district?.toLowerCase() === lowerDistrict),
     );
     if (candidate && candidate.center) {
       base = candidate.center;
@@ -526,9 +526,6 @@ const DiseaseMapping: React.FC = () => {
     high: diseaseReports.filter((r) => r.severity === 'high').length,
     totalCases: diseaseReports.reduce((sum, r) => sum + r.casesCount, 0),
   };
-
-  const isOutbreakInSelectedDistrict =
-    !!districtStats?.diseases?.some((d) => d.outbreak);
 
   /* ---------------------- Submit handler ---------------------- */
 
@@ -672,7 +669,7 @@ const DiseaseMapping: React.FC = () => {
               <Option value="Cholera">Cholera</Option>
               <Option value="Typhoid">Typhoid</Option>
               <Option value="Diarrhea">Diarrhea</Option>
-              <Option value="Hepatitis A">Hepatitis A</Option>
+              <Option value="Gastroenteritis">Gastroenteritis</Option>
             </Select>
           </Col>
 
@@ -684,6 +681,10 @@ const DiseaseMapping: React.FC = () => {
             <div className="control-toggle">
               <span>Hotspots</span>
               <Switch checked={showCircles} onChange={setShowCircles} />
+            </div>
+            <div className="control-toggle">
+              <span>Sample zones</span>
+              <Switch checked={showSampleZones} onChange={setShowSampleZones} />
             </div>
           </Col>
 
@@ -733,9 +734,10 @@ const DiseaseMapping: React.FC = () => {
         style={{ marginTop: 16 }}
       >
         <div className="map-legend-inline">
-          <Badge color="#ff0000" text="High Risk Zones" />
-          <Badge color="#ffa500" text="Medium Risk Zones" />
-          <Badge color="#00c853" text="Low/Safe Zones" />
+          <Badge color="#ff4d4f" text="5+ local matches or district outbreak (20+)" />
+          <Badge color="#faad14" text="2–4 matching predictions" />
+          <Badge color="#52c41a" text="1 matching prediction" />
+          <Text type="secondary">Circle size reflects count; green/yellow/red is not model confidence.</Text>
         </div>
 
         {loadingHotspots ? (
@@ -756,10 +758,11 @@ const DiseaseMapping: React.FC = () => {
               maxBoundsViscosity={1.0}
               className="leaflet-map"
             >
+              <MapCenterUpdater center={mapCenter} />
               <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
 
               {/* Risk zones */}
-              {visibleRiskZones.map((zone) => {
+              {showSampleZones && visibleRiskZones.map((zone) => {
                 const fill = zoneFillColor(zone.severity);
                 return (
                   <Circle
@@ -799,15 +802,12 @@ const DiseaseMapping: React.FC = () => {
 
                   const inSelectedDistrict =
                     selectedDistrict === 'all' ||
-                    (h.location &&
-                      h.location
-                        .toLowerCase()
-                        .includes(selectedDistrict.toLowerCase()));
+                    h.district?.toLowerCase() === selectedDistrict.toLowerCase();
 
-                  const color =
-                    isOutbreakInSelectedDistrict && inSelectedDistrict
-                      ? '#ff4d4f'
-                      : colorBySeverity(h.severity);
+                  const districtOutbreak = inSelectedDistrict && !!districtStats?.diseases?.some(
+                    (d) => d.name.toLowerCase() === h.disease.toLowerCase() && d.outbreak,
+                  );
+                  const color = districtOutbreak ? '#ff4d4f' : colorBySeverity(h.severity);
 
                   return (
                     <Circle
@@ -840,7 +840,7 @@ const DiseaseMapping: React.FC = () => {
 
       {/* Hotspot table - full width */}
       <Card
-        title="Hotspots (mock / backend)"
+        title="ML Hotspots (saved predictions)"
         className="hotspot-card"
         style={{ marginTop: 20 }}
       >
@@ -849,6 +849,7 @@ const DiseaseMapping: React.FC = () => {
           dataSource={hotspots}
           pagination={false}
           rowKey={(r: any) => `${r.location}-${r.disease}`}
+          locale={{ emptyText: loadingHotspots ? 'Loading predictions…' : 'No saved predictions match these filters.' }}
         />
       </Card>
 
@@ -986,6 +987,14 @@ const DiseaseMapping: React.FC = () => {
 };
 
 /* ---------------------- Heatmap layer ---------------------- */
+
+function MapCenterUpdater({ center }: { center: [number, number] }) {
+  const map = useMap();
+  useEffect(() => {
+    map.setView(center, Math.max(map.getZoom(), 10), { animate: true });
+  }, [center, map]);
+  return null;
+}
 
 function HeatmapLayer({ points }: { points: Array<[number, number, number]> }) {
   const map = useMap();
